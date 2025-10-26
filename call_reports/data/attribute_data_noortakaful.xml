@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!--		GLOBAL-->
+        <record id="noortakaful_global_age_1" model="product.ranges">
+            <field name="name">Age Range: 18 to 65</field>
+            <field name="surcharge_percentage">0</field>
+            <field name="lower_integer_threshold">18</field>
+            <field name="upper_integer_threshold">65</field>
+            <field name="range_description">18 - 65</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_global_trip_age_record"/>
+            <field name="attribute">Contact Exclusions</field>
+            <field name="sub_attribute">Age</field>
+        </record>
+
+        <!--		FAMILY GROUP-->
+        <record id="noortakaful_group_rider_1" model="product.ranges">
+            <field name="child_name">Permanent Disability</field>
+            <field name="name">Permanent Disability</field>
+            <field name="surcharge_percentage">0.25</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_2" model="product.ranges">
+            <field name="child_name">Total Temporary Disability</field>
+            <field name="name">Total Temporary Disability</field>
+            <field name="surcharge_percentage">0.45</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_3" model="product.ranges">
+            <field name="child_name">Medical Expenses</field>
+            <field name="name">Medical Expenses</field>
+            <field name="surcharge_percentage">0.55</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_4" model="product.ranges">
+            <field name="child_name">Critical Illness</field>
+            <field name="name">Critical Illness</field>
+            <field name="surcharge_percentage">0.35</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_5" model="product.ranges">
+            <field name="child_name">Spouse Death</field>
+            <field name="name">Spouse Death</field>
+            <field name="surcharge_percentage">0.50</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_6" model="product.ranges">
+            <field name="child_name">Funeral Expenses</field>
+            <field name="name">Funeral Expenses</field>
+            <field name="surcharge_percentage">0.50</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_7" model="product.ranges">
+            <field name="child_name">Temporary Disability</field>
+            <field name="name">Temporary Disability</field>
+            <field name="surcharge_percentage">0.40</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_group_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+
+        		<record id="noortakaful_group_rider_8" model="product.ranges">
+            <field name="child_name">Job Loss (3 Months Repayment)</field>
+            <field name="name">Job Loss (3 Months Repayment)</field>
+            <field name="surcharge_percentage">2.50</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_credit_life_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+		<record id="noortakaful_group_rider_9" model="product.ranges">
+            <field name="child_name">Job Loss (6 Months Repayment)</field>
+            <field name="name">Job Loss (6 Months Repayment)</field>
+            <field name="surcharge_percentage">5</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="parent_product" ref="call_reports.noortakaful_credit_life_family_plan"/>
+            <field name="attribute">Child Percentages</field>
+        </record>
+
+
+    </data>
+
+</odoo>

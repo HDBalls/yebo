@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_sales_order_inherit" model="ir.ui.view">
+            <field name="name">sales.order.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="/form" position="attributes">
+                        <attribute name="create">false</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                        <field name="asset_type"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'readonly':[('quote_created','=',True)]}" required="1"/>
+                        <field name="trip_type"
+                               attrs="{'readonly':[('quote_created','=',True)], 'required': [('asset_type_name','=','Trip')], 'invisible': [('asset_type_name','!=','Trip')]}"/>
+                        <!--                        <field name="trip_type" widget="radio" options="{'horizontal': true}"-->
+                        <!--                               attrs="{'readonly':[('quote_created','=',True)], 'required': [('asset_type_name','=','Trip')], 'invisible': [('asset_type_name','!=','Trip')]}"/>-->
+                        <!--                        <field name="product_id_asset" attrs="{'readonly':[('quote_created','=',True)]}" required="1"-->
+                        <!--                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>-->
+                        <field name="product_id_asset"
+                               attrs="{'readonly':[('quote_created','=',True)], 'invisible':[('asset_type_name','=','Trip')], 'required':[('asset_type_name','!=','Trip')]}"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="product_id_asset_trip"
+                               attrs="{'readonly':[('quote_created','=',True)], 'invisible':[('asset_type_name','!=','Trip')], 'required':[('asset_type_name','=','Trip')]}"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="insurance_cost" readonly="1"/>
+
+                        <field name="asset_type_name" invisible="1"/>
+                        <field name="already_confirmed" invisible="1"/>
+                        <field name="partner_is_company" invisible="1"/>
+                        <field name="requires_underwriting" invisible="1"/>
+                        <field name="sub_asset_ids" invisible="1"/>
+                        <field name="medical_required" invisible="1"/>
+                        <field name="auto_confirm_quotation" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="quote_locked" invisible="1"/>
+                        <field name="invoice_status" invisible="1"/>
+                        <field name="require_signature" invisible="1"/>
+                        <field name="partner_invoice_id" invisible="1"/>
+                        <field name="trip_type_name" invisible="1"/>
+                        <!--                        <field name="trip_type" invisible="1"/>-->
+                    </xpath>
+                    <!--                    Set the attributes for vanilla fields-->
+                    <xpath expr="//field[@name='partner_id']" position="attributes">
+                        <attribute name="readonly">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='user_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <!--                    <xpath expr="//field[@name='invoice_user_id']" position="attributes">-->
+                    <!--                        <attribute name="invisible">True</attribute>-->
+                    <!--                    </xpath>-->
+                    <xpath expr="//field[@name='payment_term_id']" position="after">
+                        <field name="ins_employee_id" widget="many2one_avatar_user" readonly="1"
+                               attrs="{'invisible':[('ins_employee_id','=',False)]}"/>
+                    </xpath>
+                    <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                        <attribute name="attrs">{'readonly':[('quote_created','=',True)]}</attribute>
+                    </xpath>
+                    <xpath expr="//button[@id='action_confirm']" position="attributes">
+                        <attribute name="attrs">{'invisible':[('auto_confirm_quotation','=',True)]}</attribute>
+                    </xpath>
+                    <xpath expr="//button[@name='action_confirm']" position="attributes">
+                        <attribute name="attrs">{'invisible':[('auto_confirm_quotation','=',True)]}</attribute>
+                    </xpath>
+                    <xpath expr="//button[@name='action_confirm']" position="attributes">
+                        <attribute name="attrs">{'invisible':[('auto_confirm_quotation','=',True)]}</attribute>
+                    </xpath>
+
+                    <!--                    Reorder Pages-->
+                    <xpath expr="//page[@name='order_lines']" position="before">
+                        <xpath expr="//page[@name='quotation_details']" position="move"/>
+                    </xpath>
+                    <xpath expr="//page[@name='other_information']" position="attributes">
+                        <attribute name="groups">call_reports.group_yebo_operations</attribute>
+                    </xpath>
+                    <xpath expr="//page[@name='optional_products']" position="attributes">
+                        <attribute name="groups">call_reports.group_yebo_operations</attribute>
+                    </xpath>
+                    <xpath expr="//tree" position="attributes">
+                        <attribute name="editable"/>
+                    </xpath>
+
+                    <!--                    Add Underwriting Checklist Page-->
+                    <notebook position="inside">
+                        <page string="Underwriting" attrs="{'invisible':[('requires_underwriting','!=',True)]}"
+                              groups="call_reports.group_insurance_underwriting">
+                            <header>
+                                <field name="underwriting_complete" string="Underwriting Complete"
+                                       attrs="{'readonly': [('quote_locked', '!=', False)]}"
+                                       widget="boolean_toggle"/>
+                                <button name="action_lock_quote" string="LOCK"
+                                        type="object" class="btn-success"
+                                        attrs="{'invisible': [('quote_locked', '!=', False)]}"/>
+                                <button name="action_unlock_quote" string="UNLOCK"
+                                        type="object" class="btn-danger"
+                                        attrs="{'invisible': ['|',('quote_locked', '!=', True), ('quote_created','=',True)]}"/>
+                                <button name="action_quote_confirm" string="Confirm" type="object" class="oe_highlight"
+                                        attrs="{'invisible': ['|', '|', '|', '|',('quote_amount','=',0), ('quote_created','=',True), ('quote_locked','!=',True), ('underwriting_complete','!=',True), ('already_confirmed','!=',False)]}"
+                                        groups="call_reports.group_submit_quotations"/>
+                                <button name="action_quote_confirm_already_confirmed" string="Confirm" type="object" class="oe_highlight"
+                                        attrs="{'invisible': ['|', '|', '|',('already_confirmed','!=',True), ('quote_created','=',True), ('quote_locked','!=',True), ('underwriting_complete','!=',True)]}"
+                                        groups="call_reports.group_submit_quotations"/>
+                                <!--                                <span class="o_form_label\" attrs="{'invisible': [('medical_required','!=', True)]}"-->
+                                <!--                                  style="background-color: #9CF60A;">Please note: Due to the amount, the customer will need to do a medical.-->
+
+                                <!--                            </span>-->
+                            </header>
+                            <group>
+
+                                <group string="Checklist">
+
+                                    <field name="kyc_form"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="proposal_form"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="means_of_identity"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="medical_done"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)], 'invisible': [('medical_required', '!=', True)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="utility_bill"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)], 'invisible': [('partner_is_company', '!=', False)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="passport_photographs"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="members_schedule"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)], 'invisible': [('partner_is_company', '!=', True)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="evidence_of_contribution"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)], 'invisible': [('partner_is_company', '!=', True)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="cert_of_incorporation"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)], 'invisible': [('partner_is_company', '!=', True)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="offer_letter"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)], 'invisible': [('partner_is_company', '!=', True)]}"
+                                           widget="boolean_toggle"/>
+                                </group>
+
+                                <group string="Documents">
+
+                                    <field name="attachment_ids" widget="many2many_binary" class="oe_inline"
+                                           attrs="{'readonly': [('quote_locked', '!=', False)]}" string="."/>
+                                </group>
+                            </group>
+                            <group string = 'Members'>
+                            <field name="sub_asset_ids" string=".">
+                                <tree>
+                                    <field name="full_name" required="True"/>
+                                    <field name="date_of_birth"/>
+                                    <field name="asset_value" string="Assured Amount" widget='monetary'
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="premium" string="Premium" widget='monetary'
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="comments" widget="badge"/>
+
+                                </tree>
+                            </field>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </data>
+            </field>
+        </record>
+
+        <record id="view_account_form_order_inherit" model="ir.ui.view">
+            <field name="name">account.form.sales.order.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <data>
+
+                    <xpath expr="//field[@name='invoice_user_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                </data>
+            </field>
+        </record>
+
+        <record id="view_sales_order_tree_inherit" model="ir.ui.view">
+            <field name="name">sales.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="/tree" position="attributes">
+                        <attribute name="create">false</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='user_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='partner_id']" position="after">
+                        <field name="product_id_asset"/>
+                        <field name="ins_employee_id" widget="many2one_avatar_user" readonly="1"/>
+                    </xpath>
+                    <field name="product_id_asset"/>
+
+
+                </data>
+            </field>
+        </record>
+
+        <record id="view_sales_order_order_tree_inherit" model="ir.ui.view">
+            <field name="name">sales.order.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="/tree" position="attributes">
+                        <attribute name="create">false</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='partner_id']" position="after">
+                        <field name="product_id_asset"/>
+                    </xpath>
+
+                </data>
+            </field>
+        </record>
+
+    </data>
+
+
+</odoo>

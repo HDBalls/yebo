@@ -1,0 +1,207 @@
+<odoo>
+    <template id="vehicle_discharge_voucher_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="margin-bottom: 10px;">
+                            <div class="text-center"
+                                 style="font-weight: 400 !important; font-size: 2rem !important;">
+                                <para><u>DISCHARGE VOUCHER</u></para>
+                                <br></br>
+                                <br></br>
+                                POLICY NUMBER:
+                                <t t-esc="o.insurance_id.name"/>
+                                <br></br>
+                                COVER TYPE:
+                                <t t-esc="o.policy_type.name"/>
+                            </div>
+                            <br/>
+                            <br></br>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>Customer :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Asset Details :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Incident Details :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>
+                                            <span t-field="o.partner_id"
+                                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                        </td>
+                                        <td>
+                                            Brand:
+                                            <span t-field="o.insurance_id.vehicle_brand_name"/>
+                                            <br></br>
+                                            Model:
+                                            <span t-field="o.insurance_id.vehicle_model_name"/>
+                                            <br></br>
+                                            Type:
+                                            <span t-field="o.insurance_id.vehicle_type"/>
+                                            <br></br>
+                                            Registration:
+                                            <span t-field="o.insurance_id.license_plate"/>
+                                            <br></br>
+                                        </td>
+                                        <td>
+                                            Claim Number:
+                                            <span t-field="o.name"/>
+                                            <br></br>
+                                            Incident Date:
+                                            <span t-field="o.incident_date"/>
+                                            <br></br>
+                                            Incident Type:
+                                            <span t-field="o.incident_type"/>
+                                            <br></br>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <br></br>
+                        <br></br>
+                        <div>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>DISCHARGE DETAILS :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            In consideration of the payment of the sum of ₦
+                                            <span t-field="o.final_amount"/>
+                                            by <span t-field="o.company_id"/>, insurer of vehicle number <span
+                                                t-field="o.insurance_id.license_plate"/>, I/We the undersigned hereby
+                                            accept such sum in full settlement of all claims, present or future that
+                                            I/We have or may have against the said insurer in connection with or arising
+                                            from the incident on
+                                            <span t-field="o.incident_date"/>
+                                            with respect to my insured vehicle <span
+                                                t-field="o.insurance_id.license_plate"/>.
+                                            <br></br>
+                                            <br></br>
+
+                                            It is understood that this payment is an ex-gratia payment made to me/us
+                                            solely as a matter of grace and without any admission of liability on behalf
+                                            of the said insurer of vehicle number <span
+                                                t-field="o.insurance_id.license_plate"/>. I/We further declare that
+                                            <span t-field="o.company_id"/>
+                                            shall not be liable for any further claims whatsoever in connection with the
+                                            above vehicle.
+
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <div>
+                                                            <br></br>
+                                <br></br>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>ACKNOWLEDGEMENT :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            NAME : ______________________________________________________________
+                                            <br></br>
+                                            <br></br>
+                                            DATE : _______________________________________________________________
+                                            <br></br>
+                                            <br></br>
+                                            SIGNATURE : _______________________________________________________
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+
+                        <!--                        <t t-set="tasks"-->
+                        <!--                           t-value="request.env['project.task'].search([('ticket_id', '=', o.id)])"/>-->
+
+                        <!--                        <t t-if="tasks">-->
+                        <!--                            <div>-->
+                        <!--                                <h3 class="text-center">-->
+                        <!--                                    <strong>Tasks</strong>-->
+                        <!--                                </h3>-->
+                        <!--                            </div>-->
+
+                        <!--                            <table class="table table-bordered mt32">-->
+                        <!--                                <thead>-->
+                        <!--                                    <tr>-->
+                        <!--                                        <th class="text-center">-->
+                        <!--                                            <span>Task Name</span>-->
+                        <!--                                        </th>-->
+                        <!--                                        <th class="text-center">-->
+                        <!--                                            <span>Analytic Account</span>-->
+                        <!--                                        </th>-->
+                        <!--                                        <th class="text-center">-->
+                        <!--                                            <span>Assigned to</span>-->
+                        <!--                                        </th>-->
+                        <!--                                        <th class="text-center">-->
+                        <!--                                            <span>Total Hours Spend</span>-->
+                        <!--                                        </th>-->
+                        <!--                                    </tr>-->
+                        <!--                                </thead>-->
+
+                        <!--                                <t t-foreach="tasks" t-as="task">-->
+                        <!--                                    <tbody>-->
+                        <!--                                        <tr class="text-center">-->
+                        <!--                                            <td>-->
+                        <!--                                                <span t-field="task.name"/>-->
+                        <!--                                            </td>-->
+                        <!--                                            <td>-->
+                        <!--                                                <span t-field="task.analytic_account_id"/>-->
+                        <!--                                            </td>-->
+                        <!--                                            <td>-->
+                        <!--                                                <span t-esc="', '.join(map(lambda x: (x.name), task.user_ids))"/>-->
+                        <!--                                            </td>-->
+                        <!--                                            <td>-->
+                        <!--                                                <span t-field="task.effective_hours"/>-->
+                        <!--                                            </td>-->
+                        <!--                                        </tr>-->
+                        <!--                                    </tbody>-->
+                        <!--                                </t>-->
+                        <!--                            </table>-->
+                        <!--                        </t>-->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="vehicle_discharge_voucher" model="ir.actions.report">
+        <field name="name">Vehicle Discharge Voucher</field>
+        <field name="model">claim.details</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">call_reports.vehicle_discharge_voucher_report</field>
+        <field name="report_file">call_reports.vehicle_discharge_voucher_report</field>
+<!--        <field name="binding_model_id" ref="call_reports.model_claim_details"/>-->
+<!--        <field name="binding_type">report</field>-->
+    </record>
+</odoo>

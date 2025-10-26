@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="airline_1" model="airline.names">
+            <field name="name">Aegean Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_2" model="airline.names">
+            <field name="name">Aer Lingus</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_3" model="airline.names">
+            <field name="name">Aeroflot</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_4" model="airline.names">
+            <field name="name">Aerolineas Argentinas</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_5" model="airline.names">
+            <field name="name">Aeromexico</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_6" model="airline.names">
+            <field name="name">Air Arabia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_7" model="airline.names">
+            <field name="name">Air Astana</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_8" model="airline.names">
+            <field name="name">Air Austral</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_9" model="airline.names">
+            <field name="name">Air Baltic</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_10" model="airline.names">
+            <field name="name">Air Belgium</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_11" model="airline.names">
+            <field name="name">Air Canada</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_12" model="airline.names">
+            <field name="name">Air Caraibes</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_13" model="airline.names">
+            <field name="name">Air China</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_14" model="airline.names">
+            <field name="name">Air Corsica</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_15" model="airline.names">
+            <field name="name">Air Dolomiti</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_16" model="airline.names">
+            <field name="name">Air Europa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_17" model="airline.names">
+            <field name="name">Air France</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_18" model="airline.names">
+            <field name="name">Air India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_19" model="airline.names">
+            <field name="name">Air India Express</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_20" model="airline.names">
+            <field name="name">Air Macau</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_21" model="airline.names">
+            <field name="name">Air Malta</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_22" model="airline.names">
+            <field name="name">Air Mauritius</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_23" model="airline.names">
+            <field name="name">Air Namibia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_24" model="airline.names">
+            <field name="name">Air New Zealand</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_25" model="airline.names">
+            <field name="name">Air North</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_26" model="airline.names">
+            <field name="name">Air Seoul</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_27" model="airline.names">
+            <field name="name">Air Serbia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_28" model="airline.names">
+            <field name="name">Air Tahiti Nui</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_29" model="airline.names">
+            <field name="name">Air Transat</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_30" model="airline.names">
+            <field name="name">Air Vanuatu</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_31" model="airline.names">
+            <field name="name">AirAsia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_32" model="airline.names">
+            <field name="name">AirAsia X</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_33" model="airline.names">
+            <field name="name">Aircalin</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_34" model="airline.names">
+            <field name="name">Alaska Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_35" model="airline.names">
+            <field name="name">Alitalia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_36" model="airline.names">
+            <field name="name">Allegiant</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_37" model="airline.names">
+            <field name="name">American Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_38" model="airline.names">
+            <field name="name">Arik Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_39" model="airline.names">
+            <field name="name">ANA</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_40" model="airline.names">
+            <field name="name">Asiana</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_41" model="airline.names">
+            <field name="name">Austrian</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_42" model="airline.names">
+            <field name="name">Avianca</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_43" model="airline.names">
+            <field name="name">Azerbaijan Hava Yollary</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_44" model="airline.names">
+            <field name="name">Azores Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_45" model="airline.names">
+            <field name="name">Azul</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_46" model="airline.names">
+            <field name="name">Bamboo Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_47" model="airline.names">
+            <field name="name">Bangkok Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_48" model="airline.names">
+            <field name="name">British Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_49" model="airline.names">
+            <field name="name">Brussels Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_50" model="airline.names">
+            <field name="name">Caribbean Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_51" model="airline.names">
+            <field name="name">Cathay Dragon</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_52" model="airline.names">
+            <field name="name">Cathay Pacific</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_53" model="airline.names">
+            <field name="name">Cayman Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_54" model="airline.names">
+            <field name="name">CEBU Pacific Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_55" model="airline.names">
+            <field name="name">China Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_56" model="airline.names">
+            <field name="name">China Eastern</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_57" model="airline.names">
+            <field name="name">China Southern</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_58" model="airline.names">
+            <field name="name">Condor</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_59" model="airline.names">
+            <field name="name">Copa Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_60" model="airline.names">
+            <field name="name">Croatia Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_61" model="airline.names">
+            <field name="name">Czech Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_62" model="airline.names">
+            <field name="name">Delta</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_63" model="airline.names">
+            <field name="name">easyJet</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_64" model="airline.names">
+            <field name="name">Edelweiss Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_65" model="airline.names">
+            <field name="name">Egyptair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_66" model="airline.names">
+            <field name="name">EL AL</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_67" model="airline.names">
+            <field name="name">Emirates</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_68" model="airline.names">
+            <field name="name">Ethiopian Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_69" model="airline.names">
+            <field name="name">Etihad</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_70" model="airline.names">
+            <field name="name">Eurowings</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_71" model="airline.names">
+            <field name="name">EVA Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_72" model="airline.names">
+            <field name="name">Fiji Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_73" model="airline.names">
+            <field name="name">Finnair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_74" model="airline.names">
+            <field name="name">flydubai</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_75" model="airline.names">
+            <field name="name">FlyOne</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_76" model="airline.names">
+            <field name="name">French bee</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_77" model="airline.names">
+            <field name="name">Frontier</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_78" model="airline.names">
+            <field name="name">Garuda Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_79" model="airline.names">
+            <field name="name">Gol</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_80" model="airline.names">
+            <field name="name">Gulf Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_81" model="airline.names">
+            <field name="name">Hainan Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_82" model="airline.names">
+            <field name="name">Hawaiian Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_83" model="airline.names">
+            <field name="name">Helvetic Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_84" model="airline.names">
+            <field name="name">HK Express</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_85" model="airline.names">
+            <field name="name">Hong Kong Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_86" model="airline.names">
+            <field name="name">Iberia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_87" model="airline.names">
+            <field name="name">Icelandair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_88" model="airline.names">
+            <field name="name">IndiGo Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_89" model="airline.names">
+            <field name="name">InterJet</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_90" model="airline.names">
+            <field name="name">Japan Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_91" model="airline.names">
+            <field name="name">Jeju Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_92" model="airline.names">
+            <field name="name">Jet2</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_93" model="airline.names">
+            <field name="name">JetBlue</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_94" model="airline.names">
+            <field name="name">Jetstar</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_95" model="airline.names">
+            <field name="name">Jin Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_96" model="airline.names">
+            <field name="name">Kenya Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_97" model="airline.names">
+            <field name="name">KLM</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_98" model="airline.names">
+            <field name="name">Korean Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_99" model="airline.names">
+            <field name="name">Kulula</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_100" model="airline.names">
+            <field name="name">La Compagnie</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_101" model="airline.names">
+            <field name="name">LATAM</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_102" model="airline.names">
+            <field name="name">Lion Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_103" model="airline.names">
+            <field name="name">LOT Polish Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_104" model="airline.names">
+            <field name="name">Lufthansa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_105" model="airline.names">
+            <field name="name">Luxair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_106" model="airline.names">
+            <field name="name">Malaysia Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_107" model="airline.names">
+            <field name="name">Mango</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_108" model="airline.names">
+            <field name="name">Middle East Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_109" model="airline.names">
+            <field name="name">Nok Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_110" model="airline.names">
+            <field name="name">Nordwind Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_111" model="airline.names">
+            <field name="name">Norwegian Air International</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_112" model="airline.names">
+            <field name="name">Norwegian Air Shuttle</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_113" model="airline.names">
+            <field name="name">Norwegian Air Sweden</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_114" model="airline.names">
+            <field name="name">Norwegian Air UK</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_115" model="airline.names">
+            <field name="name">Oman Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_116" model="airline.names">
+            <field name="name">Pakistan International Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_117" model="airline.names">
+            <field name="name">Peach</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_118" model="airline.names">
+            <field name="name">Pegasus Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_119" model="airline.names">
+            <field name="name">Philippine Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_120" model="airline.names">
+            <field name="name">Porter</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_121" model="airline.names">
+            <field name="name">Qantas</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_122" model="airline.names">
+            <field name="name">Qatar Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_123" model="airline.names">
+            <field name="name">Regional Express</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_124" model="airline.names">
+            <field name="name">Rossiya - Russian Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_125" model="airline.names">
+            <field name="name">Royal Air Maroc</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_126" model="airline.names">
+            <field name="name">Royal Brunei</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_127" model="airline.names">
+            <field name="name">Royal Jordanian</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_128" model="airline.names">
+            <field name="name">RwandAir</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_129" model="airline.names">
+            <field name="name">Ryanair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_130" model="airline.names">
+            <field name="name">S7 Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_131" model="airline.names">
+            <field name="name">SAS</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_132" model="airline.names">
+            <field name="name">Saudia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_133" model="airline.names">
+            <field name="name">Scoot Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_134" model="airline.names">
+            <field name="name">Shanghai Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_135" model="airline.names">
+            <field name="name">Silkair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_136" model="airline.names">
+            <field name="name">Silver</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_137" model="airline.names">
+            <field name="name">Singapore Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_138" model="airline.names">
+            <field name="name">Skylanes</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_139" model="airline.names">
+            <field name="name">South African Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_140" model="airline.names">
+            <field name="name">Southwest</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_141" model="airline.names">
+            <field name="name">SpiceJet</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_142" model="airline.names">
+            <field name="name">Spirit</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_143" model="airline.names">
+            <field name="name">Spring Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_144" model="airline.names">
+            <field name="name">Spring Japan</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_145" model="airline.names">
+            <field name="name">SriLankan Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_146" model="airline.names">
+            <field name="name">Sun Country</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_147" model="airline.names">
+            <field name="name">Sunclass Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_148" model="airline.names">
+            <field name="name">Sunwing</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_149" model="airline.names">
+            <field name="name">SWISS</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_150" model="airline.names">
+            <field name="name">Swoop</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_151" model="airline.names">
+            <field name="name">TAAG</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_152" model="airline.names">
+            <field name="name">TACA</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_153" model="airline.names">
+            <field name="name">TAP Portugal</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_154" model="airline.names">
+            <field name="name">THAI</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_155" model="airline.names">
+            <field name="name">tigerair Australia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_156" model="airline.names">
+            <field name="name">Transavia Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_157" model="airline.names">
+            <field name="name">TUI UK</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_158" model="airline.names">
+            <field name="name">TUIfly</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_159" model="airline.names">
+            <field name="name">Tunis Air</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_160" model="airline.names">
+            <field name="name">Turkish Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_161" model="airline.names">
+            <field name="name">Ukraine International</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_162" model="airline.names">
+            <field name="name">United</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_163" model="airline.names">
+            <field name="name">Ural Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_164" model="airline.names">
+            <field name="name">UTair Aviation</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_165" model="airline.names">
+            <field name="name">Uzbekistan Airways</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_166" model="airline.names">
+            <field name="name">Vietnam Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_167" model="airline.names">
+            <field name="name">Virgin Atlantic</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_168" model="airline.names">
+            <field name="name">Virgin Australia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_169" model="airline.names">
+            <field name="name">Vistara</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_170" model="airline.names">
+            <field name="name">Viva Aerobus</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_171" model="airline.names">
+            <field name="name">Volaris</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_172" model="airline.names">
+            <field name="name">Volotea</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_173" model="airline.names">
+            <field name="name">Vueling Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_174" model="airline.names">
+            <field name="name">WestJet</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_175" model="airline.names">
+            <field name="name">Wizzair</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_176" model="airline.names">
+            <field name="name">Xiamen Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_177" model="airline.names">
+            <field name="name">Aero Contractors</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_178" model="airline.names">
+            <field name="name">Africa World Airlines</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_179" model="airline.names">
+            <field name="name">Air Peace</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_180" model="airline.names">
+            <field name="name">Arik Air</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_181" model="airline.names">
+            <field name="name">ASKY Airlines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="airline_183" model="airline.names">
+            <field name="name">Azman Air</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_184" model="airline.names">
+            <field name="name">Green Africa Airways</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_185" model="airline.names">
+            <field name="name">Ibom Air</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_186" model="airline.names">
+            <field name="name">Max Air</field>
+            <field name="local">True</field>
+        </record>
+        <record id="airline_187" model="airline.names">
+            <field name="name">United Nigeria Airlines</field>
+            <field name="local">True</field>
+        </record>
+
+    </data>
+</odoo>

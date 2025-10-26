@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="insurance_details_trip_popup_form_inside_wizard" model="ir.ui.view">
+        <field name="name">insurance.details.trip.popup.form.inside.wizard</field>
+        <field name="model">trip.insurance.wizard</field>
+        <field name="priority">199</field>
+        <field name="arch" type="xml">
+            <form string="Bundle Details">
+                <group>
+                    <group>
+<!--                        <field name="product_id_sub_asset" filter_domain="[('ref','ilike',self)]"/>-->
+                        <field name="sub_asset_id" invisible="1"/>
+                        <field name="sub_asset_id_name"/>
+                        <field name="include_asset"/>
+                        <field name="asset_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                                       string="Value"/>
+                                <field name="currency_id" invisible="1"/>
+                        <field name="description"/>
+                    </group>
+                    <group>
+                        <field name="sub_asset_id_terms"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_cancel_trip_details" string="Cancel" type="object"
+                            class="oe_highlight"/>
+                    <button name="action_write_trip_details" string="Done" type="object"
+                            class="oe_highlight"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    </data>
+</odoo>

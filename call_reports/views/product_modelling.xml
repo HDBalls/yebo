@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="actuarial_model_view_form" model="ir.ui.view">
+        <field name="name">actuarial.model.view.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+
+            <form string="Data Models" create="False">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Data Model">
+                            <field name="company_id" invisible="1"/>
+                            <field name="name" readonly="1" string="Insurance Product"/>
+                            <field name="summary"/>
+                            <field name="description" readonly="0"/>
+                            <field name="maximum_insureable_value" readonly="0"/>
+                            <field name="average_premium_cost" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="list_price" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                        <group string="Variables">
+                            <field name="modelling_method"
+                                   options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                            <field name="range_attribute" widget="radio" options="{'horizontal': true}"
+                                   attrs="{'invisible': [('modelling_method_name', '!=', 'Range')]}"/>
+                            <field name="sub_attribute"
+                                   attrs="{'invisible': [('range_attribute', '!=', 'Contact Exclusions')]}"/>
+                            <field name="trip_type" widget="radio" options="{'horizontal': true}"
+                                   attrs="{'invisible': [('range_attribute', '!=', 'Trip')]}"/>
+                            <field name="modelling_method_name" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="list_price" widget='monetary' options="{'currency_field': 'currency_id'}"
+                                   readonly="1" attrs="{'invisible': [('modelling_method_name','!=','Fixed')]}"/>
+                            <field name="quotation_percentage"
+                                   attrs="{'invisible': [('modelling_method_name','!=','Percentage')]}"/>
+                            <field name="upper_premium_threshold" widget="percentage"
+                                   attrs="{'invisible': [('modelling_method_name','not in',['Calculated', 'Learning'])]}"/>
+                            <field name="lower_premium_threshold" widget="percentage"
+                                   attrs="{'invisible': [('modelling_method_name','not in',['Calculated', 'Learning'])]}"/>
+                            <field name="personal_weighting"
+                                   attrs="{'invisible': [('modelling_method_name','!=','Learning')]}"/>
+                            <field name="location_weighting"
+                                   attrs="{'invisible': [('modelling_method_name','!=','Learning')]}"/>
+                            <field name="product_weighting" readonly="1"
+                                   attrs="{'invisible': [('modelling_method_name','!=','Learning')]}"/>
+                        </group>
+                        <span class="o_form_label\"
+                              attrs="{'invisible': [('modelling_method_name','!=', 'Neural Network')]}"
+                              style="background-color: #9CF60A;">There are currently no Neural algorithms built.
+                        </span>
+                    </group>
+                    <notebook position="inside">
+                        <page string="Weights" attrs="{'invisible': [('modelling_method_name','!=','Learning')]}">
+                            <form>
+                                <header>
+                                    <button name="action_get_default_weights" string="Get Default Weights"
+                                            type="object"
+                                            class="oe_highlight"/>
+
+                                </header>
+                                <group>
+                                    <field name="learning_product_weight_sales" optional="show" readonly="0"/>
+                                    <field name="learning_product_weight_fraud" optional="show" readonly="0"/>
+                                    <field name="learning_product_weight_claims" optional="show" readonly="1"/>
+                                    <field name="learning_product_weight_claims_lost" optional="show" readonly="0"/>
+                                    <field name="learning_product_weight_claims_stolen" optional="show" readonly="0"/>
+                                    <field name="learning_product_weight_claims_damaged" optional="show" readonly="1"/>
+
+                                </group>
+                            </form>
+                        </page>
+                        <page string="Statistics">
+                            <form>
+                                <header>
+
+                                </header>
+                                <group>
+                                    <field name="num_sales" optional="show" readonly="1"/>
+                                    <field name="num_frauds" optional="show" readonly="1"/>
+                                    <field name="num_claims" optional="show" readonly="1"/>
+                                    <field name="num_lost" optional="show" readonly="1"/>
+                                    <field name="num_stolen" optional="show" readonly="1"/>
+                                    <field name="num_damaged" optional="show" readonly="1"/>
+
+                                </group>
+                            </form>
+                        </page>
+
+                    </notebook>
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+    <record id="actuarial_model_view_tree" model="ir.ui.view">
+        <field name="name">actuarial.model.view.tree</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+
+            <tree string="Actuarial Model Tree" create="False">
+                <header>
+
+                </header>
+                <field name="name" readonly="0"/>
+                <field name="modelling_method"/>
+<!--                <field name="lower_premium_threshold" widget="percentage"/>-->
+<!--                <field name="upper_premium_threshold" widget="percentage"/>-->
+                <field name="summary" readonly="0"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="actuarial_product_template_search_view" model="ir.ui.view">
+        <field name="name">actuarial.product.template.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Cover" name="set_code" domain="[('default_code', '!=', False)]"/>
+                <separator/>
+                <group expand="1" string="Group By">
+                    <filter string="Cover Type" name="type" context="{'group_by':'product_sub_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_actuarial_action_window_tree" model="ir.actions.act_window.view">
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="actuarial_model_view_tree"/>
+        <field name="act_window_id" ref="action_actuarial_models"/>
+    </record>
+    <record id="action_actuarial_action_window_form" model="ir.actions.act_window.view">
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="actuarial_model_view_form"/>
+        <field name="act_window_id" ref="action_actuarial_models"/>
+    </record>
+
+
+</odoo>

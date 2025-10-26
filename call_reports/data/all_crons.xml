@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="ir_cron_01_compute_customer_stats" model="ir.cron">
+            <field name="name">Trigger Update Customer RFMCSR</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="state">code</field>
+            <field name="code">model.compute_rfmcsr_one()</field>
+            <field name="interval_number">6</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+
+  <record id="ir_cron_02_compute_base_settings" model="ir.cron">
+            <field name="name">Trigger Update Base Settings on Demo Companies</field>
+            <field name="model_id" ref="model_res_company"/>
+            <field name="state">code</field>
+            <field name="code">claims = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_expense_id', company_id=env.company.id))
+search_employees_demos = env['res.partner'].search([('company_id', '=', env.company.id)])
+for search_employees_demo in search_employees_demos:
+  search_employees_demo.with_user(1).write({
+    'property_account_expense_id': claims
+  })
+
+records = env['product.ranges'].with_user(1).search([])
+for rec in records:
+  rec.write({
+    'unique_character': (str(rec.trip_direction_name) + str(rec.trip_travellers_name) + str(rec.trip_scope_period_name) + str(rec.trip_scope_destination_name) + str(rec.trip_scope_class_name) + str(rec.trip_scope_sub_class_name))
+  })
+
+search_action = env['ir.actions.actions'].search([('name', '=', 'Insurance Dashboard Action')], limit=1).id
+search_employees = env['res.users'].search([('company_id', '=', env.company.id)])
+for search_employee in search_employees:
+  search_employee.write({
+    'action_id': search_action
+   })
+  employee_id = env['hr.employee'].search([('user_id', '=', search_employee.id)], limit=1).id
+  if employee_id:
+    model = env['hr.employee']
+    model.get_default_color(employee_id)
+
+company = env['res.company'].search([('id', '=', env.company.id)], limit=1)
+country = env['res.country'].search([('name', '=', 'Nigeria')], limit=1).id
+if company and country:
+  company.write({
+    'country_id': country
+  })
+</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="False"/>
+        </record>
+
+<record id="ir_cron_03_close_expired_policies" model="ir.cron">
+            <field name="name">Trigger Close Expired Policies</field>
+            <field name="model_id" ref="call_reports.model_insurance_policy"/>
+            <field name="state">code</field>
+            <field name="code">model.action_auto_close_insurance()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+
+    <record id="ir_cron_04_check_birthdays" model="ir.cron">
+            <field name="name">Trigger Check Birthdays</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="state">code</field>
+            <field name="code">model.calculate_age()</field>
+            <field name="interval_number">12</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+
+    <record id="ir_cron_05_rerun_insure_payments" model="ir.cron">
+            <field name="name">Trigger Rerun Failed Policy Payments</field>
+            <field name="model_id" ref="call_reports.model_api_inputs"/>
+            <field name="state">code</field>
+            <field name="code"># target_inputs = env['api.inputs'].with_user(1).search([('record_operation', '=', 'create_payment'), ('back_record', '=', False), ('error_message', '!=', True)])
+target_inputs = env['api.inputs'].with_user(1).search([('prsp_nin', '!=', 'Processed')])
+# target_inputs = env['api.inputs'].with_user(1).search([], limit=3)
+raise UserError(len(target_inputs))
+for record in target_inputs:
+  record.write({
+        'prsp_nin': 'Processed'
+      })
+  CoverId = 'COMPREHENSIVE'
+  internal_company_id = env['res.company'].with_user(1).search([('companyId', '=', record.companyId)], limit=1).id
+  internal_partner_id = env['res.partner'].with_user(1).search([('customerId', '=', record.customerId), ('company_id', '=', internal_company_id)], limit=1).id
+  internal_partner_id_name = env['res.partner'].with_user(1).search([('customerId', '=', record.customerId), ('company_id', '=', internal_company_id)], limit=1)
+  internal_product_id = env['product.template'].with_user(1).search([('coverId', '=', record.coverId), ('coverId', '!=', False), ('company_id', '=', internal_company_id)], limit=1).id
+
+  internal_product_name = env['product.template'].with_user(1).search([('coverId', '=', record.coverId), ('coverId', '!=', False), ('company_id', '=', internal_company_id)], limit=1)
+  # raise UserError(internal_product_id)
+  vehicle_brand_name = False
+  vehicle_model_name = False
+  vehicle_type_name = False
+  vehicle_usage = False
+  gadget_manufacturer = False
+  gadget_type = False
+  state = False
+  title = False
+  lga = False
+  # raise UserError(gadget_manufacturer)
+
+  if internal_product_id:
+    assets_type = internal_product_name.product_sub_type
+
+  unique_id = str(record.payment_amount) + str(record.customerId) + str(record.record_operation) + str(record.customerId) + str(record.coverId) + str(record.companyId) + str(record.purchaseId)
+  # raise UserError(unique_id)
+  record_check = env['api.inputs'].with_user(1).search([('unique_id', '=', unique_id)])
+  if len(record_check) == 0:
+    record.write({
+      'unique_id': unique_id
+    })
+
+# LOV LOOKUPS
+  if record.vehicle_brand_name:
+    vehicle_brand_name = env['car.vehicle.model.brand'].with_user(1).search([('name', '=', str(record.vehicle_brand_name).replace(' ', ''))], limit=1).id
+  if record.vehicle_model_name:
+    vehicle_model_name = env['car.vehicle.model'].with_user(1).search([('car_brand_id', '=', record.vehicle_brand_name), ('name', '=', str(record.vehicle_model_name).replace(' ', ''))], limit=1).id
+  # raise UserError(record.vehicle_model_name)
+  if record.vehicle_type_name:
+    vehicle_type_name = env['lov.others.type'].with_user(1).search([('name', '=', record.vehicle_type_name), ('lov_type', '=', 'vehicle_type')], limit=1).id
+  if record.vehicle_usage:
+    vehicle_usage = env['lov.others.type'].with_user(1).search([('name', '=', record.vehicle_usage), ('lov_type', '=', 'vehicle_usage')], limit=1).id
+  if record.gadget_manufacturer_name:
+    gadget_manufacturer = env['lov.others.type'].with_user(1).search([('name', '=', record.gadget_manufacturer_name), ('lov_type', '=', 'gadget_manufacturer')], limit=1).id
+  if record.gadget_type_name:
+    gadget_type = env['lov.others.type'].with_user(1).search([('name', '=', record.gadget_type_name), ('lov_type', '=', 'gadget_type')], limit=1).id
+  if int(record.coverId) == int(3):
+    CoverId = 'THIRD_PARTY_ONLY'
+
+
+
+  # CREATE PAYMENT
+  if record.record_operation == 'create_payment':
+    if internal_company_id and internal_partner_id and internal_product_id and record.payment_amount > 0:
+      internal_partner_id_name.write({'not_exposed': False})
+      check_so = env['sale.order'].with_user(1).search([('partner_id', '=', internal_partner_id), ('company_id', '=', internal_company_id), ('product_id_asset', '=', internal_product_id), ('state', '=', 'sent')])
+      record.write({
+        'prsp_nin': 'Processed'
+      })
+      if not check_so:
+        # 1.CREATE SALES ORDER
+        this_products_line = []
+        rec_list = [0, 0, {'product_id': internal_product_id,
+        'temp_price': record.quotation_amount,
+        'product_uom_qty': record.quotation_purchase_units,
+        'line_asset_type': assets_type.id,
+        'product_uom': 1,
+        'name': internal_product_name.name}]
+        this_products_line.append(rec_list)
+
+        create_so = env['sale.order'].with_company(internal_company_id).create({
+          'partner_id': internal_partner_id,
+          'company_id': internal_company_id,
+          'product_id_asset': internal_product_id,
+          'record_source': 'yeboai',
+          'asset_type': assets_type.id,
+          'vehicle_brand': vehicle_brand_name,
+          'vehicle_model': vehicle_model_name,
+          'vehicle_type': vehicle_type_name,
+          'vehicle_usage': vehicle_usage,
+          'license_plate': record.license_plate,
+          'vin_sn': record.vin_sn,
+          'chassis_sn': record.chassis_sn,
+          'manufacture_year': record.manufacture_year,
+          'gadget_manufacturer': gadget_manufacturer,
+          'gadget_type': gadget_type,
+          'gadget_serial_number': record.gadget_serial_number,
+          'product_sub_type': assets_type.id,
+          'asset_value': record.quotation_insure_amount,
+          'insurance_cost': record.quotation_amount,
+          'quote_created': True,
+          'yebo_ai': record.id,
+          'order_line': this_products_line
+          })
+        # raise UserError(create_so)
+        if record.quotation_amount > 0:
+          so_line = env['sale.order.line'].with_user(1).search([('order_id', '=', create_so.id)], limit=1)
+          so_line.with_user(1).write({
+            'price_unit': record.quotation_amount
+          })
+        create_so.with_user(1).write({
+          'state': 'sale'
+          })
+
+        create_so.with_user(1).write({
+            'partner_id': internal_partner_id,
+            'invoice_status': 'invoiced'
+              })
+      else:
+        create_so = check_so
+        create_so.with_user(1).write({
+          'state': 'sale'
+          })
+    # 2.CREATE INVOICE
+      this_prod_inv_line = []
+      rec_list = [0, 0, {'product_id': internal_product_id,
+      'price_unit': abs(record.payment_amount),
+      'quantity': 1,
+      'currency_id': internal_partner_id_name.currency_id.id}]
+
+      this_prod_inv_line.append(rec_list)
+      out_invoice = env['account.move'].with_company(internal_company_id).create(
+        {
+            'move_type': 'out_invoice',
+            'date': datetime.datetime.today(),
+            'invoice_date': datetime.datetime.today(),
+            'state': 'draft',
+            'partner_id': internal_partner_id,
+            'currency_id': internal_partner_id_name.currency_id.id,
+            'to_check': False,
+            'invoice_line_ids': this_prod_inv_line
+        })
+      # raise UserError(out_invoice)
+
+      out_invoice.with_user(1).write({
+          'partner_id': internal_partner_id,
+          'invoice_origin': create_so.name
+      })
+
+
+      if out_invoice.partner_id:
+        out_invoice.action_post()
+
+
+    # 3.CREATE PAYMENT
+      out_payment = env['account.payment'].with_company(internal_company_id).create(
+          {
+              'payment_type': 'inbound',
+              'amount': abs(record.payment_amount),
+              'date': datetime.datetime.today(),
+              'partner_id': internal_partner_id,
+              'bank_reference': record.update_comments,
+              'currency_id': internal_partner_id_name.currency_id.id
+          })
+
+      out_payment.action_post()
+
+    # 4.RECONCILE PAYMENT AGAINST INVOICES (FOR PAYSTACK ONLY)
+      out_payment.with_user(1).write({
+        'move_id': out_invoice.id,
+        'payment_method_id': int(1),
+        'payment_method_line_id': int(1)
+          })
+      out_invoice.write({
+        'payment_state': 'paid'
+        })
+
+
+   # 5. CREATE POLICY
+      create_insurance = env['insurance.policy'].with_company(internal_company_id).create({
+        'partner_id': internal_partner_id,
+        'company_id': internal_company_id,
+        'yebo_ai': create_so.yebo_ai,
+        'state': 'confirmed',
+        'so_id': create_so.id,
+        'currency_id': 120,
+        'policy_type': create_so.product_id_asset.id,
+        'amount': abs(create_so.amount_total),
+        'asset_value': create_so.asset_value,
+        'assets_type': create_so.asset_type.id,
+        'duration_type': create_so.duration_type,
+        'policy_duration': create_so.policy_duration,
+        'vehicle_brand': create_so.vehicle_brand.id,
+        'vehicle_model': create_so.vehicle_model.id,
+        'vehicle_type': create_so.vehicle_type.id,
+        'vehicle_usage': create_so.vehicle_usage.id,
+        'license_plate': create_so.license_plate,
+        'VehicleRegNo': create_so.license_plate,
+        'CoverType': CoverId,
+        'vin_sn': create_so.vin_sn,
+        'chassis_sn': create_so.chassis_sn,
+        'manufacture_year': create_so.manufacture_year,
+        'gadget_manufacturer': create_so.gadget_manufacturer,
+        'gadget_type_name': create_so.gadget_type_name,
+        'gadget_serial_number': create_so.gadget_serial_number,
+        'hide_inv_button': True,
+        'awaiting_approval': False
+
+      })
+
+      out_invoice.write({
+       'insurance_id': int(create_insurance.id),
+       'insurance_created': True
+
+      })
+      record.write({
+        'policy_id': create_insurance.name,
+        'back_record': 1 })
+      internal_partner_id_name.write({
+       'not_exposed': False
+
+     })
+      if not internal_partner_id_name.title:
+        internal_partner_id_name.write({
+          'title': env['res.partner.title'].with_user(1).search([('name', '=', 'Doctor')], limit=1).id,
+          'relationship_gender': 'male',
+          'bvn': '6789870096734',
+          'nin': '897465879456879',
+          'phone': '08081478181',
+          'mobile': '08081478181',
+          'tax_id': '63546435-743TIN',
+          'id_issue_date': '1980-01-01',
+          'id_type': 'Passport',
+          'lga_id': int(1276),
+          'first_name': (internal_partner_id_name.name).split(' ', 1)[0],
+          'last_name': (internal_partner_id_name.name).split(' ', 1)[1]
+
+        })
+        nok_model = env['partner_next_of_kin']
+        nok_model.create({
+          'parent_nok_id': internal_partner_id_name.id,
+          'nok_surname': 'UNKNOWN',
+          'nok_first_name': 'UNKNOWN',
+          'nok_other_names': 'UNKNOWN',
+          'nok_title': 'UNKNOWN',
+          'nok_date_of_birth': '1980-01-01',
+          'nok_gender': 'Male',
+          'nok_address': 'UNKNOWN',
+          'nok_email': 'test@aol.com',
+          'nok_phone': '09094321786',
+          'nok_address': 'UNKNOWN'
+
+        })
+      record.write({
+        'prsp_nin': 'Processed'
+      })
+      if env.company.name == 'CORNERSTONE INSURANCE':
+        create_insurance.create_insurance_policy()
+        create_insurance.action_copy_insurance_specific_attachment()
+        record.action_send_parameters()
+      elif env.company.name == 'LOGISTIC INSURANCE LIMITED':
+        create_insurance.action_get_policy_attachment()
+        record.action_send_parameters()
+      else:
+        create_insurance.create_insurance_policy()
+        create_insurance.action_copy_insurance_specific_attachment()
+        record.action_send_parameters()
+        # create_insurance.action_get_policy_attachment()
+        # record.action_send_parameters()
+    else:
+      record.write({
+          'error_message': 'customerId, companyId, productId required and payment amount not 0.00'
+        })
+      # raise UserError('customerId, companyId, productId required and payment amount not 0.00')
+      # raise UserError(str('customerId:') + str(internal_partner_id) + str(' companyId: ') + str(internal_company_id) + str(' productId: ') + str(internal_product_id) + str('Payment Amount :') + str(record.payment_amount))
+
+
+
+</field>
+            <field name="interval_number">3</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="False"/>
+        </record>
+
+
+
+
+</odoo>

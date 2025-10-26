@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="nsia_email_template_discharge_voucher" model="mail.template">
+            <field name="name">Claims: Send Discharge Voucher - NSIA INSURANCE</field>
+            <field name="model_id" ref="call_reports.model_claim_details"/>
+            <field name="subject">{{ object.company_id.name }} (Ref {{ object.name }})</field>
+<!--            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted) }}</field>-->
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="description">Used by companies to send discharge certificates</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Hello,
+                        <br/>
+                        <br/>
+                                                <t t-if="object.id">
+                                                    Your Discharge Voucher for policy <span style="font-weight: bold;"><t t-out="object.insurance_id.name"></t></span>
+                                                    is hereby attached.
+                                                    <br/>
+                                                    <br/>
+                                                    Kindly ensure that you sign it and send back to us.
+                                                    <br/>
+                                                    <br/>
+                                                    If you have any queries, quote claim number <span style="font-weight: bold;"><t t-out="object.name"></t></span>
+                                                    when you contact us via any of our channels.
+                                                    <br/>
+                                                    Do not hesitate to contact us if you have any questions.
+                                                </t>
+<!--                        <t t-if="not is_html_empty(object.user_id.signature)">-->
+<!--                            <br/>-->
+<!--                            <br/>-->
+<!--                            <t t-out="object.user_id.signature or ''">&#45;&#45;<br/>Claims Department-->
+<!--                            </t>-->
+<!--                        </t>-->
+                        <br/>
+                        <br/>
+                    </p>
+                </div>
+            </field>
+            <!--            <field name="report_template" ref="action_report_saleorder"/>-->
+            <!--            <field name="report_name">{{ (object.name or '').replace('/','_') }}</field>-->
+            <!--            <field name="lang">{{ object.partner_id.lang }}</field>-->
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="nsia_email_template_policy" model="mail.template">
+            <field name="name">Insurance Policy - NSIA INSURANCE</field>
+            <field name="model_id" ref="call_reports.model_insurance_policy"/>
+            <field name="subject">{{ object.company_id.name }} (Ref {{ object.name }})</field>
+            <!--            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted) }}</field>-->
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="description">Used by companies to send policies when created</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Hello,
+                        <br/>
+                        <br/>
+                        <t t-if="object.id">
+                            Please find your recently purchased insurance policy
+                            <span style="font-weight: bold;">
+                                <t t-out="object.name"></t>
+                            </span>
+                            .
+                            <br/>
+                            <br/>
+
+                            If you have any queries, quote the policy number
+                            <span style="font-weight: bold;">
+                                <t t-out="object.name"></t>
+                            </span>
+                            when you contact us via any of our channels.
+                            <br/>
+                            Do not hesitate to contact us if you have any questions.
+                        </t>
+                        <br/>
+                        <br/>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="nsia_email_template_endorsement" model="mail.template">
+            <field name="name">Insurance Endorsement - NSIA INSURANCE</field>
+            <field name="model_id" ref="call_reports.model_insurance_policy"/>
+            <field name="subject">{{ object.company_id.name }} (Ref {{ object.name }})</field>
+            <!--            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted) }}</field>-->
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="description">Used by companies to send endorsements when created</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Hello,
+                        <br/>
+                        <br/>
+                        <t t-if="object.id">
+                            Please find your recently endorsed insurance policy
+                            <span style="font-weight: bold;">
+                                <t t-out="object.name"></t>
+                            </span>
+                            .
+                            <br/>
+                            <br/>
+
+                            If you have any queries, quote the policy number
+                            <span style="font-weight: bold;">
+                                <t t-out="object.name"></t>
+                            </span>
+                            when you contact us via any of our channels.
+                            <br/>
+                            Do not hesitate to contact us if you have any questions.
+                        </t>
+                        <br/>
+                        <br/>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="nsia_email_template_call_report" model="mail.template">
+            <field name="name">Call Report - NSIA INSURANCE</field>
+            <field name="model_id" ref="call_reports.model_call_report"/>
+            <field name="subject">{{ object.company_id.name }} (Ref {{ object.name }})</field>
+<!--                        <field name="email_to">{{ object._get_visited_emails() }}</field>-->
+<!--            <field name="partner_to">{{ object.partner_id.id }}</field>-->
+            <field name="description">Used to deliver call reports to attendees and where necessary, management</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Hello,
+                        <br/>
+                        <br/>
+                        <t t-if="object.id">
+                            Please find the latest call report for the customer
+                            <span style="font-weight: bold;">
+                                <t t-out="object.partner_id.name"></t>
+                            </span>
+                            .
+                            <br/>
+                            <br/>
+
+                            You can edit and regenerate the report if you are a member of the visiting team.
+                             <br/>
+                            Do not hesitate to contact the creator of the report if you have any questions.
+                        </t>
+                        <br/>
+                        <br/>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

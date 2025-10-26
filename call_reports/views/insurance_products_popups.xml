@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="insurance_details_vehicle_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.vehicle.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="vehicle_brand_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+
+
+                        <field name="asset_value" required="1" widget='monetary'
+                               options="{'currency_field': 'currency_id'}"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+
+                        </div>
+                        <field name="vehicle_brand" required="0"
+                               attrs="{'readonly': [('quote_created', '=', True)]}" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="vehicle_model" required="0"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="vehicle_type" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="vehicle_usage" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="license_plate" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="vin_sn" required="1" attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="chassis_sn" attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="manufacture_year" required="0"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+                      </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+                    </group>
+                </group>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_get_vehicle_details" string="Fetch from VREG" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('license_plate','==',False)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="insurance_details_gadget_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.gadget.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Gadget Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <field name="asset_value" required="1" widget='monetary'
+                               options="{'currency_field': 'currency_id'}"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <!--                        <field name="gadget_type" required="1"/>-->
+                        <field name="gadget_manufacturer" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="gadget_serial_number" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+                    </group>
+                </group>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="insurance_details_health_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.health.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Health Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_state_id" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <!--                        <field name="asset_value" required="1" widget='monetary'-->
+                        <!--                               options="{'currency_field': 'currency_id'}"-->
+                        <!--                               attrs="{'readonly': [('quote_created', '=', True)]}"/>-->
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="available_hospitals" invisible="0" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+                    </group>
+                </group>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="insurance_details_fam_health_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.fam.health.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Health Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_state_id" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                              <field name="product_id_asset" invisible="1"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="purchase_units" readonly="1" string="Number of Dependants"/>
+                        <field name="available_hospitals" invisible="0" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+                    </group>
+                </group>
+                <notebook position="inside">
+                    <page string="Dependents">
+                        <header>
+                            <button name="action_add_dependant_attributes" string="Add Dependant" type="object"
+                                    class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                        </header>
+                        <field name="sub_asset_ids">
+                            <tree editable="bottom">
+                                <field name="full_name" required="True"/>
+                                <field name="date_of_birth"/>
+                                <field name="c_relationship"/>
+                                <field name="relationship_gender"/>
+                                <field name="include_asset" widget="boolean_toggle" />
+                                <button name="action_edit_family_attributes" string="Edit Member" type="object"
+                                    class="oe_highlight"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                </notebook>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_add_dependant_plus_calculate" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+<!--    BUILDING INSURANCE-->
+    <record id="insurance_details_home_contents_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.home.contents.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Home Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="parent_child_type" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <field name="cumulative_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                               readonly="1"/>
+                        <field name="rollup_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                               readonly="1" attrs="{'invisible': [('parent_child_type', '=', 'Parent')]}"/>
+                        <field name="asset_value" required="1" widget='monetary'
+                               options="{'currency_field': 'currency_id'}"
+                               attrs="{'readonly': [('quote_created', '=', True)],'invisible': [('parent_child_type', '=', 'Child')]}" string="Building Value"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="building_type" invisible="1"/>
+                        <field name="building_description" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+
+                    </group>
+                </group>
+                <notebook position="inside">
+                    <page string="Content" attrs="{'invisible': [('parent_child_type', '=', 'Parent')]}">
+                        <field name="sub_asset_ids">
+                            <tree>
+                                <field name="company_id" invisible="1"/>
+                                <field name="sub_asset" invisible="1"/>
+                                <field name="sub_asset_type" invisible="1"/>
+                                <field name="quote_retrieved" invisible="1"/>
+                                <field name="product_id_sub_asset"
+                                       domain="[('company_id','=',parent.partner_company_id), ('sub_asset', '=', True), ('sub_asset_type', '=', 'Content')]"
+                                       readonly="1"/>
+                                <field name="include_asset" widget="boolean_toggle" />
+                                <field name="asset_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                                       string="Value"/>
+                                <field name="description"/>
+                                <button name="open_edit_popup_content_wizard_view" string="Edit"
+                                        type="object"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('quote_retrieved', '=', True)]}"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                </notebook>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_save_record" string="Save" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="insurance_details_contents_only_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.home.contents.only.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Contents Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <field name="rollup_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                               readonly="1"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="building_type" invisible="1"/>
+                        <field name="building_description" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+
+                    </group>
+                </group>
+                <notebook position="inside">
+                    <page string="Content">
+                        <field name="sub_asset_ids">
+                            <tree>
+                                <field name="company_id" invisible="1"/>
+                                <field name="sub_asset" invisible="1"/>
+                                <field name="quote_retrieved" invisible="1"/>
+                                <field name="sub_asset_type" invisible="1"/>
+                                <field name="product_id_sub_asset"
+                                       domain="[('company_id','=',parent.partner_company_id), ('sub_asset', '=', True), ('sub_asset_type', '=', 'Content')]"/>
+                                 <field name="asset_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                                       string="Value"/>
+                                <field name="include_asset" widget="boolean_toggle" />
+                                <field name="description"/>
+                                <button name="open_edit_popup_content_wizard_view" string="Edit"
+                                        type="object"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('quote_retrieved', '=', True)]}"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                </notebook>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_save_record" string="Save" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="insurance_details_building_only_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.building.only.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Gadget Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <field name="asset_value" required="1" widget='monetary'
+                               options="{'currency_field': 'currency_id'}"
+                               attrs="{'readonly': [('quote_created', '=', True)]}" string="Building Value"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="building_type" invisible="1"/>
+                        <field name="building_description" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+
+                    </group>
+                </group>
+
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_save_record" string="Save" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="insurance_details_life_assurance_popup_form" model="ir.ui.view">
+        <field name="name">insurance.life.assurance.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Insured Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <field name="asset_value" required="1" widget='monetary'
+                               options="{'currency_field': 'currency_id'}"
+                               attrs="{'readonly': [('quote_created', '=', True)]}" string="Assured Amount"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="payment_schedule" required="1"
+                               attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="term_duration" required="1" attrs="{'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+
+                    </group>
+                </group>
+
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!--    ACCIDENT INSURANCE-->
+    <record id="insurance_details_accident_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.accident.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Accident Details">
+                <group>
+                    <group>
+<field name="trip_type" invisible="1"/>
+                        <field name="asset_type" invisible="1"/>
+                        <field name="partner_state_id" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="asset_value" string="Insured Value"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+                    </group>
+                    <group>
+
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+                    </group>
+                </group>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!--    TRIP INSURANCE-->
+    <record id="insurance_details_trip_insurance_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.trip.insurance.popup.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Trip Details">
+                <group>
+                    <group>
+
+                        <field name="asset_type" invisible="1"/>
+                        <field name="assets_retrieved" invisible="1"/>
+                        <field name="partner_company_id" invisible="1"/>
+                        <field name="levels_of_approval" invisible="1"/>
+                        <field name="quote_created" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="asset_value" invisible="1"/>
+                        <field name="product_id_asset" invisible="1"/>
+                        <field name="rollup_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                               readonly="1"/>
+                        <label for="policy_duration" string="Policy Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                            <field name="duration_type" class="oe_inline"
+                                   attrs="{'invisible': [('product_id_asset', '=', False)], 'readonly': [('quote_created', '=', True)]}"
+                                   required="1"/>
+                        </div>
+                        <field name="trip_type" invisible="1"/>
+                        <field name="trip_type_name" invisible="0" readonly="1"/>
+                        <field name="airlines" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': ['|',('trip_type_name', '!=', 'Air'),('trip_type_local', '!=', 'intl')], 'required': [('trip_type_local', '!=', 'local'),('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="bus_companies"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', '!=', 'Bus')], 'required': [('trip_type_name', '=', 'Bus')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="airlines_l"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': ['|',('trip_type_local', '!=', 'local'),('trip_type_name', '!=', 'Air')], 'required': [('trip_type_local', '=', 'local'),('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="ticket_number" attrs="{'invisible': [('trip_type_name', 'not in', ['Air', 'Rail'])], 'required': [('trip_type_name', 'in', ['Air', 'Rail'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="trip_direction" widget="radio" options="{'horizontal': true}"
+                               attrs="{'invisible': [('trip_type_name', 'not in', ['Air', 'Rail'])], 'required': [('trip_type_name', 'in', ['Air', 'Rail'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="trip_type_local" widget="radio" options="{'horizontal': true}"
+                               attrs="{'invisible': [('trip_type_name', '!=', 'Air')], 'required': [('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="trip_start"
+                               attrs="{'required': [('trip_type_name', 'in', ['Air', 'Rail', 'Car'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="trip_end"
+                               attrs="{'required': [('trip_type_name', 'in', ['Air', 'Rail', 'Car'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="state_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', 'not in', ['Bus', 'Car'])], 'required': [('trip_type_name', 'in', ['Bus', 'Car'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="lga_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', 'not in', ['Bus', 'Car'])], 'required': [('trip_type_name', 'in', ['Bus', 'Car'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="state_id_to"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', 'not in', ['Bus', 'Car'])], 'required': [('trip_type_name', 'in', ['Bus', 'Car'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="lga_id_to" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', 'not in', ['Bus', 'Car'])], 'required': [('trip_type_name', 'in', ['Bus', 'Car'])], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="start_port"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', '!=', 'Sea')], 'required': [('trip_type_name', '=', 'Sea')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="end_port"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', '!=', 'Sea')], 'required': [('trip_type_name', '=', 'Sea')], 'readonly': [('quote_created', '=', True)]}"/>
+<!--                                                                                    LOCAL-->
+                        <field name="flight_from_l" domain="[('local','=',True)]"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': ['|',('trip_type_local', '!=', 'local'),('trip_type_name', '!=', 'Air')], 'required': ['&amp;',('trip_type_local', '=', 'local'),('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="flight_to_l" domain="[('local','=',True)]"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': ['|',('trip_type_name', '!=', 'Air'),('trip_type_local', '!=', 'local')], 'required': ['&amp;',('trip_type_local', '=', 'local'),('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+<!--                                                                                INTL-->
+                        <field name="flight_from" domain="[('local','=',False)]"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': ['|',('trip_type_name', '!=', 'Air'),('trip_type_local', '!=', 'intl')], 'required': ['&amp;',('trip_type_local', '=', 'intl'),('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="flight_to" domain="[('local','=',False)]"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': ['|',('trip_type_name', '!=', 'Air'),('trip_type_local', '!=', 'intl')], 'required': ['&amp;',('trip_type_local', '=', 'intl'),('trip_type_name', '=', 'Air')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <!--TRAIN-->
+                        <field name="rail_from" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', '!=', 'Rail')], 'required': [('trip_type_name', '=', 'Rail')], 'readonly': [('quote_created', '=', True)]}"/>
+                        <field name="rail_to" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               attrs="{'invisible': [('trip_type_name', '!=', 'Rail')], 'required': [('trip_type_name', '=', 'Rail')], 'readonly': [('quote_created', '=', True)]}"/>
+<field name="quote_amount" attrs="{'invisible': [('quote_amount', '=', 0)]}" readonly="1"/>
+
+
+                    </group>
+                    <group>
+                        <field name="product_terms" readonly="1"/>
+                        <field name="attachment_ids" attrs="{'readonly': [('quote_created', '=', True)]}" widget="many2many_binary" class="oe_inline"/>
+
+                    </group>
+                </group>
+                <notebook position="inside">
+                    <page string="Bundle">
+                        <field name="sub_asset_ids">
+                            <tree editable="bottom">
+                                <field name="company_id" invisible="1"/>
+                                <field name="sub_asset" invisible="1"/>
+                                <field name="sub_asset_type" invisible="1"/>
+                                <field name="quote_retrieved" invisible="1"/>
+                                <field name="product_id_sub_asset"
+                                       domain="[('company_id','=',parent.partner_company_id), ('sub_asset', '=', True), ('sub_asset_type', '=', 'Trip')]"
+                                       readonly="True"/>
+                                <field name="asset_value" widget='monetary' options="{'currency_field': 'currency_id'}"
+                                       string="Value"/>
+                                <field name="include_asset" widget="boolean_toggle" />
+                                <field name="description"/>
+                                <button name="open_edit_popup_trip_wizard_view" string="Edit"
+                                        type="object"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('quote_retrieved', '=', True)]}"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                </notebook>
+                <footer>
+                    <button special="cancel"
+                            string="Cancel"
+                            class="btn-secondary"/>
+                    <button name="action_main_get_quote_calculator" string="Calculate Quote" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_save_record" string="Save" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('quote_created', '=', True)]}"/>
+                    <button name="action_quote_confirm" string="CONFIRM" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+                    <button name="action_save_record" string="SAVE" type="object"
+                            class="btn-success" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_leads"/>
+                    <button name="action_open_main_so_window" string="View Quotation" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('quote_amount', '=', 0), ('quote_created', '=', True)]}" groups="call_reports.group_submit_quotations"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_employee_form_inherit" model="ir.ui.view">
+            <field name="name">hr.agent.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//field[@name='job_id']" position="after">
+<!--                        <field name="approver" optional="show"/>-->
+                        <field name="base_salary" optional="show"/>
+                        <field name="salary_type" optional="show"/>
+                        <field name="commission_rate" optional="show" attrs="{'invisible':[('salary_type','=','fixed')],
+                         'required': [('salary_type','!=', 'fixed')]}"/>
+                        <field name="last_salary_date" optional="show"/>
+                        <field name="note_field" optional="show"/>
+                    </xpath>
+                    <xpath expr="//field[@name='tz']" position="after">
+                        <field name="approver" optional="show"/>
+                                                <field name="salary_type" invisible="1"/>
+
+                    </xpath>
+                </data>
+            </field>
+        </record>
+
+    </data>
+
+
+</odoo>

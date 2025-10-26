@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="transient_approvals_view_form" model="ir.ui.view">
+        <field name="name">transient.approvals.view.form</field>
+        <field name="model">transient.approvals</field>
+        <field name="arch" type="xml">
+            <form string="Awaiting Approvals" create="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="ins_employee_id" readonly="1"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="approval_type" readonly="1"/>
+                            <field name="so_id" readonly="1" attrs="{'invisible': [('approval_type','!=', 'Quotation')]}"/>
+
+                            <field name="approval_status" readonly="1"/>
+                             <field name="approval_sub_status" readonly="1"/>
+<!--                            <field name="current_level" readonly="1"/>-->
+<!--                            <field name="approver_ids" widget="many2many_tags" options="{'color_field': 'color'}" readonly="1"/>-->
+                            <field name="approver_id" readonly="1"/>
+                            <field name="approval_item_id" invisible="1"/>
+                            <field name="owned" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="comments" readonly="1"/>
+                            <field name="outgoing_notes" attrs="{'readonly': [('approval_status','in', ['Approved', 'Rejected'])]}"/>
+
+<!--                            <button name="action_take_ownership"-->
+<!--                                    groups="call_reports.group_claim_approver,call_reports.group_quotation_approver,call_reports.group_policy_approver"-->
+<!--                                    string="TAKE OWNERSHIP"-->
+<!--                                    type="object"-->
+<!--                                    class="btn-danger" attrs="{'invisible':[('owned','!=','False'),('approval_status','!=','Pending')]}"/>-->
+                            <button name="action_reject_button"
+                                    groups="call_reports.group_claim_approver,call_reports.group_quotation_approver,call_reports.group_policy_approver"
+                                    string="REJECT"
+                                    type="object"
+                                    class="btn-danger" attrs="{'invisible':[('approval_status','!=','Pending')]}"/>
+                            <button name="action_approve_button"
+                                    groups="call_reports.group_claim_approver,call_reports.group_quotation_approver,call_reports.group_policy_approver"
+                                    string="APPROVE"
+                                    type="object"
+                                    class="btn-success" attrs="{'invisible':[('approval_status','!=','Pending')]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="transient_approvals_view_tree" model="ir.ui.view">
+        <field name="name">transient.approvals.view.tree</field>
+        <field name="model">transient.approvals</field>
+        <field name="arch" type="xml">
+            <tree string="Approvals Tree" create="false">
+<!--                <header>-->
+<!--                    <button name="action_approve_button_all"-->
+<!--                            groups="call_reports.group_claim_approver,call_reports.group_quotation_approver,call_reports.group_policy_approver"-->
+<!--                            string="Approve Selected"-->
+<!--                            type="object"-->
+<!--                            class="btn-success"/>-->
+<!--                    <button name="action_reject_button_all"-->
+<!--                            groups="call_reports.group_claim_approver,call_reports.group_quotation_approver,call_reports.group_policy_approver"-->
+<!--                            string="Reject Selected"-->
+<!--                            type="object"-->
+<!--                            class="btn-danger"/>-->
+<!--                </header>-->
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="create_date"/>
+                <field name="approval_type"/>
+<!--                <field name="approval_status"/>-->
+                <field name="approval_sub_status"/>
+                <field name="owned" invisible="1"/>
+                <field name="approver_id" readonly="1"/>
+<!--                <field name="comments"/>-->
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

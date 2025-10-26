@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="issuingcountry_1_type" model="issuingcountry.names">
+            <field name="name">Afghanistan</field>
+        </record>
+        <record id="issuingcountry_2_type" model="issuingcountry.names">
+            <field name="name">Aland Islands</field>
+        </record>
+        <record id="issuingcountry_3_type" model="issuingcountry.names">
+            <field name="name">Albania</field>
+        </record>
+        <record id="issuingcountry_4_type" model="issuingcountry.names">
+            <field name="name">Algeria</field>
+        </record>
+        <record id="issuingcountry_5_type" model="issuingcountry.names">
+            <field name="name">American Samoa</field>
+        </record>
+        <record id="issuingcountry_6_type" model="issuingcountry.names">
+            <field name="name">Andorra</field>
+        </record>
+        <record id="issuingcountry_7_type" model="issuingcountry.names">
+            <field name="name">Angola</field>
+        </record>
+        <record id="issuingcountry_8_type" model="issuingcountry.names">
+            <field name="name">Anguilla</field>
+        </record>
+        <record id="issuingcountry_9_type" model="issuingcountry.names">
+            <field name="name">Antarctica</field>
+        </record>
+        <record id="issuingcountry_10_type" model="issuingcountry.names">
+            <field name="name">Antigua and Barbuda</field>
+        </record>
+        <record id="issuingcountry_11_type" model="issuingcountry.names">
+            <field name="name">Argentina</field>
+        </record>
+        <record id="issuingcountry_12_type" model="issuingcountry.names">
+            <field name="name">Armenia</field>
+        </record>
+        <record id="issuingcountry_13_type" model="issuingcountry.names">
+            <field name="name">Aruba</field>
+        </record>
+        <record id="issuingcountry_14_type" model="issuingcountry.names">
+            <field name="name">Ascension</field>
+        </record>
+        <record id="issuingcountry_15_type" model="issuingcountry.names">
+            <field name="name">Ascension St Helena &#38; Tristan</field>
+        </record>
+        <record id="issuingcountry_16_type" model="issuingcountry.names">
+            <field name="name">Australia</field>
+        </record>
+        <record id="issuingcountry_17_type" model="issuingcountry.names">
+            <field name="name">Austria</field>
+        </record>
+        <record id="issuingcountry_18_type" model="issuingcountry.names">
+            <field name="name">Azerbaijan</field>
+        </record>
+        <record id="issuingcountry_19_type" model="issuingcountry.names">
+            <field name="name">Bahamas</field>
+        </record>
+        <record id="issuingcountry_20_type" model="issuingcountry.names">
+            <field name="name">Bahrain</field>
+        </record>
+        <record id="issuingcountry_21_type" model="issuingcountry.names">
+            <field name="name">Bangladesh</field>
+        </record>
+        <record id="issuingcountry_22_type" model="issuingcountry.names">
+            <field name="name">Barbados</field>
+        </record>
+        <record id="issuingcountry_23_type" model="issuingcountry.names">
+            <field name="name">Belarus</field>
+        </record>
+        <record id="issuingcountry_24_type" model="issuingcountry.names">
+            <field name="name">Belgium</field>
+        </record>
+        <record id="issuingcountry_25_type" model="issuingcountry.names">
+            <field name="name">Belize</field>
+        </record>
+        <record id="issuingcountry_26_type" model="issuingcountry.names">
+            <field name="name">Benin</field>
+        </record>
+        <record id="issuingcountry_27_type" model="issuingcountry.names">
+            <field name="name">Bermuda</field>
+        </record>
+        <record id="issuingcountry_28_type" model="issuingcountry.names">
+            <field name="name">Bhutan</field>
+        </record>
+        <record id="issuingcountry_29_type" model="issuingcountry.names">
+            <field name="name">Bolivia</field>
+        </record>
+        <record id="issuingcountry_30_type" model="issuingcountry.names">
+            <field name="name">Bonaire Saint Eustatius and Saba</field>
+        </record>
+        <record id="issuingcountry_31_type" model="issuingcountry.names">
+            <field name="name">Bosnia and Herzegovina</field>
+        </record>
+        <record id="issuingcountry_32_type" model="issuingcountry.names">
+            <field name="name">Botswana</field>
+        </record>
+        <record id="issuingcountry_33_type" model="issuingcountry.names">
+            <field name="name">Bouvet Island</field>
+        </record>
+        <record id="issuingcountry_34_type" model="issuingcountry.names">
+            <field name="name">Brazil</field>
+        </record>
+        <record id="issuingcountry_35_type" model="issuingcountry.names">
+            <field name="name">British Indian Ocean Territo</field>
+        </record>
+        <record id="issuingcountry_36_type" model="issuingcountry.names">
+            <field name="name">Brunei</field>
+        </record>
+        <record id="issuingcountry_37_type" model="issuingcountry.names">
+            <field name="name">Bulgaria</field>
+        </record>
+        <record id="issuingcountry_38_type" model="issuingcountry.names">
+            <field name="name">Burkina Faso</field>
+        </record>
+        <record id="issuingcountry_39_type" model="issuingcountry.names">
+            <field name="name">Burundi</field>
+        </record>
+        <record id="issuingcountry_40_type" model="issuingcountry.names">
+            <field name="name">Cote dIvoire</field>
+        </record>
+        <record id="issuingcountry_41_type" model="issuingcountry.names">
+            <field name="name">Cambodia</field>
+        </record>
+        <record id="issuingcountry_42_type" model="issuingcountry.names">
+            <field name="name">Cameroon</field>
+        </record>
+        <record id="issuingcountry_43_type" model="issuingcountry.names">
+            <field name="name">Canada</field>
+        </record>
+        <record id="issuingcountry_44_type" model="issuingcountry.names">
+            <field name="name">Canary Islands</field>
+        </record>
+        <record id="issuingcountry_45_type" model="issuingcountry.names">
+            <field name="name">Cape Verde</field>
+        </record>
+        <record id="issuingcountry_46_type" model="issuingcountry.names">
+            <field name="name">Cayman Islands</field>
+        </record>
+        <record id="issuingcountry_47_type" model="issuingcountry.names">
+            <field name="name">Central African Republic</field>
+        </record>
+        <record id="issuingcountry_48_type" model="issuingcountry.names">
+            <field name="name">Chad</field>
+        </record>
+        <record id="issuingcountry_49_type" model="issuingcountry.names">
+            <field name="name">Chile</field>
+        </record>
+        <record id="issuingcountry_50_type" model="issuingcountry.names">
+            <field name="name">China</field>
+        </record>
+        <record id="issuingcountry_51_type" model="issuingcountry.names">
+            <field name="name">China Taiwan</field>
+        </record>
+        <record id="issuingcountry_52_type" model="issuingcountry.names">
+            <field name="name">Christmas Island</field>
+        </record>
+        <record id="issuingcountry_53_type" model="issuingcountry.names">
+            <field name="name">Cocos (Keeling) Islands</field>
+        </record>
+        <record id="issuingcountry_54_type" model="issuingcountry.names">
+            <field name="name">Colombia</field>
+        </record>
+        <record id="issuingcountry_55_type" model="issuingcountry.names">
+            <field name="name">Comoros</field>
+        </record>
+        <record id="issuingcountry_56_type" model="issuingcountry.names">
+            <field name="name">Congo Democratic Republic</field>
+        </record>
+        <record id="issuingcountry_57_type" model="issuingcountry.names">
+            <field name="name">Congo Republic</field>
+        </record>
+        <record id="issuingcountry_58_type" model="issuingcountry.names">
+            <field name="name">Cook Islands</field>
+        </record>
+        <record id="issuingcountry_59_type" model="issuingcountry.names">
+            <field name="name">Costa Rica</field>
+        </record>
+        <record id="issuingcountry_60_type" model="issuingcountry.names">
+            <field name="name">Croatia</field>
+        </record>
+        <record id="issuingcountry_61_type" model="issuingcountry.names">
+            <field name="name">Cuba</field>
+        </record>
+        <record id="issuingcountry_62_type" model="issuingcountry.names">
+            <field name="name">Curacao</field>
+        </record>
+        <record id="issuingcountry_63_type" model="issuingcountry.names">
+            <field name="name">Cyprus</field>
+        </record>
+        <record id="issuingcountry_64_type" model="issuingcountry.names">
+            <field name="name">Czech Republic</field>
+        </record>
+        <record id="issuingcountry_65_type" model="issuingcountry.names">
+            <field name="name">Denmark</field>
+        </record>
+        <record id="issuingcountry_66_type" model="issuingcountry.names">
+            <field name="name">Diego Garcia</field>
+        </record>
+        <record id="issuingcountry_67_type" model="issuingcountry.names">
+            <field name="name">Djibouti</field>
+        </record>
+        <record id="issuingcountry_68_type" model="issuingcountry.names">
+            <field name="name">Dominica</field>
+        </record>
+        <record id="issuingcountry_69_type" model="issuingcountry.names">
+            <field name="name">Dominican Republic</field>
+        </record>
+        <record id="issuingcountry_70_type" model="issuingcountry.names">
+            <field name="name">Ecuador</field>
+        </record>
+        <record id="issuingcountry_71_type" model="issuingcountry.names">
+            <field name="name">Egypt</field>
+        </record>
+        <record id="issuingcountry_72_type" model="issuingcountry.names">
+            <field name="name">El Salvador</field>
+        </record>
+        <record id="issuingcountry_73_type" model="issuingcountry.names">
+            <field name="name">Equatorial Guinea</field>
+        </record>
+        <record id="issuingcountry_74_type" model="issuingcountry.names">
+            <field name="name">Eritrea</field>
+        </record>
+        <record id="issuingcountry_75_type" model="issuingcountry.names">
+            <field name="name">Estonia</field>
+        </record>
+        <record id="issuingcountry_76_type" model="issuingcountry.names">
+            <field name="name">Eswatini</field>
+        </record>
+        <record id="issuingcountry_77_type" model="issuingcountry.names">
+            <field name="name">Ethiopia</field>
+        </record>
+        <record id="issuingcountry_78_type" model="issuingcountry.names">
+            <field name="name">Falkland Islands</field>
+        </record>
+        <record id="issuingcountry_79_type" model="issuingcountry.names">
+            <field name="name">Faroe Islands</field>
+        </record>
+        <record id="issuingcountry_80_type" model="issuingcountry.names">
+            <field name="name">Fiji</field>
+        </record>
+        <record id="issuingcountry_81_type" model="issuingcountry.names">
+            <field name="name">Finland</field>
+        </record>
+        <record id="issuingcountry_82_type" model="issuingcountry.names">
+            <field name="name">France</field>
+        </record>
+        <record id="issuingcountry_83_type" model="issuingcountry.names">
+            <field name="name">French Guiana</field>
+        </record>
+        <record id="issuingcountry_84_type" model="issuingcountry.names">
+            <field name="name">French Polynesia</field>
+        </record>
+        <record id="issuingcountry_85_type" model="issuingcountry.names">
+            <field name="name">French Southern Territories</field>
+        </record>
+        <record id="issuingcountry_86_type" model="issuingcountry.names">
+            <field name="name">Gabon</field>
+        </record>
+        <record id="issuingcountry_87_type" model="issuingcountry.names">
+            <field name="name">Gambia</field>
+        </record>
+        <record id="issuingcountry_88_type" model="issuingcountry.names">
+            <field name="name">Georgia</field>
+        </record>
+        <record id="issuingcountry_89_type" model="issuingcountry.names">
+            <field name="name">Germany</field>
+        </record>
+        <record id="issuingcountry_90_type" model="issuingcountry.names">
+            <field name="name">Ghana</field>
+        </record>
+        <record id="issuingcountry_91_type" model="issuingcountry.names">
+            <field name="name">Gibraltar</field>
+        </record>
+        <record id="issuingcountry_92_type" model="issuingcountry.names">
+            <field name="name">Great Britain</field>
+        </record>
+        <record id="issuingcountry_93_type" model="issuingcountry.names">
+            <field name="name">Greece</field>
+        </record>
+        <record id="issuingcountry_94_type" model="issuingcountry.names">
+            <field name="name">Greenland</field>
+        </record>
+        <record id="issuingcountry_95_type" model="issuingcountry.names">
+            <field name="name">Grenada</field>
+        </record>
+        <record id="issuingcountry_96_type" model="issuingcountry.names">
+            <field name="name">Guadeloupe</field>
+        </record>
+        <record id="issuingcountry_97_type" model="issuingcountry.names">
+            <field name="name">Guam</field>
+        </record>
+        <record id="issuingcountry_98_type" model="issuingcountry.names">
+            <field name="name">Guatemala</field>
+        </record>
+        <record id="issuingcountry_99_type" model="issuingcountry.names">
+            <field name="name">Guernsey</field>
+        </record>
+        <record id="issuingcountry_100_type" model="issuingcountry.names">
+            <field name="name">Guinea Republic</field>
+        </record>
+        <record id="issuingcountry_101_type" model="issuingcountry.names">
+            <field name="name">Guinea-Bissau</field>
+        </record>
+        <record id="issuingcountry_102_type" model="issuingcountry.names">
+            <field name="name">Guyana</field>
+        </record>
+        <record id="issuingcountry_103_type" model="issuingcountry.names">
+            <field name="name">Haiti</field>
+        </record>
+        <record id="issuingcountry_104_type" model="issuingcountry.names">
+            <field name="name">Heard Island And Mcdonald Island</field>
+        </record>
+        <record id="issuingcountry_105_type" model="issuingcountry.names">
+            <field name="name">Honduras</field>
+        </record>
+        <record id="issuingcountry_106_type" model="issuingcountry.names">
+            <field name="name">Hong Kong</field>
+        </record>
+        <record id="issuingcountry_107_type" model="issuingcountry.names">
+            <field name="name">Hungary</field>
+        </record>
+        <record id="issuingcountry_108_type" model="issuingcountry.names">
+            <field name="name">Iceland</field>
+        </record>
+        <record id="issuingcountry_109_type" model="issuingcountry.names">
+            <field name="name">India</field>
+        </record>
+        <record id="issuingcountry_110_type" model="issuingcountry.names">
+            <field name="name">Indonesia</field>
+        </record>
+        <record id="issuingcountry_111_type" model="issuingcountry.names">
+            <field name="name">Iran</field>
+        </record>
+        <record id="issuingcountry_112_type" model="issuingcountry.names">
+            <field name="name">Iraq</field>
+        </record>
+        <record id="issuingcountry_113_type" model="issuingcountry.names">
+            <field name="name">Ireland</field>
+        </record>
+        <record id="issuingcountry_114_type" model="issuingcountry.names">
+            <field name="name">Isle of Man</field>
+        </record>
+        <record id="issuingcountry_115_type" model="issuingcountry.names">
+            <field name="name">Israel</field>
+        </record>
+        <record id="issuingcountry_116_type" model="issuingcountry.names">
+            <field name="name">Italy</field>
+        </record>
+        <record id="issuingcountry_117_type" model="issuingcountry.names">
+            <field name="name">Jamaica</field>
+        </record>
+        <record id="issuingcountry_118_type" model="issuingcountry.names">
+            <field name="name">Japan</field>
+        </record>
+        <record id="issuingcountry_119_type" model="issuingcountry.names">
+            <field name="name">Jersey</field>
+        </record>
+        <record id="issuingcountry_120_type" model="issuingcountry.names">
+            <field name="name">Jordan</field>
+        </record>
+        <record id="issuingcountry_121_type" model="issuingcountry.names">
+            <field name="name">Kazakstan</field>
+        </record>
+        <record id="issuingcountry_122_type" model="issuingcountry.names">
+            <field name="name">Kenya</field>
+        </record>
+        <record id="issuingcountry_123_type" model="issuingcountry.names">
+            <field name="name">Kiribati</field>
+        </record>
+        <record id="issuingcountry_124_type" model="issuingcountry.names">
+            <field name="name">Korea (South Korea) Republic</field>
+        </record>
+        <record id="issuingcountry_125_type" model="issuingcountry.names">
+            <field name="name">Korea Dem. Peo. Rep.</field>
+        </record>
+        <record id="issuingcountry_126_type" model="issuingcountry.names">
+            <field name="name">Kosovo</field>
+        </record>
+        <record id="issuingcountry_127_type" model="issuingcountry.names">
+            <field name="name">Kuwait</field>
+        </record>
+        <record id="issuingcountry_128_type" model="issuingcountry.names">
+            <field name="name">Kyrgyzstan</field>
+        </record>
+        <record id="issuingcountry_129_type" model="issuingcountry.names">
+            <field name="name">Laos Peoples Democratic Republic</field>
+        </record>
+        <record id="issuingcountry_130_type" model="issuingcountry.names">
+            <field name="name">Latvia</field>
+        </record>
+        <record id="issuingcountry_131_type" model="issuingcountry.names">
+            <field name="name">Lebanon</field>
+        </record>
+        <record id="issuingcountry_132_type" model="issuingcountry.names">
+            <field name="name">Lesotho</field>
+        </record>
+        <record id="issuingcountry_133_type" model="issuingcountry.names">
+            <field name="name">Liberia</field>
+        </record>
+        <record id="issuingcountry_134_type" model="issuingcountry.names">
+            <field name="name">Libyan</field>
+        </record>
+        <record id="issuingcountry_135_type" model="issuingcountry.names">
+            <field name="name">Liechtenstein</field>
+        </record>
+        <record id="issuingcountry_136_type" model="issuingcountry.names">
+            <field name="name">Lithuania</field>
+        </record>
+        <record id="issuingcountry_137_type" model="issuingcountry.names">
+            <field name="name">Luxembourg</field>
+        </record>
+        <record id="issuingcountry_138_type" model="issuingcountry.names">
+            <field name="name">Macao</field>
+        </record>
+        <record id="issuingcountry_139_type" model="issuingcountry.names">
+            <field name="name">Macedonia</field>
+        </record>
+        <record id="issuingcountry_140_type" model="issuingcountry.names">
+            <field name="name">Madagascar</field>
+        </record>
+        <record id="issuingcountry_141_type" model="issuingcountry.names">
+            <field name="name">Malawi</field>
+        </record>
+        <record id="issuingcountry_142_type" model="issuingcountry.names">
+            <field name="name">Malaysia</field>
+        </record>
+        <record id="issuingcountry_143_type" model="issuingcountry.names">
+            <field name="name">Maldives</field>
+        </record>
+        <record id="issuingcountry_144_type" model="issuingcountry.names">
+            <field name="name">Mali</field>
+        </record>
+        <record id="issuingcountry_145_type" model="issuingcountry.names">
+            <field name="name">Malta</field>
+        </record>
+        <record id="issuingcountry_146_type" model="issuingcountry.names">
+            <field name="name">Mariana Islands</field>
+        </record>
+        <record id="issuingcountry_147_type" model="issuingcountry.names">
+            <field name="name">Marshall Islands</field>
+        </record>
+        <record id="issuingcountry_148_type" model="issuingcountry.names">
+            <field name="name">Martinique</field>
+        </record>
+        <record id="issuingcountry_149_type" model="issuingcountry.names">
+            <field name="name">Mauritania</field>
+        </record>
+        <record id="issuingcountry_150_type" model="issuingcountry.names">
+            <field name="name">Mauritius</field>
+        </record>
+        <record id="issuingcountry_151_type" model="issuingcountry.names">
+            <field name="name">Mayotte</field>
+        </record>
+        <record id="issuingcountry_152_type" model="issuingcountry.names">
+            <field name="name">Mexico</field>
+        </record>
+        <record id="issuingcountry_153_type" model="issuingcountry.names">
+            <field name="name">Micronesia</field>
+        </record>
+        <record id="issuingcountry_154_type" model="issuingcountry.names">
+            <field name="name">Moldova</field>
+        </record>
+        <record id="issuingcountry_155_type" model="issuingcountry.names">
+            <field name="name">Monaco</field>
+        </record>
+        <record id="issuingcountry_156_type" model="issuingcountry.names">
+            <field name="name">Mongolia</field>
+        </record>
+        <record id="issuingcountry_157_type" model="issuingcountry.names">
+            <field name="name">Montenegro</field>
+        </record>
+        <record id="issuingcountry_158_type" model="issuingcountry.names">
+            <field name="name">Montserrat</field>
+        </record>
+        <record id="issuingcountry_159_type" model="issuingcountry.names">
+            <field name="name">Morocco</field>
+        </record>
+        <record id="issuingcountry_160_type" model="issuingcountry.names">
+            <field name="name">Mozambique</field>
+        </record>
+        <record id="issuingcountry_161_type" model="issuingcountry.names">
+            <field name="name">Myanmar</field>
+        </record>
+        <record id="issuingcountry_162_type" model="issuingcountry.names">
+            <field name="name">Namibia</field>
+        </record>
+        <record id="issuingcountry_163_type" model="issuingcountry.names">
+            <field name="name">Nauru</field>
+        </record>
+        <record id="issuingcountry_164_type" model="issuingcountry.names">
+            <field name="name">Nepal</field>
+        </record>
+        <record id="issuingcountry_165_type" model="issuingcountry.names">
+            <field name="name">Netherlands</field>
+        </record>
+        <record id="issuingcountry_166_type" model="issuingcountry.names">
+            <field name="name">Netherlands Antilles</field>
+        </record>
+        <record id="issuingcountry_167_type" model="issuingcountry.names">
+            <field name="name">New Caledonia</field>
+        </record>
+        <record id="issuingcountry_168_type" model="issuingcountry.names">
+            <field name="name">New Zealand</field>
+        </record>
+        <record id="issuingcountry_169_type" model="issuingcountry.names">
+            <field name="name">Nicaragua</field>
+        </record>
+        <record id="issuingcountry_170_type" model="issuingcountry.names">
+            <field name="name">Niger</field>
+        </record>
+        <record id="issuingcountry_171_type" model="issuingcountry.names">
+            <field name="name">Nigeria</field>
+        </record>
+        <record id="issuingcountry_172_type" model="issuingcountry.names">
+            <field name="name">Niue</field>
+        </record>
+        <record id="issuingcountry_173_type" model="issuingcountry.names">
+            <field name="name">Norfolk Island</field>
+        </record>
+        <record id="issuingcountry_174_type" model="issuingcountry.names">
+            <field name="name">Norway</field>
+        </record>
+        <record id="issuingcountry_175_type" model="issuingcountry.names">
+            <field name="name">Oman</field>
+        </record>
+        <record id="issuingcountry_176_type" model="issuingcountry.names">
+            <field name="name">Pakistan</field>
+        </record>
+        <record id="issuingcountry_177_type" model="issuingcountry.names">
+            <field name="name">Palau</field>
+        </record>
+        <record id="issuingcountry_178_type" model="issuingcountry.names">
+            <field name="name">Palestine</field>
+        </record>
+        <record id="issuingcountry_179_type" model="issuingcountry.names">
+            <field name="name">Panama</field>
+        </record>
+        <record id="issuingcountry_180_type" model="issuingcountry.names">
+            <field name="name">Papua New Guinea</field>
+        </record>
+        <record id="issuingcountry_181_type" model="issuingcountry.names">
+            <field name="name">Paraguay</field>
+        </record>
+        <record id="issuingcountry_182_type" model="issuingcountry.names">
+            <field name="name">Peru</field>
+        </record>
+        <record id="issuingcountry_183_type" model="issuingcountry.names">
+            <field name="name">Philippines</field>
+        </record>
+        <record id="issuingcountry_184_type" model="issuingcountry.names">
+            <field name="name">Pitcairn Island</field>
+        </record>
+        <record id="issuingcountry_185_type" model="issuingcountry.names">
+            <field name="name">Poland</field>
+        </record>
+        <record id="issuingcountry_186_type" model="issuingcountry.names">
+            <field name="name">Portugal</field>
+        </record>
+        <record id="issuingcountry_187_type" model="issuingcountry.names">
+            <field name="name">Puerto Rico</field>
+        </record>
+        <record id="issuingcountry_188_type" model="issuingcountry.names">
+            <field name="name">Qatar</field>
+        </record>
+        <record id="issuingcountry_189_type" model="issuingcountry.names">
+            <field name="name">Reunion</field>
+        </record>
+        <record id="issuingcountry_190_type" model="issuingcountry.names">
+            <field name="name">Romania</field>
+        </record>
+        <record id="issuingcountry_191_type" model="issuingcountry.names">
+            <field name="name">Russian Federation</field>
+        </record>
+        <record id="issuingcountry_192_type" model="issuingcountry.names">
+            <field name="name">Rwanda</field>
+        </record>
+        <record id="issuingcountry_193_type" model="issuingcountry.names">
+            <field name="name">Saint Barth</field>
+        </record>
+        <record id="issuingcountry_194_type" model="issuingcountry.names">
+            <field name="name">Saint Kitts and Nevis</field>
+        </record>
+        <record id="issuingcountry_195_type" model="issuingcountry.names">
+            <field name="name">Saint Lucia</field>
+        </record>
+        <record id="issuingcountry_196_type" model="issuingcountry.names">
+            <field name="name">Saint Martin</field>
+        </record>
+        <record id="issuingcountry_197_type" model="issuingcountry.names">
+            <field name="name">Saint Pierre and Miquelon</field>
+        </record>
+        <record id="issuingcountry_198_type" model="issuingcountry.names">
+            <field name="name">San Marino</field>
+        </record>
+        <record id="issuingcountry_199_type" model="issuingcountry.names">
+            <field name="name">Sao Tome and Principe</field>
+        </record>
+        <record id="issuingcountry_200_type" model="issuingcountry.names">
+            <field name="name">Saudi Arabia</field>
+        </record>
+        <record id="issuingcountry_201_type" model="issuingcountry.names">
+            <field name="name">Senegal</field>
+        </record>
+        <record id="issuingcountry_202_type" model="issuingcountry.names">
+            <field name="name">Serbia</field>
+        </record>
+        <record id="issuingcountry_203_type" model="issuingcountry.names">
+            <field name="name">Seychelles</field>
+        </record>
+        <record id="issuingcountry_204_type" model="issuingcountry.names">
+            <field name="name">Sierra Leone</field>
+        </record>
+        <record id="issuingcountry_205_type" model="issuingcountry.names">
+            <field name="name">Singapore</field>
+        </record>
+        <record id="issuingcountry_206_type" model="issuingcountry.names">
+            <field name="name">Saint Maarten</field>
+        </record>
+        <record id="issuingcountry_207_type" model="issuingcountry.names">
+            <field name="name">Slovakia</field>
+        </record>
+        <record id="issuingcountry_208_type" model="issuingcountry.names">
+            <field name="name">Slovenia</field>
+        </record>
+        <record id="issuingcountry_209_type" model="issuingcountry.names">
+            <field name="name">Solomon Islands</field>
+        </record>
+        <record id="issuingcountry_210_type" model="issuingcountry.names">
+            <field name="name">Somalia</field>
+        </record>
+        <record id="issuingcountry_211_type" model="issuingcountry.names">
+            <field name="name">South Africa</field>
+        </record>
+        <record id="issuingcountry_212_type" model="issuingcountry.names">
+            <field name="name">South Georgia and Sandwich</field>
+        </record>
+        <record id="issuingcountry_213_type" model="issuingcountry.names">
+            <field name="name">South Sudan</field>
+        </record>
+        <record id="issuingcountry_214_type" model="issuingcountry.names">
+            <field name="name">Spain</field>
+        </record>
+        <record id="issuingcountry_215_type" model="issuingcountry.names">
+            <field name="name">Sri Lanka</field>
+        </record>
+        <record id="issuingcountry_216_type" model="issuingcountry.names">
+            <field name="name">St. Vincent and Grenadines</field>
+        </record>
+        <record id="issuingcountry_217_type" model="issuingcountry.names">
+            <field name="name">Sudan</field>
+        </record>
+        <record id="issuingcountry_218_type" model="issuingcountry.names">
+            <field name="name">Suriname</field>
+        </record>
+        <record id="issuingcountry_219_type" model="issuingcountry.names">
+            <field name="name">Svalbard and Jan Mayen</field>
+        </record>
+        <record id="issuingcountry_220_type" model="issuingcountry.names">
+            <field name="name">Sweden</field>
+        </record>
+        <record id="issuingcountry_221_type" model="issuingcountry.names">
+            <field name="name">Switzerland</field>
+        </record>
+        <record id="issuingcountry_222_type" model="issuingcountry.names">
+            <field name="name">Syria</field>
+        </record>
+        <record id="issuingcountry_223_type" model="issuingcountry.names">
+            <field name="name">Tajikistan</field>
+        </record>
+        <record id="issuingcountry_224_type" model="issuingcountry.names">
+            <field name="name">Tanzania</field>
+        </record>
+        <record id="issuingcountry_225_type" model="issuingcountry.names">
+            <field name="name">Thailand</field>
+        </record>
+        <record id="issuingcountry_226_type" model="issuingcountry.names">
+            <field name="name">Timor-Leste</field>
+        </record>
+        <record id="issuingcountry_227_type" model="issuingcountry.names">
+            <field name="name">Togo</field>
+        </record>
+        <record id="issuingcountry_228_type" model="issuingcountry.names">
+            <field name="name">Tokelau Islands</field>
+        </record>
+        <record id="issuingcountry_229_type" model="issuingcountry.names">
+            <field name="name">Tonga</field>
+        </record>
+        <record id="issuingcountry_230_type" model="issuingcountry.names">
+            <field name="name">Trinidad and Tobago</field>
+        </record>
+        <record id="issuingcountry_231_type" model="issuingcountry.names">
+            <field name="name">Tristan da Cunha</field>
+        </record>
+        <record id="issuingcountry_232_type" model="issuingcountry.names">
+            <field name="name">Tunisia</field>
+        </record>
+        <record id="issuingcountry_233_type" model="issuingcountry.names">
+            <field name="name">Turkey</field>
+        </record>
+        <record id="issuingcountry_234_type" model="issuingcountry.names">
+            <field name="name">Turkmenistan</field>
+        </record>
+        <record id="issuingcountry_235_type" model="issuingcountry.names">
+            <field name="name">Turks and Caicos</field>
+        </record>
+        <record id="issuingcountry_236_type" model="issuingcountry.names">
+            <field name="name">Tuvalu</field>
+        </record>
+        <record id="issuingcountry_237_type" model="issuingcountry.names">
+            <field name="name">Uganda</field>
+        </record>
+        <record id="issuingcountry_238_type" model="issuingcountry.names">
+            <field name="name">Ukraine</field>
+        </record>
+        <record id="issuingcountry_239_type" model="issuingcountry.names">
+            <field name="name">United Arab Emirates</field>
+        </record>
+        <record id="issuingcountry_240_type" model="issuingcountry.names">
+            <field name="name">United States of America</field>
+        </record>
+        <record id="issuingcountry_241_type" model="issuingcountry.names">
+            <field name="name">Uruguay</field>
+        </record>
+        <record id="issuingcountry_242_type" model="issuingcountry.names">
+            <field name="name">Uzbekistan</field>
+        </record>
+        <record id="issuingcountry_243_type" model="issuingcountry.names">
+            <field name="name">Vanuatu</field>
+        </record>
+        <record id="issuingcountry_244_type" model="issuingcountry.names">
+            <field name="name">Vatican City State</field>
+        </record>
+        <record id="issuingcountry_245_type" model="issuingcountry.names">
+            <field name="name">Venezuela</field>
+        </record>
+        <record id="issuingcountry_246_type" model="issuingcountry.names">
+            <field name="name">Vietnam</field>
+        </record>
+        <record id="issuingcountry_247_type" model="issuingcountry.names">
+            <field name="name">Virgin Islands</field>
+        </record>
+        <record id="issuingcountry_248_type" model="issuingcountry.names">
+            <field name="name">Virgin Islands British</field>
+        </record>
+        <record id="issuingcountry_249_type" model="issuingcountry.names">
+            <field name="name">Wallis and Futuna Islands</field>
+        </record>
+        <record id="issuingcountry_250_type" model="issuingcountry.names">
+            <field name="name">Western Sahara</field>
+        </record>
+        <record id="issuingcountry_251_type" model="issuingcountry.names">
+            <field name="name">Western Samoa</field>
+        </record>
+        <record id="issuingcountry_252_type" model="issuingcountry.names">
+            <field name="name">Yemen</field>
+        </record>
+        <record id="issuingcountry_253_type" model="issuingcountry.names">
+            <field name="name">Zambia</field>
+        </record>
+        <record id="issuingcountry_254_type" model="issuingcountry.names">
+            <field name="name">Zimbabwe</field>
+        </record>
+
+    </data>
+</odoo>

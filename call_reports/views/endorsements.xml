@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_endorsements_form" model="ir.ui.view">
+        <field name="name">endorsements.form</field>
+        <field name="model">endorsements</field>
+        <field name="arch" type="xml">
+            <form string="Endorsement Details Form">
+                <header>
+                    <button name="create_invoice_for_endorsement" string="Create Invoice" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('summary', '=', False), ('invoice_id', '!=', False)]}"/>
+
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="insurance_id" options="{'no_create': True}"/>
+                            <field name="endorsement_type" required="True"/>
+                            <field name="from_date" required="True"/>
+                            <label for="policy_duration" string="Endorsement Duration"/>
+                        <div>
+                            <field name="policy_duration" class="oe_inline ms-3" required="1"/>
+                            <field name="duration_type" class="oe_inline" required="1"/>
+
+                        </div>
+                            <field name="expiration_date" attrs="{'invisible': [('duration_type', '!=', 'oneoff')]}"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="invoice_id" invisible="1"/>
+                            <field name="endorsement_amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                        <group>
+
+                            <field name="summary" required="True" string="Endorsement Notes"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_endorsements_tree" model="ir.ui.view">
+        <field name="name">endorsements.tree</field>
+        <field name="model">endorsements</field>
+        <field name="arch" type="xml">
+            <tree string="Endorsement Details Tree">
+                <field name="name"/>
+                <field name="insurance_id"/>
+                <field name="endorsement_type"/>
+                <field name="summary"/>
+                <field name="from_date"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="action_endorsements" model="ir.actions.act_window">
+        <field name="name">Endorsements Management</field>
+        <field name="res_model">endorsements</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                You haven't created any endorsements yet.
+            </p>
+        </field>
+    </record>
+</odoo>

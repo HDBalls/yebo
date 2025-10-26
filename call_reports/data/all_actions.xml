@@ -1,0 +1,2059 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+            <record model="ir.actions.server" id="model_corp_ind_weighting_calculations">
+        <field name="name">Calculate and Validate Customer Weightings</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  claims_weighting = 1-(rec.individual_recency_factor_weighting + rec.individual_frequency_factor_weighting + rec.individual_monetary_factor_weighting + rec.individual_satisfaction_factor_weighting)
+  if claims_weighting &lt; 0 or rec.individual_recency_factor_weighting &lt; 0 or rec.individual_frequency_factor_weighting &lt; 0 or rec.individual_monetary_factor_weighting &lt; 0 or rec.individual_satisfaction_factor_weighting &lt; 0:
+    raise UserError('The total weighting should be equal to 100%. All weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'individual_claims_factor_weighting': claims_weighting
+    })
+  corp_claims_weighting = 1-(rec.corporate_recency_factor_weighting + rec.corporate_frequency_factor_weighting + rec.corporate_monetary_factor_weighting + rec.corporate_satisfaction_factor_weighting)
+  if corp_claims_weighting &lt; 0 or rec.corporate_recency_factor_weighting &lt; 0 or rec.corporate_frequency_factor_weighting &lt; 0 or rec.corporate_monetary_factor_weighting &lt; 0 or rec.corporate_satisfaction_factor_weighting &lt; 0:
+    raise UserError('The total weighting should be equal to 100%. All weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'corporate_claims_factor_weighting': corp_claims_weighting
+    })
+  # PRODUCT WEIGHTING
+  learning_product_weight_claims = 1-(rec.learning_product_weight_fraud + rec.learning_product_weight_sales)
+  if rec.learning_product_weight_sales &lt; 0 or rec.learning_product_weight_fraud &lt; 0:
+    raise UserError('The total product weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_product_weight_claims': learning_product_weight_claims
+    })
+  learning_product_weight_claims_damaged = 1-(rec.learning_product_weight_claims_stolen + rec.learning_product_weight_claims_lost)
+  if rec.learning_product_weight_claims_lost &lt; 0 or rec.learning_product_weight_claims_stolen &lt; 0:
+    raise UserError('The total product weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_product_weight_claims_damaged': learning_product_weight_claims_damaged
+    })
+  # LOCATION WEIGHTING
+  learning_location_weight_claims = 1-(rec.learning_location_weight_fraud + rec.learning_location_weight_sales)
+  if rec.learning_location_weight_claims &lt; 0 or rec.learning_location_weight_fraud &lt; 0:
+    raise UserError('The total location weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_location_weight_claims': learning_location_weight_claims
+    })
+  learning_location_weight_claims_damaged = 1-(rec.learning_location_weight_claims_stolen + rec.learning_location_weight_claims_lost)
+  if rec.learning_location_weight_claims_lost &lt; 0 or rec.learning_location_weight_claims_stolen &lt; 0:
+    raise UserError('The total location weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_location_weight_claims_damaged': learning_location_weight_claims_damaged
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_model_corp_ind_weighting_calculations">
+        <field name="name">Trigger Calculate and Validate Customer Weightings</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_res_company__corporate_frequency_factor_weighting')
+, ref('call_reports.field_res_company__corporate_recency_factor_weighting')
+, ref('call_reports.field_res_company__corporate_monetary_factor_weighting')
+, ref('call_reports.field_res_company__corporate_satisfaction_factor_weighting')
+, ref('call_reports.field_res_company__individual_frequency_factor_weighting')
+, ref('call_reports.field_res_company__individual_recency_factor_weighting')
+, ref('call_reports.field_res_company__individual_monetary_factor_weighting')
+, ref('call_reports.field_res_company__individual_satisfaction_factor_weighting'), ref('call_reports.field_res_company__learning_product_weight_fraud')
+, ref('call_reports.field_res_company__learning_product_weight_sales')
+, ref('call_reports.field_res_company__learning_location_weight_sales')
+, ref('call_reports.field_res_company__learning_location_weight_fraud')
+, ref('call_reports.field_res_company__learning_product_weight_claims_lost')
+, ref('call_reports.field_res_company__learning_product_weight_claims_stolen')
+, ref('call_reports.field_res_company__learning_location_weight_claims_lost')
+, ref('call_reports.field_res_company__learning_location_weight_claims_stolen')])]"/>
+        <field name="action_server_id" ref="model_corp_ind_weighting_calculations"/>
+    </record>
+
+    <record model="ir.actions.server" id="model_lga_ind_weighting_calculations">
+        <field name="name">Calculate and Validate LGA Weightings</field>
+        <field name="model_id" ref="call_reports.model_res_country_state_lga"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  # LOCATION WEIGHTING
+  learning_location_weight_claims = 1-(rec.learning_location_weight_fraud + rec.learning_location_weight_sales)
+  # raise UserError(rec.learning_location_weight_claims)
+  if learning_location_weight_claims &lt; 0 or rec.learning_location_weight_fraud &lt; 0:
+    raise UserError('The total location weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_location_weight_claims': learning_location_weight_claims
+    })
+  learning_location_weight_claims_damaged = 1-(rec.learning_location_weight_claims_stolen + rec.learning_location_weight_claims_lost)
+  if rec.learning_location_weight_claims_lost &lt; 0 or rec.learning_location_weight_claims_stolen &lt; 0 or learning_location_weight_claims_damaged &lt; 0:
+    raise UserError('The total location weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_location_weight_claims_damaged': learning_location_weight_claims_damaged
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_model_lga_ind_weighting_calculations">
+        <field name="name">Trigger Calculate and Validate LGA Weightings</field>
+        <field name="model_id" ref="call_reports.model_res_country_state_lga"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_res_country_state_lga__learning_location_weight_claims')
+, ref('call_reports.field_res_country_state_lga__learning_location_weight_claims_damaged')
+, ref('call_reports.field_res_country_state_lga__learning_location_weight_claims_lost')
+, ref('call_reports.field_res_country_state_lga__learning_location_weight_claims_stolen')
+, ref('call_reports.field_res_country_state_lga__learning_location_weight_fraud')
+, ref('call_reports.field_res_country_state_lga__learning_location_weight_sales')])]"/>
+        <field name="action_server_id" ref="model_lga_ind_weighting_calculations"/>
+    </record>
+
+    <record model="ir.actions.server" id="model_product_ind_weighting_calculations">
+        <field name="name">Calculate and Validate Product Weightings</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  learning_product_weight_claims = 1-(rec.learning_product_weight_fraud + rec.learning_product_weight_sales)
+  if rec.learning_product_weight_sales &lt; 0 or rec.learning_product_weight_fraud &lt; 0 or learning_product_weight_claims &lt; 0:
+    raise UserError('The total product weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_product_weight_claims': learning_product_weight_claims
+    })
+  learning_product_weight_claims_damaged = 1-(rec.learning_product_weight_claims_stolen + rec.learning_product_weight_claims_lost)
+  if rec.learning_product_weight_claims_lost &lt; 0 or rec.learning_product_weight_claims_stolen &lt; 0 or learning_product_weight_claims_damaged &lt; 0:
+    raise UserError('The total product weighting should be equal to 100%. All individual weightings should be between 1 and 100')
+  else:
+    rec.write({
+      'learning_product_weight_claims_damaged': learning_product_weight_claims_damaged
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_model_product_ind_weighting_calculations">
+        <field name="name">Trigger Calculate and Validate Product Weightings</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_product_template__learning_product_weight_claims')
+, ref('call_reports.field_product_template__learning_product_weight_claims_damaged')
+, ref('call_reports.field_product_template__learning_product_weight_claims_lost')
+, ref('call_reports.field_product_template__learning_product_weight_claims_stolen')
+, ref('call_reports.field_product_template__learning_product_weight_fraud')
+, ref('call_reports.field_product_template__learning_product_weight_sales')])]"/>
+        <field name="action_server_id" ref="model_product_ind_weighting_calculations"/>
+    </record>
+
+
+
+    <record model="ir.actions.server" id="update_model_count_claims">
+        <field name="name">Update Model Counts for Claims</field>
+        <field name="model_id" ref="call_reports.model_claim_details"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  stolen = 0
+  lost = 0
+  damaged = 0
+  if record.incident_type_name == 'theft':
+    stolen = 1
+  if record.incident_type_name == 'lost':
+    lost = 1
+  else:
+    damaged = 1
+
+  actuarial_data_table = env['actuarial.data.table']
+  actuarial_data_table.create({
+    'record_id': int(record.id),
+    'company_id': record.company_id.id,
+    'num_claims': 1,
+    'product_id': record.policy_type.id,
+    'product_type_char': record.policy_type_group,
+    'lga_code': record.partner_id.lga_id.id,
+    'lga_name': record.partner_id.lga_id.name,
+    'type': 'claim',
+    'sub_type_char': record.incident_type_name,
+    'num_lost': lost,
+    'num_stolen': stolen,
+    'num_damaged': damaged
+
+  })
+
+  lga = env['res.country.state.lga'].search([('id', '=', record.partner_id.lga_id.id), ('company_id', '=', record.company_id.id)], limit=1)
+  if lga:
+
+    lga.write({
+      'num_claims': lga.num_claims + 1,
+      'num_lost': lga.num_lost + lost,
+      'num_stolen': lga.num_stolen + stolen,
+      'num_damaged': lga.num_damaged + damaged
+    })
+  product = env['product.template'].search([('id', '=', record.policy_type.id), ('company_id', '=', record.company_id.id)], limit=1)
+  if product:
+    product.write({
+      'num_claims': product.num_claims + 1,
+      'num_lost': product.num_lost + lost,
+      'num_stolen': product.num_stolen + stolen,
+      'num_damaged': product.num_damaged + damaged
+    })  </field>
+    </record>
+
+    <record model="base.automation" id="rule_update_model_count_claims">
+        <field name="name">Trigger Update Model Counts for Claims</field>
+        <field name="model_id" ref="call_reports.model_claim_details"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[("next_step", "=", "new")]</field>
+        <field name="filter_domain">[("next_step", "!=", False)]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_claim_details__next_step')])]"/>
+        <field name="action_server_id" ref="update_model_count_claims"/>
+    </record>
+
+
+    <record model="ir.actions.server" id="update_model_count_policy">
+        <field name="name">Update Model Counts for Policies</field>
+        <field name="model_id" ref="call_reports.model_insurance_policy"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  actuarial_data_table = env['actuarial.data.table']
+  actuarial_data_table.create({
+    'record_id': int(record.id),
+    'company_id': record.company_id.id,
+    'num_sales': 1,
+    'product_id': record.policy_type.id,
+    'lga_code': record.partner_id.lga_id.id,
+    'type': 'sale'
+  })
+
+  lga = env['res.country.state.lga'].search([('id', '=', record.partner_id.lga_id.id), ('company_id', '=', record.company_id.id)], limit=1)
+  if lga:
+    lga.write({
+      'num_sales': lga.num_sales + 1
+    })
+  product = env['product.template'].search([('id', '=', record.policy_type.id), ('company_id', '=', record.company_id.id)], limit=1)
+  if product:
+    product.write({
+      'num_sales': product.num_sales + 1
+    })
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_update_model_count_policy">
+        <field name="name">Trigger Update Model Counts for Policies</field>
+        <field name="model_id" ref="call_reports.model_insurance_policy"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_model_count_policy"/>
+    </record>
+
+    <record model="ir.actions.server" id="update_model_count_fraud">
+        <field name="name">Update on Change of State - Fraud Investigation Closed</field>
+        <field name="model_id" ref="call_reports.model_fraud_investigation"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  if record.rejection_reason.name == 'Fraud':
+    lga = env['res.country.state.lga'].search([('id', '=', record.partner_id.lga_id.id), ('company_id', '=', record.company_id.id)], limit=1)
+    if lga:
+      lga.write({
+        'num_frauds': lga.num_frauds + 1
+      })
+    product = env['product.template'].search([('id', '=', record.asset_type.id), ('company_id', '=', record.company_id.id)], limit=1)
+    if product:
+      product.write({
+        'num_frauds': product.num_frauds + 1
+      })
+    fraud_report = env['customer.fraud']
+    fraud_report.create({
+      'partner_id': record.partner_id.id,
+      'fraud_notes': record.recommendation,
+      'cover_group': record.asset_type.api_external_name.name,
+      'cover_type': record.asset_type.name,
+      'customerId': record.partner_id.customerId,
+      'date_of_report': datetime.date.today(),
+      'insurer': record.company_id.name
+    })
+
+  if record.action == 'reject_claim':
+    claim = env['claim.details'].search([('id', '=', record.claim_id.id), ('company_id', '=', record.company_id.id)], limit=1)
+    if claim:
+      stage = env['claim.stage'].search([('name', '=', 'Done')], limit=1).id
+      claim.write({
+        'next_step': 'denied',
+        'claim_rejected': True,
+        'stage_id': stage
+      })
+
+  if record.action == 'approve_claim':
+    approver_id = env['hr.employee'].search([('department_id', '=', 'Claims'), ('company_id', '=', record.company_id.id), ('approver', '=', True)], limit=1)
+    claim_rec = env['claim.details'].search([('id', '=', record.claim_id.id), ('company_id', '=', record.company_id.id)], limit=1)
+    stage = env['claim.stage'].search([('name', '=', 'In Progress')], limit=1).id
+    claim_rec.write({
+      'ins_employee_id_claim': approver_id,
+      'next_step': 'approved_fiu',
+      'stage_id': stage
+
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_model_count_fraud">
+        <field name="name">Trigger Update on Change of State - Fraud Investigation Closed</field>
+        <field name="model_id" ref="call_reports.model_fraud_investigation"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_fraud_investigation__state'), ref('call_reports.field_fraud_investigation__stage_id'), ref('call_reports.field_fraud_investigation__state_name')])]"/>
+        <field name="filter_domain">[("stage_id.name", "=", "Closed")]</field>
+        <field name="action_server_id" ref="update_model_count_fraud"/>
+    </record>
+
+    <record model="ir.actions.server" id="add_salesperson_chatter">
+        <field name="name">Add Salesperson to Follower</field>
+        <field name="model_id" ref="call_reports.model_insurance_policy"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">record.message_subscribe(partner_ids=[record.user_id.id])
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_add_salesperson_chatter">
+        <field name="name">Trigger Add Salesperson to Follower</field>
+        <field name="model_id" ref="call_reports.model_insurance_policy"/>
+        <field name="active">0</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create_or_write</field>
+        <field name="action_server_id" ref="add_salesperson_chatter"/>
+    </record>
+
+    <record model="ir.actions.server" id="update_so_price">
+        <field name="name">Update Default Price</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  if record.temp_price &gt; 0:
+    record.write({
+      'price_unit': record.temp_price
+    })
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_update_so_price">
+        <field name="name">Trigger Update Default Price</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_so_price"/>
+    </record>
+
+         <record model="ir.actions.server" id="update_new_epayments">
+        <field name="name">Create New ePayments</field>
+        <field name="model_id" ref="call_reports.model_in_transactions"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">
+  for record in records:
+        if record.name == 'New':
+            record['name'] = str(record.payment_amount) + str('::') + str(record.invoice_number)
+            invoice = env['account.move'].search([('name', '=', record.invoice_number)], limit=1)
+            if invoice:
+              in_payment = env['account.payment'].create(
+                  {
+                      'payment_type': 'inbound',
+                      'amount': record.payment_amount,
+                      'date': record.create_date,
+                      'partner_id': invoice.partner_id.id,
+                      'ref': record.invoice_number,
+                      'payment_source': 'Electronic Payment',
+                      'pssp_source': record.payment_provider
+                  })
+              in_payment.action_post()
+        </field>
+    </record>
+    <record model="base.automation" id="rule_update_new_epayments">
+        <field name="name">Trigger Create New ePayments</field>
+        <field name="model_id" ref="call_reports.model_in_transactions"/>
+        <field name="active">0</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_new_epayments"/>
+    </record>
+
+        <record model="ir.actions.server" id="default_company">
+        <field name="name">Update Default Contact Company</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  if not record.demo_customer:
+    tags = env['res.partner.category'].search([('name', '=', 'Prospect')], limit=1)
+    ids = []
+    for tag in tags:
+        ids.append(tag.id)
+
+    if record.customer_source == 'yeboai':
+      record.write({
+        'prospect': True,
+        'category_id': [(6, 0, ids)]
+
+      })
+    else:
+      record.write({
+        'company_id': env.company.id,
+        'user_id': env.user.id,
+        'ins_employee_id': env.user.employee_id.id,
+        'prospect': True,
+        'category_id': [(6, 0, ids)]
+
+      })</field>
+    </record>
+
+    <record model="base.automation" id="rule_default_company">
+        <field name="name">Trigger Update Default Contact Company</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="default_company"/>
+    </record>
+
+            <record model="ir.actions.server" id="default_company_helpdesk">
+        <field name="name">Set Defaults for Helpdesk</field>
+        <field name="model_id" ref="call_reports.model_help_ticket"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  record.write({
+  'company_id': env.company.id
+  })
+  if env.user.employee_id.department_id.name == 'Customer Care':
+    record.write({
+      'ins_employee_id': env.user.employee_id,
+      'ins_creator_id': env.user.id
+    })
+  else:
+    stage_id = env['ticket.stage'].search([('name', '=', 'Inbox')], limit=1).id
+    record.write({
+      'ins_creator_id': env.user.id,
+      'stage_id': stage_id
+    })
+  admin_id = env['universal.inbox.admin'].search([('model', '=', 'Tickets')], limit=1).id
+  env['universal.inbox'].create({
+    'res_id': record.id,
+    'model': 'Tickets',
+    'status': 'Unassigned',
+    'description': str(record.area) + str(' : ') + str(record.subject),
+    'company_id': record.company_id.id
+})
+  if not record.customer_id and not record.customer_name:
+    raise UserError('Please enter a name for the contact.')</field>
+    </record>
+
+    <record model="base.automation" id="rule_default_company_helpdesk">
+        <field name="name">Trigger Set Defaults for Helpdesk</field>
+        <field name="model_id" ref="call_reports.model_help_ticket"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="default_company_helpdesk"/>
+    </record>
+
+   <record model="ir.actions.server" id="model_transient_approvals_m2m">
+        <field name="name">Update Approvals for Many2Many</field>
+        <field name="model_id" ref="call_reports.model_transient_approvals"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  search_product_approval = env['approval.matrix'].search([('product_id', '=', record.product_id.id), ('approval_type', '=', record.approval_type)], limit=1)
+  if search_product_approval:
+    ids = []
+    for app_1 in search_product_approval.approver_1_ids:
+      ids.append(app_1.id)
+    record.write({
+      'name': str(record.approval_type) + ' : ' + str(record.partner_id.name) + str(' : ') + str(' Requesting ') + str(record.requested_discount) + str('%.'),
+      'approval_sub_status': 'Awaiting Level 1',
+      'approval_level': search_product_approval.approval_level,
+      'approver_ids': [(6, 0, ids)],
+      'approver_id': search_product_approval.approver_1_id.id
+        })
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_transient_approvals_m2m">
+        <field name="name">Trigger Update Approvals for Many2Many</field>
+        <field name="model_id" ref="call_reports.model_transient_approvals"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="model_transient_approvals_m2m"/>
+    </record>
+
+    <record model="ir.actions.server" id="model_res_partner_non_employee">
+        <field name="name">Set Users to Non-Customers</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  search_employee = env['res.partner'].search([('id', '=', int(record.partner_id))], limit=1)
+  if search_employee:
+    tags = env['res.partner.category'].search([('name', '=', 'Staff')], limit=1)
+    ids = []
+    for tag in tags:
+      ids.append(tag.id)
+      search_employee.write({
+        'non_employee': False,
+        'category_id':  [(6, 0, ids)]
+      })
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_model_res_partner_non_employee">
+        <field name="name">Trigger Set Users to Non-Customers</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="model_res_partner_non_employee"/>
+    </record>
+
+        <record model="ir.actions.server" id="model_res_company_non_employee">
+        <field name="name">Set Company Contact to Non-Customers</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  search_company = env['res.partner'].search([('id', '=', int(record.partner_id))], limit=1)
+  if search_company:
+    search_company.write({
+      'non_employee': False
+    })
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_model_res_company_non_employee">
+        <field name="name">Trigger Company Contact to Non-Customers</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="model_res_company_non_employee"/>
+    </record>
+
+    <record model="base.automation" id="rule_model_res_partner_non_employee">
+        <field name="name">Trigger Set Users to Non-Customers</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="model_res_partner_non_employee"/>
+    </record>
+
+        <record model="ir.actions.server" id="model_quotation_discount_percent">
+        <field name="name">Discount Percentage Message</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  rec['levels_of_approval'] = 0
+  discount_amount = ((rec.standard_quote_amount * rec.discount_percentage) / 100)
+  quote_amount = rec.standard_quote_amount - ((rec.standard_quote_amount * rec.discount_percentage) / 100)
+  rec.write({
+      'quote_amount': quote_amount,
+      'discount_amount': discount_amount
+  })
+  check_discount = env['approval.matrix'].search([('product_id', '=', rec.id), ('approval_type', '=', 'Quotation')], limit=1)
+  if rec.discount_percentage >= check_discount.trigger_amount_0:
+    rec['approval_required'] = True
+    if check_discount.approval_level == 3:
+      if rec.discount_percentage >= check_discount.trigger_amount_2:
+       rec['levels_of_approval'] = 3
+      elif check_discount.trigger_amount_1 &lt;= rec.discount_percentage &lt; check_discount.trigger_amount_2:
+        rec['levels_of_approval'] = 2
+      else:
+        rec['levels_of_approval'] = 1
+    if check_discount.approval_level == 2:
+     if rec.discount_percentage >= check_discount.trigger_amount_1:
+        # raise UserError(str('Approval Level ') + str(check_discount.approval_level) + str(' Discount Requested: ') + str(rec.discount_percentage) + str(' Approver Allowed: ') + str(check_discount.trigger_amount_1))
+        rec['levels_of_approval'] = 2
+     if check_discount.trigger_amount_1 >= rec.discount_percentage:
+        rec['levels_of_approval'] = 1
+    if check_discount.approval_level == 1:
+      if check_discount.trigger_amount_0 &lt;= rec.discount_percentage:
+        rec['levels_of_approval'] = 1
+  else:
+    rec['approval_required'] = False
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_model_quotation_discount_percent">
+        <field name="name">Trigger Discount Percentage Message</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[("discount_percentage", "&gt;", 0)]</field>
+        <field name="filter_domain">[("discount_percentage", "&gt;", 0)]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_sale_order__discount_percentage')])]"/>
+        <field name="action_server_id" ref="model_quotation_discount_percent"/>
+    </record>
+
+            <record model="ir.actions.server" id="model_actuarial_calculate_validate_weightings">
+        <field name="name">Calculate and Validate Weightings</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  product_weighting = 1-(rec.personal_weighting + rec.location_weighting)
+  if product_weighting &lt; 0 or rec.location_weighting &lt; 0 or rec.personal_weighting &lt; 0:
+    raise UserError('The total weighting should be equal to 1.00. All weightings should be between 0.0 and 1.0')
+  else:
+    rec.write({
+      'product_weighting': product_weighting
+    })
+  if rec.upper_premium_threshold &gt; 1 or rec.lower_premium_threshold &gt; 1:
+    raise UserError('The maximum threshold should be 100.')
+  if rec.upper_premium_threshold &lt; 0 or rec.lower_premium_threshold &lt; 0:
+    raise UserError('The minimum threshold should be 0.')
+  if rec.upper_premium_threshold &lt;= rec.lower_premium_threshold:
+    if rec.upper_premium_threshold != 0:
+      raise UserError('The UPT should be higher than the LPT')
+
+        </field>
+    </record>
+
+    <record model="base.automation" id="rule_model_actuarial_calculate_validate_weightings">
+        <field name="name">Trigger Calculate and Validate Weightings</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_product_template__upper_premium_threshold'), ref('call_reports.field_product_template__personal_weighting'), ref('call_reports.field_product_template__lower_premium_threshold'), ref('call_reports.field_product_template__location_weighting')])]"/>
+        <field name="action_server_id" ref="model_actuarial_calculate_validate_weightings"/>
+    </record>
+
+    <record model="ir.actions.server" id="check_trip_dates">
+        <field name="name">Check Trip Date Validity</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  if record.trip_start and record.trip_end:
+    if record.trip_start > record.trip_end:
+      raise UserError('The start of the trip must be before the end of the trip.')
+    if record.trip_start &lt; datetime.datetime.now():
+      raise UserError('The start of the trip must be today or after')
+    if record.trip_end &lt; datetime.datetime.now():
+      raise UserError('The end of the trip must be today or after')
+  </field>
+    </record>
+
+    <record model="base.automation" id="rule_check_trip_dates">
+        <field name="name">Trigger Check Trip Date Validity</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_sale_order__trip_end'), ref('call_reports.field_sale_order__trip_start')])]"/>
+        <field name="action_server_id" ref="check_trip_dates"/>
+    </record>
+
+        <record model="ir.actions.server" id="check_auto_post_actions">
+        <field name="name">Check Auto Post Actions</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in records:
+    if not rec.auto_generate_so_from_quotations:
+        rec.write({
+            'auto_generate_invoice_from_so': False
+        })</field>
+    </record>
+
+    <record model="base.automation" id="rule_check_auto_post_actions">
+        <field name="name">Trigger Check Auto Post Actions</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="active">0</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_sale_order__auto_confirm_quotation')])]"/>
+        <field name="action_server_id" ref="check_auto_post_actions"/>
+    </record>
+
+          <record model="ir.actions.server" id="clean_up_assets_on_sales_orders">
+        <field name="name">Clean Up Sub Products On Change of Asset Type</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in records:
+  target_records = env['product.sub.assets'].search([('quotation_id', '=', rec.id)])
+  for target_record in target_records:
+    target_record.unlink()
+  rec.write({
+    'assets_retrieved': False,
+    'product_id_asset': False
+  })</field>
+    </record>
+
+    <record model="base.automation" id="rule_clean_up_assets_on_sales_orders">
+        <field name="name">Trigger Clean Up Sub Products On Change of Asset Type</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="active">0</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_sale_order__asset_type')])]"/>
+        <field name="action_server_id" ref="clean_up_assets_on_sales_orders"/>
+    </record>
+
+              <record model="ir.actions.server" id="validate_dependant_dob">
+        <field name="name">Check Dependant Date of Birth Validity</field>
+        <field name="model_id" ref="call_reports.model_family_insurance_wizard"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  if record.date_of_birth > datetime.date.today():
+      raise UserError('The dependant must have been born.')</field>
+    </record>
+
+    <record model="base.automation" id="rule_validate_dependant_dob">
+        <field name="name">Trigger Check Dependant Date of Birth Validity</field>
+        <field name="model_id" ref="call_reports.model_family_insurance_wizard"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_family_insurance_wizard__date_of_birth')])]"/>
+        <field name="action_server_id" ref="validate_dependant_dob"/>
+    </record>
+
+    <record model="ir.actions.server" id="set_claim_payment_status">
+        <field name="name">Set Payment Status</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  if rec.ins_invoice_type == 'Claim':
+    claim = env['claim.details'].search([('id', '=', int(rec.claim_id))], limit=1)
+    if claim:
+      claim.write({
+        'claim_locked': False
+      })
+      claim.write({
+        'next_step': 'paid',
+        'date_claim_paid': datetime.datetime.now()
+      })
+      claim.write({
+        'claim_locked': True,
+        'sub_status': 'Done'
+      })
+      ui_record = env['universal.inbox'].search([('res_id', '=', rec.id), ('model', '=', 'Payments')], limit=1)
+      if ui_record:
+        ui_record.write({
+          'done': True
+        })
+  if rec.ins_invoice_type == 'Endorsement':
+    invoice = rec.id
+    policy = rec.insurance_id.id
+    model = env['endorsements']
+    model.calculate_expiry_date(policy, invoice)</field>
+    </record>
+
+    <record model="base.automation" id="rule_set_claim_payment_status">
+        <field name="name">Trigger Set Payment Status</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="filter_domain">[("payment_state", "=", "paid")]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('account.field_account_move__payment_state')])]"/>
+        <field name="action_server_id" ref="set_claim_payment_status"/>
+    </record>
+
+        <record model="ir.actions.server" id="update_salesperson_sale_order">
+        <field name="name">Update Salesperson - SO</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  user_id = rec.partner_id.ins_employee_id.user_id
+  employee = rec.partner_id.ins_employee_id
+  rec.write({
+    'ins_employee_id': int(employee),
+    'user_id': int(user_id)
+  })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_salesperson_sale_order">
+        <field name="name">Trigger Update Salesperson - SO</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_sale_order__ins_employee_id')])]"/>
+        <field name="action_server_id" ref="update_salesperson_sale_order"/>
+    </record>
+
+    <record model="ir.actions.server" id="update_salesperson_journal">
+        <field name="name">Update Salesperson - Journal</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  user_id = rec.partner_id.ins_employee_id.user_id
+  employee = rec.partner_id.ins_employee_id
+  rec.write({
+    'ins_employee_id': int(employee),
+    'user_id': int(user_id),
+    'sales_order_origin': rec.invoice_origin
+  })
+
+  tags = env['res.partner.category'].search([('name', '=', 'Customer')], limit=1)
+  ids = []
+  for tag in tags:
+      ids.append(tag.id)
+  customer = env['res.partner'].search([('id', '=', rec.partner_id.id)])
+  if customer:
+    customer.write({
+      'prospect': False,
+      'category_id': [(6, 0, ids)]
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_salesperson_journal">
+        <field name="name">Trigger Update Salesperson - Journal</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_salesperson_journal"/>
+    </record>
+
+            <record model="ir.actions.server" id="update_customer_name_payments">
+        <field name="name">Update Customer Name - Payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  rec.write({
+    'partner_id': rec.ins_partner_id
+  })
+</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_customer_name_payments">
+        <field name="name">Trigger Update Customer Name - Payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_account_payment__ins_partner_id')])]"/>
+        <field name="action_server_id" ref="update_customer_name_payments"/>
+    </record>
+
+        <record model="ir.actions.server" id="set_status_under_investigation">
+        <field name="name">Set Fraud Investigation Status - Assigned Under Investigation</field>
+        <field name="model_id" ref="call_reports.model_fraud_investigation"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  stage = env['investigation.stage'].search([('name', '=', 'Assigned')], limit=1).id
+  state = env['lov.others.type'].search([('lov_type', '=', 'investigation_status'), ('name', '=', 'Assigned')], limit=1).id
+  rec.write({
+      'stage_id': stage,
+      'state': state
+  })
+  if rec.has_message:
+    stage = env['investigation.stage'].search([('name', '=', 'Under Investigation')], limit=1).id
+    state = env['lov.others.type'].search([('lov_type', '=', 'investigation_status'), ('name', '=', 'Under Investigation')], limit=1).id
+    rec.write({
+      'stage_id': stage,
+      'state': state
+  })
+  ui_record = env['universal.inbox'].search([('res_id', '=', rec.id), ('model', '=', 'Investigations')], limit=1)
+  if ui_record:
+    ui_record.write({
+      'done': True
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_set_status_under_investigation">
+        <field name="name">Trigger Set Fraud Investigation Status - Assigned Under Investigation</field>
+        <field name="model_id" ref="call_reports.model_fraud_investigation"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_fraud_investigation__ins_investigator_id'), ref('call_reports.field_fraud_investigation__has_message')])]"/>
+        <field name="action_server_id" ref="set_status_under_investigation"/>
+    </record>
+
+
+            <record model="ir.actions.server" id="set_approval_sub_type">
+        <field name="name">Approval Sub Type on Approval Matrix</field>
+        <field name="model_id" ref="call_reports.model_approval_matrix"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+    if rec.approval_type == 'Claim':
+        approval_type = 'Claims'
+    if rec.approval_type == 'Quotation':
+        approval_type = 'Quotations'
+    if rec.approval_type == 'Policy':
+        approval_type = 'Policies'
+    if not rec.approval_type:
+      approval_type = False
+
+    rec.write({
+        'approval_group_type': approval_type
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_set_approval_sub_type">
+        <field name="name">Trigger Set Approval Sub Type on Approval Matrix</field>
+        <field name="model_id" ref="call_reports.model_approval_matrix"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_approval_matrix__approval_type')])]"/>
+        <field name="action_server_id" ref="set_approval_sub_type"/>
+    </record>
+
+                <record model="ir.actions.server" id="validate_range_records">
+        <field name="name">Validate Range Records</field>
+        <field name="model_id" ref="call_reports.model_product_ranges"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  attribute = rec.attribute_name
+  if rec.attribute_name == 'Contact Exclusions':
+    if not rec.attribute:
+      rec.write({
+        'name': str('Exclusions: ') + str(rec.lower_integer_threshold) + str(' to ') + str(rec.upper_integer_threshold),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name)),
+        'attribute': attribute
+      })
+    else:
+      rec.write({
+        'name': str('Age Range: ') + str(rec.lower_integer_threshold) + str(' to ') + str(rec.upper_integer_threshold),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name))
+    })
+
+  if rec.attribute_name == 'Asset Value':
+    if not rec.attribute:
+      rec.write({
+        'name': str('Value Range: ₦') + str(int(rec.lower_float_value)) + str(' to ₦') + str(int(rec.upper_float_value)),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name)),
+        'attribute': attribute
+      })
+    else:
+      rec.write({
+        'name': str('Value Range: ₦') + str(int(rec.lower_float_value)) + str(' to ₦') + str(int(rec.upper_float_value)),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name))
+      })
+  if rec.attribute_name == 'Fixed Value':
+    if not rec.attribute:
+      rec.write({
+        'name': str('Sum Assured: ₦') + str(int(rec.lower_float_value)),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name)),
+        'attribute': attribute
+      })
+    else:
+      rec.write({
+        'name': str('Sum Assured: ₦') + str(int(rec.lower_float_value)),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name))
+      })
+
+  if rec.attribute_name == 'Static Variants':
+    if not rec.attribute:
+      rec.write({
+        'name': str(rec.trip_travellers_name) + str(' - ') + str(rec.trip_direction_name),
+        'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name)),
+        'attribute': attribute
+      })
+    else:
+      rec.write({
+      'name': str(rec.trip_travellers_name) + str(' - ') + str(rec.trip_direction_name),
+      'unique_character': (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name))
+    })
+</field>
+    </record>
+
+    <record model="base.automation" id="rule_validate_range_records">
+        <field name="name">Trigger Validate Range Records</field>
+        <field name="model_id" ref="call_reports.model_product_ranges"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create_or_write</field>
+        <field name="action_server_id" ref="validate_range_records"/>
+    </record>
+
+            <record model="ir.actions.server" id="set_customer_bank">
+        <field name="name">Create Customer Bank</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  check_bank_acct = env['res.partner.bank'].search([('partner_id', '=', record.id), ('ins_acct_type', '=', record.account_type), ('bank_id', '=', record.banks2.id)])
+  if check_bank_acct:
+    check_bank_acct.write({
+      'acc_number': record.account_number,
+      'ins_acct_type': record.account_type
+    })
+  else:
+    check_bank_acct.create({
+      'acc_number': record.account_number,
+      'ins_acct_type': record.account_type,
+      'bank_id': record.banks2.id,
+      'partner_id': record.id
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_set_customer_bank">
+        <field name="name">Trigger Create Customer Bank</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_res_partner__banks2'), ref('call_reports.field_res_partner__account_number')])]"/>
+        <field name="action_server_id" ref="set_customer_bank"/>
+    </record>
+
+    <record model="ir.actions.server" id="update_status_leads_qual">
+        <field name="name">Update Statuses for Leads - Qualified</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  stage_id = env['crm.stage'].search([('name', '=', 'Qualified')], limit=1)
+  rec.write({
+    'stage_id': stage_id.id
+  })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_status_leads_qual">
+        <field name="name">Trigger Update Statuses for Leads - Qualified</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create_or_write</field>
+        <field name="filter_pre_domain">[("stage_id.name", "=", "New")]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_crm_lead__asset_type'), ref('crm.field_crm_lead__expected_revenue'), ref('crm.field_crm_lead__probability'), ref('call_reports.field_crm_lead__product_id'), ref('crm.field_crm_lead__user_id')])]"/>
+        <field name="action_server_id" ref="update_status_leads_qual"/>
+    </record>
+
+
+    <record model="ir.actions.server" id="update_status_leads_qual">
+        <field name="name">Update Statuses for Leads - Qualified</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  stage_id = env['crm.stage'].search([('name', '=', 'Qualified')], limit=1)
+  rec.write({
+    'stage_id': stage_id.id
+  })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_status_leads_qual">
+        <field name="name">Trigger Update Statuses for Leads - Qualified</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create_or_write</field>
+        <field name="filter_pre_domain">[("stage_id.name", "=", "New")]</field>
+        <field name="filter_domain">["&amp;", ("asset_type", "!=", False), ("product_id", "!=", False)]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_crm_lead__asset_type'), ref('crm.field_crm_lead__expected_revenue'), ref('crm.field_crm_lead__probability'), ref('call_reports.field_crm_lead__product_id'), ref('crm.field_crm_lead__user_id')])]"/>
+        <field name="action_server_id" ref="update_status_leads_qual"/>
+    </record>
+
+        <record model="ir.actions.server" id="update_helpdesk_ticket_entry">
+        <field name="name">Update Helpdesk Company and Parameters</field>
+        <field name="model_id" ref="call_reports.model_help_ticket"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  record.write({
+    'company_id': env.company.id
+  })
+  if record.ins_employee_id:
+    record.write({
+      'stage_id': int(2)
+    })
+  ui_record = env['universal.inbox'].search([('res_id', '=', record.id), ('model', '=', 'Tickets')], limit=1)
+  if ui_record:
+    ui_record.write({
+      'done': True
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_helpdesk_ticket_entry">
+        <field name="name">Trigger Update Helpdesk Company and Parameters</field>
+        <field name="model_id" ref="call_reports.model_help_ticket"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_help_ticket__ins_employee_id')])]"/>
+        <field name="action_server_id" ref="update_helpdesk_ticket_entry"/>
+    </record>
+
+    <record model="ir.actions.server" id="api_orchestrator">
+        <field name="name">API Orchestrator</field>
+        <field name="model_id" ref="call_reports.model_api_inputs"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  CoverId = 'COMPREHENSIVE'
+  internal_company_id = env['res.company'].with_user(1).search([('companyId', '=', record.companyId)], limit=1).id
+  # raise UserError(internal_company_id)
+  internal_partner_id = env['res.partner'].with_user(1).search([('customerId', '=', record.customerId), ('company_id', '=', internal_company_id)], limit=1).id
+  internal_partner_id_name = env['res.partner'].with_user(1).search([('customerId', '=', record.customerId), ('company_id', '=', internal_company_id)], limit=1)
+  internal_product_id = env['product.template'].with_user(1).search([('coverId', '=', record.coverId), ('coverId', '!=', False), ('company_id', '=', internal_company_id)], limit=1).id
+
+  internal_product_name = env['product.template'].with_user(1).search([('coverId', '=', record.coverId), ('coverId', '!=', False), ('company_id', '=', internal_company_id)], limit=1)
+  # raise UserError(internal_product_name)
+  vehicle_brand_name = False
+  vehicle_model_name = False
+  vehicle_type_name = False
+  vehicle_usage = False
+  gadget_manufacturer = False
+  gadget_type = False
+  state = False
+  title = False
+  lga = False
+  # raise UserError(gadget_manufacturer)
+
+  if internal_product_id:
+    assets_type = internal_product_name.product_sub_type
+
+
+
+  unique_id = str(record.payment_amount) + str(record.customerId) + str(record.record_operation) + str(record.customerId) + str(record.coverId) + str(record.companyId) + str(record.purchaseId)
+  # raise UserError(unique_id)
+  record_check = env['api.inputs'].with_user(1).search([('unique_id', '=', unique_id)])
+  if len(record_check) == 0:
+    record.write({
+      'unique_id': unique_id
+    })
+
+# LOV LOOKUPS
+  # raise UserError('START')
+  if record.vehicle_brand_name:
+    vehicle_brand_name = env['car.vehicle.model.brand'].with_user(1).search([('name', '=', str(record.vehicle_brand_name).replace(' ', ''))], limit=1).id
+  if record.vehicle_model_name:
+    vehicle_model_name = env['car.vehicle.model'].with_user(1).search([('car_brand_id', '=', record.vehicle_brand_name), ('name', '=', str(record.vehicle_model_name).replace(' ', ''))], limit=1).id
+  # raise UserError(record.vehicle_model_name)
+  if record.vehicle_type_name:
+    vehicle_type_name = env['lov.others.type'].with_user(1).search([('name', '=', record.vehicle_type_name), ('lov_type', '=', 'vehicle_type')], limit=1).id
+  if record.vehicle_usage:
+    vehicle_usage = env['lov.others.type'].with_user(1).search([('name', '=', record.vehicle_usage), ('lov_type', '=', 'vehicle_usage')], limit=1).id
+  if record.gadget_manufacturer_name:
+    gadget_manufacturer = env['lov.others.type'].with_user(1).search([('name', '=', record.gadget_manufacturer_name), ('lov_type', '=', 'gadget_manufacturer')], limit=1).id
+  if record.gadget_type_name:
+    gadget_type = env['lov.others.type'].with_user(1).search([('name', '=', record.gadget_type_name), ('lov_type', '=', 'gadget_type')], limit=1).id
+  if int(record.coverId) == int(3):
+    CoverId = 'THIRD_PARTY_ONLY'
+  # raise UserError(CoverId)
+
+
+  # CREATE CUSTOMER
+  if record.record_operation == 'create_customer':
+    check_custid = env['res.partner'].with_user(1).search([('customerId', '=', record.customerId), ('company_id', '=', internal_company_id)])
+    if not check_custid:
+      country = env['res.country'].with_user(1).search([('name', '=', 'Nigeria')], limit=1).id
+      create_customer = env['res.partner'].with_user(1).create({
+        'name': record.prsp_name,
+        'email': record.prsp_email,
+        'mobile': record.prsp_mobile,
+        'street': record.prsp_street,
+        'street2': record.prsp_street2,
+        'city': record.prsp_city,
+        'kyc_done': record.prsp_kyc_done,
+        'bvn': record.prsp_bvn,
+        'nin': record.prsp_nin,
+        'drivers_license': record.prsp_dl,
+        'date_of_birth': record.prsp_dob,
+        'id_type': record.prsp_id_type,
+        'id_expiry_date': record.prsp_id_expiry,
+        'customerId': record.customerId,
+        'company_id': internal_company_id,
+        'country_id': country,
+        'prospect': True,
+        'customer_source': 'yeboai',
+        'not_exposed': True
+            })
+
+      target_companies = env['res.company'].with_user(1).search([('id', '!=', internal_company_id), ('ins_processed', '=', True)])
+      # raise UserError(len(target_companies))
+      for target_companie in target_companies:
+        create_customer_copy = create_customer.copy()
+        create_customer_copy.write({
+          'company_id': target_companie.id,
+          'name': record.prsp_name
+        })
+
+        payables = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_payable_id', company_id=target_companie.id))
+        receivables = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_receivable_id', company_id=target_companie.id))
+        claims = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_expense_id', company_id=target_companie.id))
+        payment_term = int(env['ir.default'].with_user(1).get('res.partner', 'property_payment_term_id', company_id=target_companie.id))
+        if record.prsp_state:
+          state = env['res.country.state'].with_user(1).search([('name', '=ilike', record.prsp_state)], limit=1).id
+          lga = env['res.country.state.lga'].with_user(1).search([('company_id', '=', target_companie.id), ('name', '=', record.prsp_lga), ('state_id', '=', state)], limit=1).id
+        if record.prsp_title:
+          title = env['res.partner.category'].with_user(1).search([('name', '=ilike', record.prsp_title)], limit=1).id
+        # raise UserError(payables)
+        create_customer_copy.with_company(target_companie.id).write({
+          'property_account_receivable_id': receivables,
+          'property_account_payable_id': payables,
+          'property_account_expense_id': claims,
+          'property_payment_term_id': payment_term,
+          'state_id': state,
+          'lga_id': lga,
+          'title': title,
+          })
+
+
+    else:
+      internal_company_id_name = env['res.company'].with_user(1).search([('companyId', '=', record.companyId)], limit=1).name
+      record.write({
+      'error_message': ('The customerId ') + str(record.customerId) + str(' already exists.')
+      })
+      raise UserError(('The customerId ') + str(record.customerId) + str(' already exists.'))
+
+
+  # UPDATE CUSTOMER
+  if record.record_operation == 'update_customer':
+    get_customers = env['res.partner'].with_user(1).search([('customerId', '=', record.customerId)])
+    if get_customers:
+      for get_customer in get_customers:
+        get_customer.with_user(1).write({
+          'name': record.prsp_name,
+          'email': record.prsp_email,
+          'mobile': record.prsp_mobile,
+          'street': record.prsp_street,
+          'street2': record.prsp_street2,
+          'city': record.prsp_city,
+          'title': record.prsp_title
+        })
+    else:
+      record.write({
+      'error_message': 'customerId not found'
+    })
+      raise UserError('customerId not found')
+
+  # GET PRICE
+  if record.record_operation == 'get_price':
+    unique_character = (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name))
+    if internal_company_id and internal_partner_id and internal_product_id:
+      this_products_line = []
+      rec_list = [0, 0, {'product_id': internal_product_id,
+      'temp_price': record.quotation_amount,
+      'product_uom_qty': record.quotation_purchase_units,
+      'line_asset_type': assets_type.id,
+      'product_uom': 1,
+      'name': internal_product_name.name}]
+      this_products_line.append(rec_list)
+
+      get_quotation = env['sale.order'].with_company(internal_company_id).create({
+        'partner_id': internal_partner_id,
+        'company_id': internal_company_id,
+        'product_id_asset': internal_product_id,
+        'asset_type': assets_type.id,
+        'vehicle_brand_name': vehicle_brand_name,
+        'vehicle_model_name': vehicle_model_name,
+        'vehicle_type': vehicle_type_name,
+        'vehicle_usage': vehicle_usage,
+        'license_plate': record.license_plate,
+        'vin_sn': record.vin_sn,
+        'chassis_sn': record.chassis_sn,
+        'manufacture_year': record.manufacture_year,
+        'gadget_manufacturer': gadget_manufacturer,
+        'gadget_type': gadget_type,
+        'gadget_serial_number': record.gadget_serial_number,
+        'unique_character': record.unique_character,
+        'riders_in': record.riders,
+        'sub_attribute': record.sub_attribute,
+        'product_sub_type': assets_type.id,
+        'asset_value': record.quotation_insure_amount,
+        'record_source': record.record_source,
+        'insurance_cost': record.quotation_amount,
+        'quote_created': True,
+        'disregard_registration': True,
+        'order_line': this_products_line
+        })
+
+      get_quotation.action_main_get_quote_calculator()
+      record.write({
+        'quotation_amount': get_quotation.quote_amount
+      })
+
+      get_quotation.unlink()
+      # record.action_send_parameters()
+    else:
+      record.write({
+      'error_message': 'companyId, coverId, customerId required'
+    })
+      raise UserError('companyId, coverId, customerId required')
+
+  # CREATE QUOTATION
+  if record.record_operation == 'create_quotation':
+    unique_character = (str(record.trip_direction_name) + str(record.trip_travellers_name) + str(record.trip_scope_period_name) + str(record.trip_scope_destination_name) + str(record.trip_scope_class_name) + str(record.trip_scope_sub_class_name))
+
+    if internal_company_id and internal_partner_id and internal_product_id:
+      check_so = env['sale.order'].with_user(1).search([('partner_id', '=', internal_partner_id), ('company_id', '=', internal_company_id), ('product_id_asset', '=', internal_product_id), ('state', '=', 'sent')])
+      if check_so:
+        record.write({
+          'error_message': 'You already have a quotation for this cover with the insurer. Cancel the existing one.'
+        })
+        raise UserError('You already have a quotation for this cover with the insurer. Cancel the existing one.')
+      else:
+        # raise UserError(internal_product_name.name)
+        this_products_line = []
+        rec_list = [0, 0, {'product_id': internal_product_id,
+        'temp_price': record.quotation_amount,
+        'product_uom_qty': record.quotation_purchase_units,
+        'line_asset_type': assets_type.id,
+        'product_uom': 1,
+        'name': internal_product_name.name}]
+        this_products_line.append(rec_list)
+
+        create_quotation = env['sale.order'].with_company(internal_company_id).create({
+          'partner_id': internal_partner_id,
+          'company_id': internal_company_id,
+          'product_id_asset': internal_product_id,
+          'asset_type': assets_type.id,
+          'vehicle_brand_name': vehicle_brand_name,
+          'vehicle_model_name': vehicle_model_name,
+          'vehicle_type': vehicle_type_name,
+          'vehicle_usage': vehicle_usage,
+          'license_plate': record.license_plate,
+          'vin_sn': record.vin_sn,
+          'chassis_sn': record.chassis_sn,
+          'manufacture_year': record.manufacture_year,
+          'gadget_manufacturer': gadget_manufacturer,
+          'gadget_type': gadget_type,
+          'gadget_serial_number': record.gadget_serial_number,
+          'product_sub_type': assets_type.id,
+          'asset_value': record.quotation_insure_amount,
+          'unique_character': unique_character,
+          'riders_in': record.riders,
+          'sub_attribute': record.sub_attribute,
+          'record_source': record.record_source,
+          'insurance_cost': record.quotation_amount,
+          'quote_created': True,
+          'yebo_ai': record.id,
+          'order_line': this_products_line
+          })
+        create_quotation.action_main_get_quote_calculator()
+        record.write({
+          'quotation_amount': create_quotation.quote_amount,
+          'quotation_id': create_quotation.name
+        })
+        if record.quotation_amount > 0:
+          so_line = env['sale.order.line'].with_user(1).search([('order_id', '=', create_quotation.id)], limit=1)
+          so_line.with_user(1).write({
+            'price_unit': record.quotation_amount
+          })
+        create_quotation.write({
+          'state': 'sent',
+          'insurance_cost': create_quotation.quote_amount
+          })
+        create_quotation.action_get_attachment()
+
+        # internal_partner_id_name.write({
+        #   'not_exposed': False
+        # })
+    else:
+      record.write({
+          'error_message': 'companyId, coverId, customerId required'
+        })
+      raise UserError('companyId, coverId, customerId required')
+
+  # CREATE LEAD
+  if record.record_operation == 'create_lead':
+    if internal_company_id and internal_partner_id and record.lead_product_type:
+      create_lead = env['crm.lead'].with_user(1).create({
+        'name': str(internal_partner_id_name.name) + str('s opportunity : ') + str(record.lead_product_type),
+        'partner_id': internal_partner_id,
+        'company_id': internal_company_id,
+        'description': record.lead_description})
+      internal_partner_id_name.write({'not_exposed': False })
+    else:
+      record.write({
+          'error_message': 'customerId, companyId, lead product type required'
+        })
+      raise UserError('customerId, companyId, lead product type required')
+
+  # CREATE TICKET
+  if record.record_operation == 'create_ticket':
+    if internal_company_id and internal_partner_id:
+      get_stage = env['ticket.stage'].with_user(1).search([('name', '=', 'Inbox')]).id
+      create_ticket = env['help.ticket'].with_user(1).create({
+        'customer_id': internal_partner_id,
+		    'company_id': internal_company_id,
+        'subject': record.helpdesk_title,
+        'description': record.helpdesk_description,
+        'area': record.helpdesk_area,
+        'request_type': record.helpdesk_request_type,
+        'stage_id': get_stage
+        })
+      record.write({
+        'helpdesk_id': create_ticket.name
+      })
+      create_ticket.write({
+        'company_id': internal_partner_id_name.company_id.id
+      })
+
+      internal_partner_id_name.write({'not_exposed': False})
+      # record.action_send_parameters()
+    else:
+      record.write({
+          'error_message': 'customerId, companyId required'
+        })
+      raise UserError('customerId, companyId required')
+
+  # UPDATE TICKET
+  if record.record_operation == 'update_ticket':
+    get_ticket = env['help.ticket'].with_user(1).search([('name', '=', record.helpdesk_id)], limit=1)
+    if get_ticket:
+      get_ticket.write({
+        'sub_status': 'customer_update'
+      })
+      if record.update_comments:
+        msg = record.update_comments
+        get_ticket.message_post(body=msg)
+      if record.bin_attachment:
+        if not record.attachment_name:
+          attachment_name = str(get_ticket.id) + str(' ') + str('No Label')
+        else:
+          attachment_name = record.attachment_name
+        attachment_vals = {
+          'name': 'attachment_helpdesk_name.pdf',
+          'display_name': attachment_name,
+          'type': 'binary',
+          'raw': record.bin_attachment,
+          'res_model': 'help.ticket',
+          'res_id': get_ticket.id
+        }
+        env['ir.attachment'].create(attachment_vals)
+    else:
+      record.write({
+          'error_message': 'Ticket not found'
+        })
+      raise UserError('Ticket not found')
+
+  # CREATE CLAIM
+  if record.record_operation == 'create_claim':
+    if internal_company_id and internal_partner_id and record.claim_policy_number:
+      if record.claim_incident_category:
+        claim_incident_type = env['lov.others.type'].with_user(1).search([('name', '=', record.claim_incident_category), ('lov_type', '=', 'incident_type')], limit=1).id
+      get_policy = env['insurance.policy'].with_user(1).search([('name', '=', record.claim_policy_number)], limit=1).id
+      if get_policy:
+        check_claims = env['claim.details'].with_user(1).search([('insurance_id', '=', get_policy), ('next_step', '=', 'new')])
+        if check_claims:
+          raise UserError('You already have an open claim on this policy.')
+        else:
+          create_claim = env['claim.details'].with_user(1).create({
+            'partner_id': internal_partner_id,
+            'company_id': internal_company_id,
+            'insurance_id': get_policy,
+            'incident_type': claim_incident_type,
+            'incident_description': record.claim_incident_description,
+            'incident_date': record.claim_incident_date,
+            'incident_occurred': record.claim_incident_occurred,
+            'claim_amount': record.claim_amount
+            })
+          record.write({
+            'claim_id': create_claim.name
+          })
+          internal_partner_id_name.write({'not_exposed': False})
+        # record.action_send_parameters()
+    else:
+      record.write({
+          'error_message': 'customerId, companyId, policyId required'
+        })
+      raise UserError('customerId, companyId, policyId required')
+
+  # UPDATE CLAIM
+  if record.record_operation == 'update_claim':
+    get_claim = env['claim.details'].with_user(1).search([('name', '=', record.claim_id)], limit=1)
+    if get_claim:
+      stage_id = env['claim.stage'].search([('name', '=', 'Customer Update')], limit=1).id,
+      get_claim.with_user(1).write({
+        'claim_locked': True,
+        'sub_status': 'Customer Update',
+        'stage_id': stage_id
+      })
+      if record.update_comments:
+        msg = record.update_comments
+        get_claim.message_post(body=msg)
+      if record.attachments:
+        if not record.attachment_name:
+          attachment_name = str(get_claim.id) + str(' ') + str('No Label')
+        else:
+          attachment_name = record.attachment_name
+        attachment_vals = {
+          'name': 'attachment_name.pdf',
+          'display_name': attachment_name,
+          'type': 'binary',
+          'raw': record.attachments,
+          'res_model': claim.details,
+          'res_id': get_claim.id
+        }
+        env['ir.attachment'].create(attachment_vals)
+    else:
+      record.write({
+          'error_message': 'Claim not found'
+        })
+      raise UserError('Claim not found')
+
+  # CANCEL QUOTATION
+  if record.record_operation == 'cancel_quotation':
+    if internal_partner_id and internal_company_id and record.quotation_id:
+      check_so = env['sale.order'].with_user(1).search([('partner_id', '=', internal_partner_id), ('company_id', '=', internal_company_id), ('name', '=', record.quotation_id)])
+      if check_so:
+        check_so.write({
+          'state': 'cancel'
+        })
+      else:
+        record.write({
+          'error_message': 'Quotation not found'
+        })
+        raise UserError('Quotation not found')
+    else:
+      record.write({
+          'error_message': 'customerId, companyId, quotationId required'
+        })
+      raise UserError('customerId, companyId, quotationId required')
+
+
+  # CREATE PAYMENT
+
+  if record.record_operation == 'create_payment':
+
+    if internal_company_id and internal_partner_id and internal_product_id and record.payment_amount > 0:
+      internal_partner_id_name.write({'not_exposed': False})
+      check_so = env['sale.order'].with_user(1).search([('partner_id', '=', internal_partner_id), ('company_id', '=', internal_company_id), ('product_id_asset', '=', internal_product_id), ('state', '=', 'sent')])
+      if not check_so:
+        # 1.CREATE SALES ORDER
+        this_products_line = []
+        rec_list = [0, 0, {'product_id': internal_product_id,
+        'temp_price': record.quotation_amount,
+        'product_uom_qty': record.quotation_purchase_units,
+        'line_asset_type': assets_type.id,
+        'product_uom': 1,
+        'name': internal_product_name.name}]
+        this_products_line.append(rec_list)
+
+        create_so = env['sale.order'].with_company(internal_company_id).create({
+          'partner_id': internal_partner_id,
+          'company_id': internal_company_id,
+          'product_id_asset': internal_product_id,
+          'record_source': 'yeboai',
+          'asset_type': assets_type.id,
+          'vehicle_brand': vehicle_brand_name,
+          'vehicle_model': vehicle_model_name,
+          'vehicle_type': vehicle_type_name,
+          'vehicle_usage': vehicle_usage,
+          'license_plate': record.license_plate,
+          'vin_sn': record.vin_sn,
+          'chassis_sn': record.chassis_sn,
+          'manufacture_year': record.manufacture_year,
+          'gadget_manufacturer': gadget_manufacturer,
+          'gadget_type': gadget_type,
+          'gadget_serial_number': record.gadget_serial_number,
+          'product_sub_type': assets_type.id,
+          'asset_value': record.quotation_insure_amount,
+          'insurance_cost': record.quotation_amount,
+          'quote_created': True,
+          'yebo_ai': record.id,
+          'order_line': this_products_line
+          })
+        # raise UserError(create_so)
+        if record.quotation_amount > 0:
+          so_line = env['sale.order.line'].with_user(1).search([('order_id', '=', create_so.id)], limit=1)
+          so_line.with_user(1).write({
+            'price_unit': record.quotation_amount
+          })
+        create_so.with_user(1).write({
+          'state': 'sale'
+          })
+
+        create_so.with_user(1).write({
+            'partner_id': internal_partner_id,
+            'invoice_status': 'invoiced'
+              })
+      else:
+        create_so = check_so
+        create_so.with_user(1).write({
+          'state': 'sale'
+          })
+    # 2.CREATE INVOICE
+      this_prod_inv_line = []
+      rec_list = [0, 0, {'product_id': internal_product_id,
+      'price_unit': abs(record.payment_amount),
+      'quantity': 1,
+      'currency_id': internal_partner_id_name.currency_id.id}]
+
+      this_prod_inv_line.append(rec_list)
+      out_invoice = env['account.move'].with_company(internal_company_id).create(
+        {
+            'move_type': 'out_invoice',
+            'date': datetime.datetime.today(),
+            'invoice_date': datetime.datetime.today(),
+            'state': 'draft',
+            'partner_id': internal_partner_id,
+            'currency_id': internal_partner_id_name.currency_id.id,
+            'to_check': False,
+            'invoice_line_ids': this_prod_inv_line
+        })
+      # raise UserError(out_invoice)
+
+      out_invoice.with_user(1).write({
+          'partner_id': internal_partner_id,
+          'invoice_origin': create_so.name
+      })
+
+
+      if out_invoice.partner_id:
+        out_invoice.action_post()
+
+
+    # 3.CREATE PAYMENT
+      out_payment = env['account.payment'].with_company(internal_company_id).create(
+          {
+              'payment_type': 'inbound',
+              'amount': abs(record.payment_amount),
+              'date': datetime.datetime.today(),
+              'partner_id': internal_partner_id,
+              'bank_reference': record.update_comments,
+              'currency_id': internal_partner_id_name.currency_id.id
+          })
+
+      out_payment.action_post()
+
+    # 4.RECONCILE PAYMENT AGAINST INVOICES (FOR PAYSTACK ONLY)
+      out_payment.with_user(1).write({
+        'move_id': out_invoice.id,
+        'payment_method_id': int(1),
+        'payment_method_line_id': int(1)
+          })
+      out_invoice.write({
+        'payment_state': 'paid'
+        })
+
+
+   # 5. CREATE POLICY
+      create_insurance = env['insurance.policy'].with_company(internal_company_id).create({
+        'partner_id': internal_partner_id,
+        'company_id': internal_company_id,
+        'yebo_ai': create_so.yebo_ai,
+        'state': 'confirmed',
+        'so_id': create_so.id,
+        'currency_id': 120,
+        'policy_type': create_so.product_id_asset.id,
+        'amount': abs(create_so.amount_total),
+        'asset_value': create_so.asset_value,
+        'assets_type': create_so.asset_type.id,
+        'duration_type': create_so.duration_type,
+        'policy_duration': create_so.policy_duration,
+        'vehicle_brand': create_so.vehicle_brand.id,
+        'vehicle_model': create_so.vehicle_model.id,
+        'vehicle_type': create_so.vehicle_type.id,
+        'vehicle_usage': create_so.vehicle_usage.id,
+        'license_plate': create_so.license_plate,
+        'VehicleRegNo': create_so.license_plate,
+        'CoverType': CoverId,
+        'vin_sn': create_so.vin_sn,
+        'chassis_sn': create_so.chassis_sn,
+        'manufacture_year': create_so.manufacture_year,
+        'gadget_manufacturer': create_so.gadget_manufacturer,
+        'gadget_type_name': create_so.gadget_type_name,
+        'gadget_serial_number': create_so.gadget_serial_number,
+        'hide_inv_button': True,
+        'awaiting_approval': False
+
+      })
+
+      out_invoice.write({
+       'insurance_id': int(create_insurance.id),
+       'insurance_created': True
+
+      })
+      record.write({
+        'policy_id': create_insurance.name,
+        'back_record': 1})
+      internal_partner_id_name.write({
+       'not_exposed': False
+     })
+      if not internal_partner_id_name.title:
+        internal_partner_id_name.write({
+          'title': env['res.partner.title'].with_user(1).search([('name', '=', 'Doctor')], limit=1).id,
+          'relationship_gender': 'male',
+          'bvn': '6789870096734',
+          'nin': '897465879456879',
+          'phone': '08081478181',
+          'mobile': '08081478181',
+          'tax_id': '63546435-743TIN',
+          'id_issue_date': '1980-01-01',
+          'id_type': 'Passport',
+          'lga_id': int(1276),
+          'first_name': (internal_partner_id_name.name).split(' ', 1)[0],
+          'last_name': (internal_partner_id_name.name).split(' ', 1)[1]
+
+        })
+        nok_model = env['partner_next_of_kin']
+        nok_model.create({
+          'parent_nok_id': internal_partner_id_name.id,
+          'nok_surname': 'UNKNOWN',
+          'nok_first_name': 'UNKNOWN',
+          'nok_other_names': 'UNKNOWN',
+          'nok_title': 'UNKNOWN',
+          'nok_date_of_birth': '1980-01-01',
+          'nok_gender': 'Male',
+          'nok_address': 'UNKNOWN',
+          'nok_email': 'test@aol.com',
+          'nok_phone': '09094321786',
+          'nok_address': 'UNKNOWN'
+
+        })
+
+      if env.company.name == 'CORNERSTONE INSURANCE':
+        create_insurance.create_insurance_policy()
+        create_insurance.action_copy_insurance_specific_attachment()
+        record.action_send_parameters()
+      elif env.company.name == 'LOGISTIC INSURANCE LIMITED':
+        create_insurance.action_get_policy_attachment()
+        record.action_send_parameters()
+      else:
+        create_insurance.create_insurance_policy()
+        create_insurance.action_copy_insurance_specific_attachment()
+        record.action_send_parameters()
+        # create_insurance.action_get_policy_attachment()
+        # record.action_send_parameters()
+    else:
+      record.write({
+          'error_message': 'customerId, companyId, productId required and payment amount not 0.00'
+        })
+      raise UserError('customerId, companyId, productId required and payment amount not 0.00')
+      # raise UserError(str('customerId:') + str(internal_partner_id) + str(' companyId: ') + str(internal_company_id) + str(' productId: ') + str(internal_product_id) + str('Payment Amount :') + str(record.payment_amount))
+
+
+        </field>
+</record>
+
+    <record model="base.automation" id="rule_api_orchestrator">
+        <field name="name">Trigger API Orchestrator</field>
+        <field name="model_id" ref="call_reports.model_api_inputs"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="api_orchestrator"/>
+    </record>
+
+    <record model="ir.actions.server" id="update_model_group_policies_noortakaful">
+        <field name="name">Update Life Group Policies - NT</field>
+        <field name="model_id" ref="call_reports.model_group_insurance_wizard"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  group_id = env['res.partner'].search([('name', 'ilike', record.group_name)], limit=1).id
+  if group_id:
+    quotation_id = env['sale.order'].search([('partner_id', '=', group_id), ('company_id', '=', record.company_id.id), ('product_name', '=', record.cover_name), ('state', '=', 'draft')], order="create_date desc", limit=1).id
+    if quotation_id:
+      record.write({
+        'quotation_id': quotation_id
+      })
+      record.action_compute_premium()
+      record.action_write_group_details()</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_model_group_policies_noortakaful">
+        <field name="name">Trigger Update Life Group Policies - NT</field>
+        <field name="model_id" ref="call_reports.model_group_insurance_wizard"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_model_group_policies_noortakaful"/>
+    </record>
+
+        <record model="ir.actions.server" id="copy_yeboai_customers_onboarded">
+        <field name="name">Copy Yebo Customers to New Onboarded Company</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">lga = False
+get_customers = env['res.partner'].with_user(1).search([('customer_source', '=', 'yeboai'), ('company_id', '=', int(1))])
+default_company = env.company.id
+for get_customer in get_customers:
+  check_customer = env['res.partner'].with_company(default_company).search([('customerId', '=', get_customer.customerId), ('company_id', '=', default_company)])
+  if not check_customer:
+    if get_customer.lga_id:
+      lga = env['res.country.state.lga'].with_user(1).search([('company_id', '=', default_company), ('name', '=', get_customer.lga_id.name)], limit=1).id
+    create_customer_copy = get_customer.copy()
+    create_customer_copy.write({
+      'company_id': default_company,
+      'name': get_customer.name,
+      'lga_id': lga
+    })
+
+    payables = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_payable_id', company_id=default_company))
+    receivables = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_receivable_id', company_id=default_company))
+    claims = int(env['ir.default'].with_user(1).get('res.partner', 'property_account_expense_id', company_id=default_company))
+    payment_term = int(env['ir.default'].with_user(1).get('res.partner', 'property_payment_term_id', company_id=default_company))
+
+    create_customer_copy.with_company(default_company).write({
+      'property_account_receivable_id': receivables,
+      'property_account_payable_id': payables,
+      'property_account_expense_id': claims,
+      'property_payment_term_id': payment_term
+      })
+
+</field>
+    </record>
+
+    <record model="base.automation" id="rule_copy_yeboai_customers_onboarded">
+        <field name="name">Trigger Copy Yebo Customers to New Onboarded Company</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[("ins_processed", "!=", True)]</field>
+        <field name="filter_domain">[("ins_processed", "=", True)]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_res_company__ins_processed')])]"/>
+        <field name="action_server_id" ref="copy_yeboai_customers_onboarded"/>
+    </record>
+
+           <record model="ir.actions.server" id="update_claims_state_assigned">
+        <field name="name">Update Claims State on Assignment</field>
+        <field name="model_id" ref="call_reports.model_claim_details"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  stage_id = env['claim.stage'].search([('name', '=', 'In Progress')], limit=1).id
+  rec.write({
+      'stage_id': stage_id,
+      'partner_id_store': rec.partner_id.id
+  })
+  activity_id = env['mail.activity'].search([('res_name', '=', rec.name), ('user_id', '=', env.user.id), ('activity_type_id', '=', env.ref('call_reports.ins_alert_claim_approval').id)])
+  if activity_id:
+    activity_id.action_feedback(feedback='Assigned')
+
+  other_activity_ids = env['mail.activity'].search([('res_name', '=', rec.name), ('user_id', '!=', env.user.id), ('activity_type_id', '=', env.ref('call_reports.ins_alert_claim_approval').id)])
+  other_activity_ids.unlink()
+  ui_record = env['universal.inbox'].search([('res_id', '=', rec.id), ('model', '=', 'Claims')], limit=1)
+  if ui_record:
+    ui_record.write({
+      'done': True
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_claims_state_assigned">
+        <field name="name">Trigger Update Claims State on Assignment</field>
+        <field name="model_id" ref="call_reports.model_claim_details"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[("ins_employee_id_claim", "=", False)]</field>
+        <field name="filter_domain">[("ins_employee_id_claim", "!=", False)]</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_claim_details__ins_employee_id_claim')])]"/>
+        <field name="action_server_id" ref="update_claims_state_assigned"/>
+    </record>
+
+       <record model="ir.actions.server" id="create_leads_inbox_item">
+        <field name="name">Create Leads Inbox Item</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  admin_id = env['universal.inbox.admin'].search([('model', '=', 'Approvals')], limit=1).id
+  env['universal.inbox'].create({
+  'res_id': record.id,
+  'model': 'Leads',
+  'inbox_admin_id': admin_id,
+  'status': 'Unassigned',
+  'description': str(record.name),
+  'company_id': record.company_id.id
+})
+
+  users = env.ref('call_reports.group_insurance_sales').users
+  for user in users:
+    if user.company_id == record.company_id:
+        record.activity_schedule('call_reports.ins_alert_leads', user_id=user.id, note=f'Lead Awaiting Qualification {record.name}', summary='New Leads.')
+  </field>
+    </record>
+
+    <record model="base.automation" id="rule_create_leads_inbox_item">
+        <field name="name">Trigger Create Leads Inbox Item</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="create_leads_inbox_item"/>
+    </record>
+
+           <record model="ir.actions.server" id="update_leads_on_assignment">
+        <field name="name">Update Lead on Assignment</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  ui_record = env['universal.inbox'].search([('res_id', '=', record.id), ('model', '=', 'Leads')], limit=1)
+  if ui_record:
+    ui_record.write({
+      'done': True
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_leads_on_assignment">
+        <field name="name">Trigger Update Lead on Assignment</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('crm.field_crm_lead__user_id')])]"/>
+        <field name="action_server_id" ref="update_leads_on_assignment"/>
+    </record>
+
+             <record model="ir.actions.server" id="update_base_employee_records">
+        <field name="name">Update Employee Records</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  model = env['hr.employee']
+  model.get_default_color(rec.id)</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_base_employee_records">
+        <field name="name">Trigger Update Employee Records</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_base_employee_records"/>
+    </record>
+
+                 <record model="ir.actions.server" id="call_reports_create_callreport">
+        <field name="name">Call Reports Update Distribution</field>
+        <field name="model_id" ref="call_reports.model_call_report"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+   distribution_ids = []
+   distribution_lists = record.visited_by_ids
+   for distribution_list in distribution_lists:
+     distribution_ids.append(distribution_list.id)
+     record.write({
+          'distribution_list_ids': [(6, 0, distribution_ids)]
+      })</field>
+    </record>
+
+    <record model="base.automation" id="rule_call_reports_create_callreport">
+        <field name="name">Trigger Call Reports Update Distribution</field>
+        <field name="model_id" ref="call_reports.model_call_report"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_call_report__visited_by_ids')])]"/>
+        <field name="action_server_id" ref="call_reports_create_callreport"/>
+    </record>
+
+    <record model="ir.actions.server" id="check_max_insureable_value">
+        <field name="name">Check Maximum Insureable Values</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for record in records:
+  if record.product_id_asset.maximum_insureable_value > 0:
+    if record.asset_value > record.product_id_asset.maximum_insureable_value:
+      raise UserError(str('The maximum insureable value for this cover is ₦') + str(record.product_id_asset.maximum_insureable_value))</field>
+    </record>
+
+    <record model="base.automation" id="rule_check_max_insureable_value">
+        <field name="name">Trigger Check Maximum Insureable Values</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[Command.set([ref('call_reports.field_sale_order__asset_value'), ref('call_reports.field_sale_order__asset_value_stored')])]"/>
+        <field name="action_server_id" ref="check_max_insureable_value"/>
+    </record>
+
+            <record model="ir.actions.server" id="update_quotation_signature_payment">
+        <field name="name">Update Quotation Signature Payment Options</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="sequence">1</field>
+        <field name="type">ir.actions.server</field>
+        <field name="state">code</field>
+        <field name="code">for rec in record:
+  if env.company.online_signature:
+    rec.write({
+      'require_signature': True
+    })
+  if env.company.online_payment:
+    rec.write({
+      'require_payment': True
+    })</field>
+    </record>
+
+    <record model="base.automation" id="rule_update_quotation_signature_payment">
+        <field name="name">Trigger Update Quotation Signature Payment Options</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="active">1</field>
+        <field name="internal">1</field>
+        <field name="trigger">on_create</field>
+        <field name="action_server_id" ref="update_quotation_signature_payment"/>
+    </record>
+
+
+</odoo>

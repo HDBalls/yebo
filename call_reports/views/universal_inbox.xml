@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="universal_inbox_view_tree" model="ir.ui.view">
+        <field name="name">universal.inbox.view.tree</field>
+        <field name="model">universal.inbox</field>
+        <field name="arch" type="xml">
+            <tree string="Universal Inbox" create="false">
+                <field name="res_id" invisible="1"/>
+                <field name="model" invisible="1"/>
+                <field name="status" widget="badge"/>
+                <field name="sub_status" widget="badge"/>
+                <field name="description"/>
+                <field name="employee_id" optional="hide"/>
+                <button name="action_navigate_record" string="VIEW RECORD" type="object" class="btn-primary"/>
+                <button name="action_take_ownership" string="TAKE OWNERSHIP" type="object" class="btn-warning" attrs="{'invisible': [('model', 'in', ['Approvals', 'Payments', 'Call Reports'])]}"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

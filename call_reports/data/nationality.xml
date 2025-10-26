@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="nationality_1_type" model="nationality.names">
+            <field name="name">Afghan</field>
+        </record>
+        <record id="nationality_2_type" model="nationality.names">
+            <field name="name">Albanian</field>
+        </record>
+        <record id="nationality_3_type" model="nationality.names">
+            <field name="name">Algerian</field>
+        </record>
+        <record id="nationality_4_type" model="nationality.names">
+            <field name="name">American</field>
+        </record>
+        <record id="nationality_5_type" model="nationality.names">
+            <field name="name">Andorran</field>
+        </record>
+        <record id="nationality_6_type" model="nationality.names">
+            <field name="name">Angolan</field>
+        </record>
+        <record id="nationality_7_type" model="nationality.names">
+            <field name="name">Antiguans</field>
+        </record>
+        <record id="nationality_8_type" model="nationality.names">
+            <field name="name">Argentinean</field>
+        </record>
+        <record id="nationality_9_type" model="nationality.names">
+            <field name="name">Armenian</field>
+        </record>
+        <record id="nationality_10_type" model="nationality.names">
+            <field name="name">Australian</field>
+        </record>
+        <record id="nationality_11_type" model="nationality.names">
+            <field name="name">Austrian</field>
+        </record>
+        <record id="nationality_12_type" model="nationality.names">
+            <field name="name">Azerbaijani</field>
+        </record>
+        <record id="nationality_13_type" model="nationality.names">
+            <field name="name">Bahamian</field>
+        </record>
+        <record id="nationality_14_type" model="nationality.names">
+            <field name="name">Bahraini</field>
+        </record>
+        <record id="nationality_15_type" model="nationality.names">
+            <field name="name">Bangladeshi</field>
+        </record>
+        <record id="nationality_16_type" model="nationality.names">
+            <field name="name">Barbadian</field>
+        </record>
+        <record id="nationality_17_type" model="nationality.names">
+            <field name="name">Barbudans</field>
+        </record>
+        <record id="nationality_18_type" model="nationality.names">
+            <field name="name">Batswana</field>
+        </record>
+        <record id="nationality_19_type" model="nationality.names">
+            <field name="name">Belarusian</field>
+        </record>
+        <record id="nationality_20_type" model="nationality.names">
+            <field name="name">Belgian</field>
+        </record>
+        <record id="nationality_21_type" model="nationality.names">
+            <field name="name">Belizean</field>
+        </record>
+        <record id="nationality_22_type" model="nationality.names">
+            <field name="name">Beninese</field>
+        </record>
+        <record id="nationality_23_type" model="nationality.names">
+            <field name="name">Bhutanese</field>
+        </record>
+        <record id="nationality_24_type" model="nationality.names">
+            <field name="name">Bolivian</field>
+        </record>
+        <record id="nationality_25_type" model="nationality.names">
+            <field name="name">Bosnian</field>
+        </record>
+        <record id="nationality_26_type" model="nationality.names">
+            <field name="name">Brazilian</field>
+        </record>
+        <record id="nationality_27_type" model="nationality.names">
+            <field name="name">British</field>
+        </record>
+        <record id="nationality_28_type" model="nationality.names">
+            <field name="name">Bruneian</field>
+        </record>
+        <record id="nationality_29_type" model="nationality.names">
+            <field name="name">Bulgarian</field>
+        </record>
+        <record id="nationality_30_type" model="nationality.names">
+            <field name="name">Burkinabe</field>
+        </record>
+        <record id="nationality_31_type" model="nationality.names">
+            <field name="name">Burmese</field>
+        </record>
+        <record id="nationality_32_type" model="nationality.names">
+            <field name="name">Burundian</field>
+        </record>
+        <record id="nationality_33_type" model="nationality.names">
+            <field name="name">Cambodian</field>
+        </record>
+        <record id="nationality_34_type" model="nationality.names">
+            <field name="name">Cameroonian</field>
+        </record>
+        <record id="nationality_35_type" model="nationality.names">
+            <field name="name">Canadian</field>
+        </record>
+        <record id="nationality_36_type" model="nationality.names">
+            <field name="name">Cape Verdean</field>
+        </record>
+        <record id="nationality_37_type" model="nationality.names">
+            <field name="name">Central African</field>
+        </record>
+        <record id="nationality_38_type" model="nationality.names">
+            <field name="name">Chadian</field>
+        </record>
+        <record id="nationality_39_type" model="nationality.names">
+            <field name="name">Chilean</field>
+        </record>
+        <record id="nationality_40_type" model="nationality.names">
+            <field name="name">Chinese</field>
+        </record>
+        <record id="nationality_41_type" model="nationality.names">
+            <field name="name">Colombian</field>
+        </record>
+        <record id="nationality_42_type" model="nationality.names">
+            <field name="name">Comoran</field>
+        </record>
+        <record id="nationality_43_type" model="nationality.names">
+            <field name="name">Congolese</field>
+        </record>
+        <record id="nationality_44_type" model="nationality.names">
+            <field name="name">Costa Rican</field>
+        </record>
+        <record id="nationality_45_type" model="nationality.names">
+            <field name="name">Croatian</field>
+        </record>
+        <record id="nationality_46_type" model="nationality.names">
+            <field name="name">Cuban</field>
+        </record>
+        <record id="nationality_47_type" model="nationality.names">
+            <field name="name">Cypriot</field>
+        </record>
+        <record id="nationality_48_type" model="nationality.names">
+            <field name="name">Czech</field>
+        </record>
+        <record id="nationality_49_type" model="nationality.names">
+            <field name="name">Danish</field>
+        </record>
+        <record id="nationality_50_type" model="nationality.names">
+            <field name="name">Djibouti</field>
+        </record>
+        <record id="nationality_51_type" model="nationality.names">
+            <field name="name">Dominican</field>
+        </record>
+        <record id="nationality_52_type" model="nationality.names">
+            <field name="name">Dutch</field>
+        </record>
+        <record id="nationality_53_type" model="nationality.names">
+            <field name="name">East Timorese</field>
+        </record>
+        <record id="nationality_54_type" model="nationality.names">
+            <field name="name">Ecuadorean</field>
+        </record>
+        <record id="nationality_55_type" model="nationality.names">
+            <field name="name">Egyptian</field>
+        </record>
+        <record id="nationality_56_type" model="nationality.names">
+            <field name="name">Emirian</field>
+        </record>
+        <record id="nationality_57_type" model="nationality.names">
+            <field name="name">Equatorial Guinean</field>
+        </record>
+        <record id="nationality_58_type" model="nationality.names">
+            <field name="name">Eritrean</field>
+        </record>
+        <record id="nationality_59_type" model="nationality.names">
+            <field name="name">Estonian</field>
+        </record>
+        <record id="nationality_60_type" model="nationality.names">
+            <field name="name">Ethiopian</field>
+        </record>
+        <record id="nationality_61_type" model="nationality.names">
+            <field name="name">Fijian</field>
+        </record>
+        <record id="nationality_62_type" model="nationality.names">
+            <field name="name">Filipino</field>
+        </record>
+        <record id="nationality_63_type" model="nationality.names">
+            <field name="name">Finnish</field>
+        </record>
+        <record id="nationality_64_type" model="nationality.names">
+            <field name="name">French</field>
+        </record>
+        <record id="nationality_65_type" model="nationality.names">
+            <field name="name">Gabonese</field>
+        </record>
+        <record id="nationality_66_type" model="nationality.names">
+            <field name="name">Gambian</field>
+        </record>
+        <record id="nationality_67_type" model="nationality.names">
+            <field name="name">Georgian</field>
+        </record>
+        <record id="nationality_68_type" model="nationality.names">
+            <field name="name">German</field>
+        </record>
+        <record id="nationality_69_type" model="nationality.names">
+            <field name="name">Ghanaian</field>
+        </record>
+        <record id="nationality_70_type" model="nationality.names">
+            <field name="name">Greek</field>
+        </record>
+        <record id="nationality_71_type" model="nationality.names">
+            <field name="name">Grenadian</field>
+        </record>
+        <record id="nationality_72_type" model="nationality.names">
+            <field name="name">Guatemalan</field>
+        </record>
+        <record id="nationality_73_type" model="nationality.names">
+            <field name="name">Guinea-Bissauan</field>
+        </record>
+        <record id="nationality_74_type" model="nationality.names">
+            <field name="name">Guinean</field>
+        </record>
+        <record id="nationality_75_type" model="nationality.names">
+            <field name="name">Guyanese</field>
+        </record>
+        <record id="nationality_76_type" model="nationality.names">
+            <field name="name">Haitian</field>
+        </record>
+        <record id="nationality_77_type" model="nationality.names">
+            <field name="name">Herzegovinian</field>
+        </record>
+        <record id="nationality_78_type" model="nationality.names">
+            <field name="name">Honduran</field>
+        </record>
+        <record id="nationality_79_type" model="nationality.names">
+            <field name="name">Hungarian</field>
+        </record>
+        <record id="nationality_80_type" model="nationality.names">
+            <field name="name">I-Kiribati</field>
+        </record>
+        <record id="nationality_81_type" model="nationality.names">
+            <field name="name">Icelander</field>
+        </record>
+        <record id="nationality_82_type" model="nationality.names">
+            <field name="name">Indian</field>
+        </record>
+        <record id="nationality_83_type" model="nationality.names">
+            <field name="name">Indonesian</field>
+        </record>
+        <record id="nationality_84_type" model="nationality.names">
+            <field name="name">Iranian</field>
+        </record>
+        <record id="nationality_85_type" model="nationality.names">
+            <field name="name">Iraqi</field>
+        </record>
+        <record id="nationality_86_type" model="nationality.names">
+            <field name="name">Irish</field>
+        </record>
+        <record id="nationality_87_type" model="nationality.names">
+            <field name="name">Israeli</field>
+        </record>
+        <record id="nationality_88_type" model="nationality.names">
+            <field name="name">Italian</field>
+        </record>
+        <record id="nationality_89_type" model="nationality.names">
+            <field name="name">Ivorian</field>
+        </record>
+        <record id="nationality_90_type" model="nationality.names">
+            <field name="name">Jamaican</field>
+        </record>
+        <record id="nationality_91_type" model="nationality.names">
+            <field name="name">Japanese</field>
+        </record>
+        <record id="nationality_92_type" model="nationality.names">
+            <field name="name">Jordanian</field>
+        </record>
+        <record id="nationality_93_type" model="nationality.names">
+            <field name="name">Kazakhstani</field>
+        </record>
+        <record id="nationality_94_type" model="nationality.names">
+            <field name="name">Kenyan</field>
+        </record>
+        <record id="nationality_95_type" model="nationality.names">
+            <field name="name">Kittian and Nevisian</field>
+        </record>
+        <record id="nationality_96_type" model="nationality.names">
+            <field name="name">Kuwaiti</field>
+        </record>
+        <record id="nationality_97_type" model="nationality.names">
+            <field name="name">Kyrgyz</field>
+        </record>
+        <record id="nationality_98_type" model="nationality.names">
+            <field name="name">Laotian</field>
+        </record>
+        <record id="nationality_99_type" model="nationality.names">
+            <field name="name">Latvian</field>
+        </record>
+        <record id="nationality_100_type" model="nationality.names">
+            <field name="name">Lebanese</field>
+        </record>
+        <record id="nationality_101_type" model="nationality.names">
+            <field name="name">Liberian</field>
+        </record>
+        <record id="nationality_102_type" model="nationality.names">
+            <field name="name">Libyan</field>
+        </record>
+        <record id="nationality_103_type" model="nationality.names">
+            <field name="name">Liechtensteiner</field>
+        </record>
+        <record id="nationality_104_type" model="nationality.names">
+            <field name="name">Lithuanian</field>
+        </record>
+        <record id="nationality_105_type" model="nationality.names">
+            <field name="name">Luxembourger</field>
+        </record>
+        <record id="nationality_106_type" model="nationality.names">
+            <field name="name">Macedonian</field>
+        </record>
+        <record id="nationality_107_type" model="nationality.names">
+            <field name="name">Malagasy</field>
+        </record>
+        <record id="nationality_108_type" model="nationality.names">
+            <field name="name">Malawian</field>
+        </record>
+        <record id="nationality_109_type" model="nationality.names">
+            <field name="name">Malaysian</field>
+        </record>
+        <record id="nationality_110_type" model="nationality.names">
+            <field name="name">Maldivian</field>
+        </record>
+        <record id="nationality_111_type" model="nationality.names">
+            <field name="name">Malian</field>
+        </record>
+        <record id="nationality_112_type" model="nationality.names">
+            <field name="name">Maltese</field>
+        </record>
+        <record id="nationality_113_type" model="nationality.names">
+            <field name="name">Marshallese</field>
+        </record>
+        <record id="nationality_114_type" model="nationality.names">
+            <field name="name">Mauritanian</field>
+        </record>
+        <record id="nationality_115_type" model="nationality.names">
+            <field name="name">Mauritian</field>
+        </record>
+        <record id="nationality_116_type" model="nationality.names">
+            <field name="name">Mexican</field>
+        </record>
+        <record id="nationality_117_type" model="nationality.names">
+            <field name="name">Micronesian</field>
+        </record>
+        <record id="nationality_118_type" model="nationality.names">
+            <field name="name">Moldovan</field>
+        </record>
+        <record id="nationality_119_type" model="nationality.names">
+            <field name="name">Monacan</field>
+        </record>
+        <record id="nationality_120_type" model="nationality.names">
+            <field name="name">Mongolian</field>
+        </record>
+        <record id="nationality_121_type" model="nationality.names">
+            <field name="name">Moroccan</field>
+        </record>
+        <record id="nationality_122_type" model="nationality.names">
+            <field name="name">Mosotho</field>
+        </record>
+        <record id="nationality_123_type" model="nationality.names">
+            <field name="name">Motswana</field>
+        </record>
+        <record id="nationality_124_type" model="nationality.names">
+            <field name="name">Mozambican</field>
+        </record>
+        <record id="nationality_125_type" model="nationality.names">
+            <field name="name">Namibian</field>
+        </record>
+        <record id="nationality_126_type" model="nationality.names">
+            <field name="name">Nauruan</field>
+        </record>
+        <record id="nationality_127_type" model="nationality.names">
+            <field name="name">Nepalese</field>
+        </record>
+        <record id="nationality_128_type" model="nationality.names">
+            <field name="name">New Zealander</field>
+        </record>
+        <record id="nationality_129_type" model="nationality.names">
+            <field name="name">Ni-Vanuatu</field>
+        </record>
+        <record id="nationality_130_type" model="nationality.names">
+            <field name="name">Nicaraguan</field>
+        </record>
+        <record id="nationality_131_type" model="nationality.names">
+            <field name="name">Nigerian</field>
+        </record>
+        <record id="nationality_132_type" model="nationality.names">
+            <field name="name">Nigerien</field>
+        </record>
+        <record id="nationality_133_type" model="nationality.names">
+            <field name="name">North Korean</field>
+        </record>
+        <record id="nationality_134_type" model="nationality.names">
+            <field name="name">Northern Irish</field>
+        </record>
+        <record id="nationality_135_type" model="nationality.names">
+            <field name="name">Norwegian</field>
+        </record>
+        <record id="nationality_136_type" model="nationality.names">
+            <field name="name">Omani</field>
+        </record>
+        <record id="nationality_137_type" model="nationality.names">
+            <field name="name">Pakistani</field>
+        </record>
+        <record id="nationality_138_type" model="nationality.names">
+            <field name="name">Palauan</field>
+        </record>
+        <record id="nationality_139_type" model="nationality.names">
+            <field name="name">Panamanian</field>
+        </record>
+        <record id="nationality_140_type" model="nationality.names">
+            <field name="name">Papua New Guinean</field>
+        </record>
+        <record id="nationality_141_type" model="nationality.names">
+            <field name="name">Paraguayan</field>
+        </record>
+        <record id="nationality_142_type" model="nationality.names">
+            <field name="name">Peruvian</field>
+        </record>
+        <record id="nationality_143_type" model="nationality.names">
+            <field name="name">Polish</field>
+        </record>
+        <record id="nationality_144_type" model="nationality.names">
+            <field name="name">Portuguese</field>
+        </record>
+        <record id="nationality_145_type" model="nationality.names">
+            <field name="name">Qatari</field>
+        </record>
+        <record id="nationality_146_type" model="nationality.names">
+            <field name="name">Romanian</field>
+        </record>
+        <record id="nationality_147_type" model="nationality.names">
+            <field name="name">Russian</field>
+        </record>
+        <record id="nationality_148_type" model="nationality.names">
+            <field name="name">Rwandan</field>
+        </record>
+        <record id="nationality_149_type" model="nationality.names">
+            <field name="name">Saint Lucian</field>
+        </record>
+        <record id="nationality_150_type" model="nationality.names">
+            <field name="name">Salvadoran</field>
+        </record>
+        <record id="nationality_151_type" model="nationality.names">
+            <field name="name">Samoan</field>
+        </record>
+        <record id="nationality_152_type" model="nationality.names">
+            <field name="name">San Marinese</field>
+        </record>
+        <record id="nationality_153_type" model="nationality.names">
+            <field name="name">Sao Tomean</field>
+        </record>
+        <record id="nationality_154_type" model="nationality.names">
+            <field name="name">Saudi</field>
+        </record>
+        <record id="nationality_155_type" model="nationality.names">
+            <field name="name">Scottish</field>
+        </record>
+        <record id="nationality_156_type" model="nationality.names">
+            <field name="name">Senegalese</field>
+        </record>
+        <record id="nationality_157_type" model="nationality.names">
+            <field name="name">Serbian</field>
+        </record>
+        <record id="nationality_158_type" model="nationality.names">
+            <field name="name">Seychellois</field>
+        </record>
+        <record id="nationality_159_type" model="nationality.names">
+            <field name="name">Sierra Leonean</field>
+        </record>
+        <record id="nationality_160_type" model="nationality.names">
+            <field name="name">Singaporean</field>
+        </record>
+        <record id="nationality_161_type" model="nationality.names">
+            <field name="name">Slovakian</field>
+        </record>
+        <record id="nationality_162_type" model="nationality.names">
+            <field name="name">Slovenian</field>
+        </record>
+        <record id="nationality_163_type" model="nationality.names">
+            <field name="name">Solomon Islander</field>
+        </record>
+        <record id="nationality_164_type" model="nationality.names">
+            <field name="name">Somali</field>
+        </record>
+        <record id="nationality_165_type" model="nationality.names">
+            <field name="name">South African</field>
+        </record>
+        <record id="nationality_166_type" model="nationality.names">
+            <field name="name">South Korean</field>
+        </record>
+        <record id="nationality_167_type" model="nationality.names">
+            <field name="name">Spanish</field>
+        </record>
+        <record id="nationality_168_type" model="nationality.names">
+            <field name="name">Sri Lankan</field>
+        </record>
+        <record id="nationality_169_type" model="nationality.names">
+            <field name="name">Sudanese</field>
+        </record>
+        <record id="nationality_170_type" model="nationality.names">
+            <field name="name">Surinamer</field>
+        </record>
+        <record id="nationality_171_type" model="nationality.names">
+            <field name="name">Swazi</field>
+        </record>
+        <record id="nationality_172_type" model="nationality.names">
+            <field name="name">Swedish</field>
+        </record>
+        <record id="nationality_173_type" model="nationality.names">
+            <field name="name">Swiss</field>
+        </record>
+        <record id="nationality_174_type" model="nationality.names">
+            <field name="name">Syrian</field>
+        </record>
+        <record id="nationality_175_type" model="nationality.names">
+            <field name="name">Taiwanese</field>
+        </record>
+        <record id="nationality_176_type" model="nationality.names">
+            <field name="name">Tajik</field>
+        </record>
+        <record id="nationality_177_type" model="nationality.names">
+            <field name="name">Tanzanian</field>
+        </record>
+        <record id="nationality_178_type" model="nationality.names">
+            <field name="name">Thai</field>
+        </record>
+        <record id="nationality_179_type" model="nationality.names">
+            <field name="name">Togolese</field>
+        </record>
+        <record id="nationality_180_type" model="nationality.names">
+            <field name="name">Tongan</field>
+        </record>
+        <record id="nationality_181_type" model="nationality.names">
+            <field name="name">Trinidadian or Tobagonian</field>
+        </record>
+        <record id="nationality_182_type" model="nationality.names">
+            <field name="name">Tunisian</field>
+        </record>
+        <record id="nationality_183_type" model="nationality.names">
+            <field name="name">Turkish</field>
+        </record>
+        <record id="nationality_184_type" model="nationality.names">
+            <field name="name">Tuvaluan</field>
+        </record>
+        <record id="nationality_185_type" model="nationality.names">
+            <field name="name">Ugandan</field>
+        </record>
+        <record id="nationality_186_type" model="nationality.names">
+            <field name="name">Ukrainian</field>
+        </record>
+        <record id="nationality_187_type" model="nationality.names">
+            <field name="name">Uruguayan</field>
+        </record>
+        <record id="nationality_188_type" model="nationality.names">
+            <field name="name">Uzbekistani</field>
+        </record>
+        <record id="nationality_189_type" model="nationality.names">
+            <field name="name">Venezuelan</field>
+        </record>
+        <record id="nationality_190_type" model="nationality.names">
+            <field name="name">Vietnamese</field>
+        </record>
+        <record id="nationality_191_type" model="nationality.names">
+            <field name="name">Welsh</field>
+        </record>
+        <record id="nationality_192_type" model="nationality.names">
+            <field name="name">Yemenite</field>
+        </record>
+        <record id="nationality_193_type" model="nationality.names">
+            <field name="name">Zambian</field>
+        </record>
+        <record id="nationality_194_type" model="nationality.names">
+            <field name="name">Zimbabwean</field>
+        </record>
+
+    </data>
+
+</odoo>

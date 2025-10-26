@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_base_assets_form" model="ir.ui.view">
+        <field name="name">view.base.assets.form</field>
+        <field name="model">customer.assets</field>
+        <field name="arch" type="xml">
+            <form create="False">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="asset_type_name" invisible="1"/>
+                            <field name="asset_type" readonly="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="policy_id" readonly="1" attrs="{'invisible': [('currently_insured', '=', False)]}"/>
+                            <field name="asset_value" readonly="1" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="currently_insured" readonly="1" widget="boolean_toggle"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="insure_count" readonly="1" attrs="{'invisible': [('insure_count', '=', 0)]}"/>
+                        </group>
+                        <group string="Details"
+                               attrs="{'invisible': [('asset_type_name', '!=', 'Vehicle')]}">
+                            <!--                                        <div class="oe_button_box" name="button_box"/>-->
+                            <!--                                        <field name="image_128" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128'}"/>-->
+                            <field name="vehicle_brand_name" readonly="1"/>
+                            <field name="vehicle_model_name" readonly="1"
+                                   attrs="{'invisible': [('asset_type_name', '!=', True)]}"/>
+                            <field name="license_plate" readonly="1"/>
+                            <field name="vin_sn" readonly="1"/>
+                            <field name="manufacture_year" readonly="1"/>
+                        </group>
+                        <group string="'Details"
+                               attrs="{'invisible': [('asset_type_name', '!=', 'Gadget')]}">
+                            <field name="gadget_manufacturer" readonly="1"/>
+                            <field name="gadget_type" readonly="1"/>
+                            <field name="gadget_serial_number" readonly="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_base_assets_tree" model="ir.ui.view">
+        <field name="name">view.base.assets.tree</field>
+        <field name="model">customer.assets</field>
+        <field name="arch" type="xml">
+            <tree create="False">
+                <field name="name"/>
+                <field name="asset_type"/>
+                <field name="asset_value" widget="monetary"
+                       options="{'currency_field': 'currency_id'}" sum="Total Assets"/>
+                <field name="currently_insured" widget="boolean_toggle" readonly="1"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_base_assets_search" model="ir.ui.view">
+        <field name="name">view.base.assets.search</field>
+        <field name="model">customer.assets</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="[('disp_name','ilike',self)]"
+                       string="Name"/>
+                <field name="asset_type"/>
+                <field name="currently_insured"/>
+                <field name="vehicle_brand_name"/>
+                <field name="gadget_manufacturer"/>
+                <separator/>
+                <filter string="Uninsured" name="curr_uninsured"
+                        domain="[('currently_insured', '=', False)]"/>
+                <filter string="Insured" name="curr_insured"
+                        domain="[('currently_insured', '=', True)]"/>
+                <group expand="0" string="Group By...">
+                    <filter string="Asset Type" name="assettype" domain="" context="{'group_by':'asset_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

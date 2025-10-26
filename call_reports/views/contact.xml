@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="contacts.action_contacts" model="ir.actions.act_window">
+            <field name="name">Contacts</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="search_view_id" ref="base.view_res_partner_filter"/>
+            <field name="context">{'default_is_company': False}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a Customer
+                </p>
+                <p>
+                    YeboAI helps Insurance companies manage their customers.
+                </p>
+            </field>
+        </record>
+        <record id="contacts.action_contacts_view_kanban" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="base.res_partner_kanban_view"/>
+            <field name="act_window_id" ref="contacts.action_contacts"/>
+        </record>
+        <record id="contacts.action_contacts_view_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="0"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="base.view_partner_tree"/>
+            <field name="act_window_id" ref="contacts.action_contacts"/>
+        </record>
+        <record id="contacts.action_contacts_view_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="base.view_partner_form"/>
+            <field name="act_window_id" ref="contacts.action_contacts"/>
+        </record>
+
+
+        <record id="view_contact_form_inherit" model="ir.ui.view">
+            <field name="name">contact.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/*" position="before">
+                    <header>
+
+
+                        <button name="create_quotation" string="Create Quotation"
+                                type="object"
+                                class="oe_highlight"
+                                groups="call_reports.group_submit_quotations"
+
+                        />
+                        <button name="create_lead" string="Create Lead"
+                                type="object"
+                                class="oe_highlight"
+                                groups="call_reports.group_submit_leads"
+                        />
+                        <span class="o_form_label\" attrs="{'invisible': [('birthday','!=', True)]}"
+                              style="background-color: #D26856; color: #FFFFFF;">Today is the customer's Birthday!!!.
+                        </span>
+                    </header>
+                </xpath>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_quotations"
+                            icon="fa-quote-right" attrs="{'invisible':[('quotations_count','=',0)]}">
+                        <field string="Quotations" name="quotations_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_sales"
+                            icon="fa-dollar" attrs="{'invisible':[('sales_count','=',0)]}">
+                        <field string="Sales" name="sales_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_ticket"
+                            icon="fa-chain-broken" attrs="{'invisible':[('ticket_count','=',0)]}">
+                        <field string="Tickets" name="ticket_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_ticket_none"
+                            icon="fa-barcode" attrs="{'invisible':[('ticket_count','!=',0)]}">
+                        <field string="Tickets" name="ticket_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_insurance"
+                            icon="fa-car" attrs="{'invisible':[('insurance_count','=',0)]}">
+                        <field string="Policies" name="insurance_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_claims"
+                            icon="fa-archive" attrs="{'invisible':[('claim_count','=',0)]}">
+                        <field string="Claims" name="claim_count" widget="statinfo"/>
+                    </button>
+                </div>
+
+                <div name="button_box" position="inside">
+                    <button type="object" class="oe_stat_button" icon="fa-won"
+                            name="get_payment" attrs="{'invisible':[('total_paid','=',0)]}">
+                        <div class="o_form_field o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="total_paid" widget='monetary'
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </span>
+                            <span class="o_stat_text">Payments</span>
+                        </div>
+                    </button>
+                </div>
+                <!-- Fields-->
+                <data>
+                    <xpath expr="//button[@name='create_company']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//button[@name='action_view_sale_order']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('sale_order_count', '=', 0)]}</attribute>
+                    </xpath>
+                    <xpath expr="//button[@name='action_view_partner_invoices']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('total_invoiced', '=', 0)]}</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='user_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='phone']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='category_id']" position="after">
+                        <field name="ins_employee_id" widget="many2one_avatar_user" string="Introducer"/>
+                        <field name="generate_leads_from_quotations" invisible="1"/>
+                        <field name="count_assets" invisible="1"/>
+                        <field name="birthday" invisible="1"/>
+                        <field name="len_dependant_ids" invisible="1"/>
+                        <field name="len_member_ids" invisible="1"/>
+                    </xpath>
+                    <xpath expr="//field[@name='state_id']" position="after">
+                        <field name="lga_id" placeholder="Local Government"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                    </xpath>
+                    <xpath expr="//page[1]" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                    <xpath expr="//page[2]" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//page[3]" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//page[4]" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <!--                    <xpath expr="//page[1]" position="attributes">-->
+                    <!--                        <attribute name="string">Dependants</attribute>-->
+                    <!--                        <attribute name="options">{'no_quick_create':True,'no_create_edit':True,'no_open': True}</attribute>-->
+                    <!--                    </xpath>-->
+
+
+                    <xpath expr="//field[@name='vat']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                    <xpath expr="//field[@name='website']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+
+                    <xpath expr="//field[@name='zip']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                    <xpath expr="//field[@name='parent_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//button[@name='action_view_sale_order']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='opportunity_count']" position="attributes">
+                        <attribute name="string">Leads</attribute>
+                    </xpath>
+                </data>
+
+            </field>
+        </record>
+        <record id="view_contact_tree_inherit" model="ir.ui.view">
+            <field name="name">contact.tree.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+
+                <!-- Fields-->
+                <data>
+
+                    <xpath expr="//tree" position="attributes">
+                        <attribute name="decoration-info">prospect == True</attribute>
+                    </xpath>
+
+                    <xpath expr="//field[@name='phone']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='email']" position="after">
+                        <field name="mobile"/>
+                        <field name="ins_employee_id" widget="many2one_avatar" optional="hide"/>
+                        <field name="prospect" invisible="1"/>
+                    </xpath>
+                    <xpath expr="//field[@name='activity_ids']" position="attributes">
+                        <attribute name="optional">hide</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='city']" position="after">
+                        <field name="lga_id" string="LGA"/>
+
+                    </xpath>
+                    <xpath expr="//field[@name='user_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='user_id']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='vat']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                </data>
+
+            </field>
+        </record>
+
+        <record id="view_contact_tree_search_inherit" model="ir.ui.view">
+            <field name="name">contact.tree.search.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+                <!-- Fields-->
+                <data>
+
+                    <xpath expr="//filter[@name='customer']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//filter[@name='supplier']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//filter[@name='filter_with_overdue_invoices']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//filter[@name='filter_in_need_of_action']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//filter[@name='filter_no_action_needed']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+                    <xpath expr="//filter[@name='salesperson']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                    <xpath expr="//filter[@name='type_company']" position="after">
+                        <filter string="Prospects" name="prospect" domain="[('prospect','=', True)]"/>
+                    </xpath>
+                    <xpath expr="//filter[@name='group_company']" position="before">
+                        <filter string="Salesperson" name="ins_salesperson" context="{'group_by': 'ins_employee_id'}"/>
+                    </xpath>
+                    <separator/>
+
+
+                </data>
+
+            </field>
+        </record>
+
+
+    </data>
+
+
+</odoo>

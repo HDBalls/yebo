@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="res_partner_quick_popup" model="ir.ui.view">
+        <field name="name">res.partner.quick.popup</field>
+        <field name="model">res.partner</field>
+        <field name="priority">200</field>
+        <field name="arch" type="xml">
+            <form string="Customer Quick Profile">
+                <group>
+                    <group>
+                        <field name="insurance_count" string="Number of Policies"/>
+                        <field name="claim_count" string="Previous Claims"/>
+                        <field name="rejected_claim_count" string="Rejected Claims"/>
+                    </group>
+                    <group>
+                        <field name="recency_factor_progress" widget="priority" readonly="1"
+                                           string="Recency"/>
+                                    <field name="frequency_factor_progress" widget="priority" readonly="1"
+                                           string="Frequency"/>
+                                    <field name="monetary_factor_progress" widget="priority" readonly="1"
+                                           string="Monetary"/>
+                                    <field name="claims_factor_progress" widget="priority" readonly="1"
+                                           string="Reliability"/>
+                                    <field name="satisfaction_factor_progress" widget="priority" readonly="1"
+                                           string="Satisfaction"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+    </data>
+</odoo>

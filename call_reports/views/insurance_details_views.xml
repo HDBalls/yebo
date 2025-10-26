@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="insurance_details_view_form" model="ir.ui.view">
+        <field name="name">insurance.details.view.form</field>
+        <field name="model">insurance.policy</field>
+        <field name="priority">9</field>
+        <field name="arch" type="xml">
+            <form string="Insurance Details Form" create="False">
+                <header>
+                    <button name="action_confirm_insurance" string="Confirm" type="object"
+                            states="draft" class="oe_highlight"/>
+                    <button name="action_create_endorsement" string="Endorse Policy" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('hide_inv_button', '!=', True)]}"
+                            groups="call_reports.group_insurance_operations"/>
+                    <button name="action_get_claim_details" string="Register Claim" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('hide_inv_button', '!=', True)]}"
+                            groups="call_reports.group_claims_operations"/>
+                    <button name="action_close_insurance" string="Close Policy" type="object"
+                            states="confirmed" class="oe_highlight"
+                            groups="call_reports.group_insurance_operations"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <div name="button_box" position="inside">
+                        <button class="oe_stat_button" type="object" name="get_endorsements"
+                                icon="fa-archive">
+                            <field string="Endorsements" name="endorsements_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div name="button_box" position="inside">
+                        <button class="oe_stat_button" type="object" name="get_claims"
+                                icon="fa-car">
+                            <field string="Claims" name="claims_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Closed" bg_color="bg-danger" attrs="{'invisible': [('state', '!=', 'closed')]}"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="policy_id" invisible="1"/>
+                            <field name="assets_type" readonly="1"/>
+                            <field name="policy_type" readonly="1"/>
+
+                            <field name="ins_employee_id" readonly="1" widget="many2one_avatar_user"/>
+<!--                            <field name="user_id"/>-->
+                            <field name="commission_rate" invisible="1"/>
+                            <field name="hide_inv_button" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="start_date" readonly="1"/>
+                            <field name="policy_expiration" readonly="1"/>
+                            <field name="close_date"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="payment_type" readonly="1"/>
+                            <label for="policy_duration" string="Policy Duration" readonly="1"/>
+                            <div>
+                                <field name="policy_duration" class="oe_inline ms-3" readonly="1"/>
+                                <field name="duration_type" class="oe_inline" readonly="1"/>
+                            </div>
+                            <field name="amount" widget='monetary' string="Policy Amount"
+                                   options="{'currency_field': 'currency_id'}" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoices">
+                            <field name="invoice_ids"/>
+                        </page>
+                        <page string="Extra Notes">
+                            <field name="note_field"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="o_attachment_preview"/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="insurance_details_view_tree" model="ir.ui.view">
+        <field name="name">insurance.details.view.tree</field>
+        <field name="model">insurance.policy</field>
+        <field name="arch" type="xml">
+            <tree string="Insurance Details Tree" create="False">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="policy_type"/>
+                <field name="policy_expiration" readonly="1"/>
+                <field name="policy_id" invisible="1"/>
+                <field name="ins_employee_id" widget="many2one_avatar_user" readonly="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="amount" widget='monetary'
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+<!--    <record id="insurance_details_claim_popup_form" model="ir.ui.view">-->
+<!--        <field name="name">insurance.details.claim.popup.view.form</field>-->
+<!--        <field name="model">insurance.policy</field>-->
+<!--        <field name="priority">99</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="Claim Details Form">-->
+<!--                <group>-->
+<!--                    <group>-->
+<!--                        <field name="partner_id" readonly="1"/>-->
+<!--                        <field name="name" readonly="1"/>-->
+<!--                        <field name="incident_date"/>-->
+<!--                        <field name="incident_occurred"/>-->
+<!--                        <field name="currency_id" invisible="1"/>-->
+<!--                    </group>-->
+<!--                    <group string="Incident Details">-->
+<!--                        <field name="incident_description"/>-->
+<!--                    </group>-->
+<!--                </group>-->
+<!--                <footer>-->
+<!--                    <button special="cancel"-->
+<!--                            string="Cancel"-->
+<!--                            class="btn-secondary"/>-->
+<!--                    <button name="action_create_claim" string="Submit Claim" type="object" class="oe_highlight"/>-->
+<!--                </footer>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+</odoo>

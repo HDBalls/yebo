@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_category_0" model="res.partner.category">
+        <field name="name">HNI</field>
+        <field name="color" eval="5"/>
+    </record>
+    <record id="res_partner_category_110" model="res.partner.category">
+        <field name="name">SME</field>
+        <field name="color" eval="6"/>
+    </record>
+    <record id="res_partner_category_2" model="res.partner.category">
+        <field name="name">Prospect</field>
+        <field name="color" eval="2"/>
+    </record>
+    <record id="res_partner_category_3" model="res.partner.category">
+        <field name="name">Staff</field>
+        <field name="color" eval="3"/>
+    </record>
+    <record id="res_partner_category_8" model="res.partner.category">
+        <field name="name">Provides Negative Feedback</field>
+        <field name="color" eval="1"/>
+    </record>
+    <record id="res_partner_category_11" model="res.partner.category">
+        <field name="name">Provides Positive Feedback</field>
+        <field name="color" eval="10"/>
+    </record>
+        <record id="res_partner_category_12" model="res.partner.category">
+        <field name="name">Customer</field>
+        <field name="color" eval="7"/>
+    </record>
+    <record id="res_partner_category_4" model="res.partner.category">
+        <field name="name">Uncategorized</field>
+        <field name="color" eval="4"/>
+    </record>
+    <record id="res_partner_category_5" model="res.partner.category">
+        <field name="name">VIP</field>
+        <field name="color" eval="11"/>
+    </record>
+
+    <record id="res_product_category_2" model="product.tag">
+        <field name="name">Vehicle</field>
+        <field name="color" eval="1"/>
+    </record>
+    <record id="res_product_category_1" model="product.tag">
+        <field name="name">Health</field>
+        <field name="color" eval="2"/>
+    </record>
+    <record id="res_product_category_4" model="product.tag">
+        <field name="name">Gadget</field>
+        <field name="color" eval="3"/>
+    </record>
+    <record id="res_product_category_3" model="product.tag">
+        <field name="name">Travel</field>
+        <field name="color" eval="4"/>
+    </record>
+    <record id="res_product_category_5" model="product.tag">
+        <field name="name">Home</field>
+        <field name="color" eval="5"/>
+    </record>
+    <record id="res_product_category_6" model="product.tag">
+        <field name="name">Family</field>
+        <field name="color" eval="6"/>
+    </record>
+    <record id="res_product_category_7" model="product.tag">
+        <field name="name">Life</field>
+        <field name="color" eval="7"/>
+    </record>
+
+        <record id="res_product_category_8" model="product.tag">
+        <field name="name">Accident</field>
+        <field name="color" eval="8"/>
+    </record>
+
+      <record id="categ_oppor1" model="crm.tag">
+        <field name="name">Product</field>
+        <field name="color" eval="1"/>
+    </record>
+    <record id="categ_oppor2" model="crm.tag">
+        <field name="name">Upsell</field>
+        <field name="color" eval="2"/>
+    </record>
+    <record id="categ_oppor3" model="crm.tag">
+        <field name="name">Services</field>
+        <field name="color" eval="3"/>
+    </record>
+    <record id="categ_oppor4" model="crm.tag">
+        <field name="name">Information</field>
+        <field name="color" eval="4"/>
+    </record>
+    <record id="categ_oppor5" model="crm.tag">
+        <field name="name">Renewal</field>
+        <field name="color" eval="5"/>
+    </record>
+    <record id="categ_oppor6" model="crm.tag">
+        <field name="name">Endorsement</field>
+        <field name="color" eval="6"/>
+    </record>
+<!--    <record id="categ_oppor7" model="crm.tag">-->
+<!--        <field name="name">Consulting</field>-->
+<!--        <field name="color" eval="7"/>-->
+<!--    </record>-->
+    <record id="categ_oppor6" model="crm.tag">
+        <field name="name">Other</field>
+        <field name="color" eval="8"/>
+    </record>
+
+</odoo>

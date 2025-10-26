@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+<!--        INCIDENT/CLAIM TYPES-->
+
+        <record id="cornerstone_incident_type_1" model="lov.others.type">
+            <field name="name">Accident</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="cornerstone_incident_type_2" model="lov.others.type">
+            <field name="name">Theft</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="cornerstone_incident_type_3" model="lov.others.type">
+            <field name="name">Damage</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="cornerstone_incident_type_4" model="lov.others.type">
+            <field name="name">Lost/Misplaced</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="cornerstone_incident_type_5" model="lov.others.type">
+            <field name="name">Accident</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Vehicle</field>
+        </record>
+        <record id="cornerstone_incident_type_6" model="lov.others.type">
+            <field name="name">Theft</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Vehicle</field>
+        </record>
+        <record id="cornerstone_incident_type_7" model="lov.others.type">
+            <field name="name">Damage</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Vehicle</field>
+        </record>
+                <record id="cornerstone_incident_type_8" model="lov.others.type">
+            <field name="name">Death</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Life</field>
+        </record>
+        <record id="cornerstone_incident_type_9" model="lov.others.type">
+            <field name="name">Maturity</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Life</field>
+        </record>
+        <record id="cornerstone_incident_type_10" model="lov.others.type">
+            <field name="name">Surrender</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Life</field>
+        </record>
+        <record id="cornerstone_incident_type_11" model="lov.others.type">
+            <field name="name">Partial Withdrawal</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="char_filter">Life</field>
+        </record>
+
+                <!--        VEHICLE TYPE-->
+        <record id="vehicle_type_1_cornerstone" model="lov.others.type">
+            <field name="name">Van</field>
+            <field name="lic_name">VAN</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_2_cornerstone" model="lov.others.type">
+            <field name="name">Bus</field>
+            <field name="lic_name">BUS</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_3_cornerstone" model="lov.others.type">
+            <field name="name">Jeep</field>
+            <field name="lic_name">JEEP</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_4_cornerstone" model="lov.others.type">
+            <field name="name">Mini Bus</field>
+            <field name="lic_name">MINI_BUS</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_5_cornerstone" model="lov.others.type">
+            <field name="name">Mini Truck</field>
+            <field name="lic_name">MINI_TRUCK</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_6_cornerstone" model="lov.others.type">
+            <field name="name">Mid Truck</field>
+            <field name="lic_name">MID_TRUCK</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+<record id="vehicle_type_7_cornerstone" model="lov.others.type">
+                <field name="name">Trunk Truck</field>
+            <field name="lic_name">TRUNK_TRUCK</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_8_cornerstone" model="lov.others.type">
+            <field name="name">Motorcycle</field>
+            <field name="lic_name">MOTORCYCLE</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_9_cornerstone" model="lov.others.type">
+            <field name="name">Saloon</field>
+            <field name="lic_name">SALOON</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_10_cornerstone" model="lov.others.type">
+            <field name="name">Tricycle</field>
+            <field name="lic_name">TRICYCLE</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_11_cornerstone" model="lov.others.type">
+            <field name="name">Tractor</field>
+            <field name="lic_name">TRACTOR</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="vehicle_type_4_cornerstone" model="lov.others.type">
+            <field name="name">Other</field>
+            <field name="lic_name">OTHER</field>
+            <field name="lov_type">vehicle_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+
+    </data>
+</odoo>

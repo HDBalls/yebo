@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="seaports_1" model="seaport.names">
+            <field name="name">Mongla (Chalna),Bangladesh</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_2" model="seaport.names">
+            <field name="name">Suape (Recife),Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_3" model="seaport.names">
+            <field name="name">PecΘm (near Fortaleza),Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_4" model="seaport.names">
+            <field name="name">Ponta da Madeira,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_5" model="seaport.names">
+            <field name="name">Ponta do Ubu,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_6" model="seaport.names">
+            <field name="name">Puerto Prodeco,Colombia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_7" model="seaport.names">
+            <field name="name">San Pedro,Cote d'Ivoire</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_8" model="seaport.names">
+            <field name="name">Abidjan,Cote d'Ivoire</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_9" model="seaport.names">
+            <field name="name">Haina Port,Dominican Republic</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_10" model="seaport.names">
+            <field name="name">Puerto Quetzal,Guatemala</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_11" model="seaport.names">
+            <field name="name">Jawaharlal Nehru,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_12" model="seaport.names">
+            <field name="name">Mormugao,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_13" model="seaport.names">
+            <field name="name">Trincomalee,Sri Lanka</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_14" model="seaport.names">
+            <field name="name">Pulau Laut,Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_15" model="seaport.names">
+            <field name="name">Port Qasim,Pakistan</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_16" model="seaport.names">
+            <field name="name">Port Lae,Papua New Guinea</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_17" model="seaport.names">
+            <field name="name">San Nicholas,Peru</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_18" model="seaport.names">
+            <field name="name">Gen Santos,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_19" model="seaport.names">
+            <field name="name">Pointe Noir,Republic of Congo</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_20" model="seaport.names">
+            <field name="name">Ngqura,South Africa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_21" model="seaport.names">
+            <field name="name">Yuzhny,Ukraine</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_22" model="seaport.names">
+            <field name="name">Illychevsk,Ukraine</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_23" model="seaport.names">
+            <field name="name">Cai Mep,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_24" model="seaport.names">
+            <field name="name">Bin Minh,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_25" model="seaport.names">
+            <field name="name">Manzanillo,Mexico</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_26" model="seaport.names">
+            <field name="name">Lazaro Cardenas,Mexico</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_27" model="seaport.names">
+            <field name="name">Altamira,Mexico</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_28" model="seaport.names">
+            <field name="name">Veracruz,Mexico</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_29" model="seaport.names">
+            <field name="name">Acajutla,El Salvador</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_30" model="seaport.names">
+            <field name="name">Puerto Barrios,Guatemala</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_31" model="seaport.names">
+            <field name="name">Santo Tomas de Castilla,Guatemala</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_32" model="seaport.names">
+            <field name="name">Puerto Cortes,Honduras</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_33" model="seaport.names">
+            <field name="name">Corinto,Nicaragua</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_34" model="seaport.names">
+            <field name="name">Caldera,Costa Rica</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_35" model="seaport.names">
+            <field name="name">Puerto Limon,Costa Rica</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_36" model="seaport.names">
+            <field name="name">Talara,Peru</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_37" model="seaport.names">
+            <field name="name">Paita,Peru</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_38" model="seaport.names">
+            <field name="name">Cristobal,Panama</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_39" model="seaport.names">
+            <field name="name">Colon,Panama</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_40" model="seaport.names">
+            <field name="name">Guayaquil,Ecuador</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_41" model="seaport.names">
+            <field name="name">Balboa,Panama</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_42" model="seaport.names">
+            <field name="name">Freeport Bahamas,Bahamas</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_43" model="seaport.names">
+            <field name="name">Callao,Peru</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_44" model="seaport.names">
+            <field name="name">Buenaventura,Colombia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_45" model="seaport.names">
+            <field name="name">Port of Kingston,Jamaica</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_46" model="seaport.names">
+            <field name="name">Cartagena,Colombia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_47" model="seaport.names">
+            <field name="name">Barranquilla,Colombia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_48" model="seaport.names">
+            <field name="name">Santa Marta,Colombia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_49" model="seaport.names">
+            <field name="name">Port au Prince ,Haiti</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_50" model="seaport.names">
+            <field name="name">Matarani,Peru</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_51" model="seaport.names">
+            <field name="name">Puerto Bolivar,Colombia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_52" model="seaport.names">
+            <field name="name">Valparaiso,Chile</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_53" model="seaport.names">
+            <field name="name">San Antonio,Chile</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_54" model="seaport.names">
+            <field name="name">Calderilla,Chile</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_55" model="seaport.names">
+            <field name="name">Caldera,Chile</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_56" model="seaport.names">
+            <field name="name">Chanaral,Chile</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_57" model="seaport.names">
+            <field name="name">Bahia Blanca,Argentina</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_58" model="seaport.names">
+            <field name="name">Rosario,Argentina</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_59" model="seaport.names">
+            <field name="name">Necochea,Argentina</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_60" model="seaport.names">
+            <field name="name">Buenos Aires,Argentina</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_61" model="seaport.names">
+            <field name="name">La Plata,Argentina</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_62" model="seaport.names">
+            <field name="name">Montevideo,Uruguay</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_63" model="seaport.names">
+            <field name="name">Parana,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_64" model="seaport.names">
+            <field name="name">Tubarao,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_65" model="seaport.names">
+            <field name="name">Itajaφ,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_66" model="seaport.names">
+            <field name="name">Itapoa,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_67" model="seaport.names">
+            <field name="name">Paranagua,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_68" model="seaport.names">
+            <field name="name">Santos,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_69" model="seaport.names">
+            <field name="name">Sepetiba,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_70" model="seaport.names">
+            <field name="name">Rio Grande,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_71" model="seaport.names">
+            <field name="name">Rio de Janeiro,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_72" model="seaport.names">
+            <field name="name">Salvador de Bahia,Brazil</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_73" model="seaport.names">
+            <field name="name">Dakar,Senegal</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_74" model="seaport.names">
+            <field name="name">Nouadhibou,Mauritania</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_75" model="seaport.names">
+            <field name="name">Banjul,The Gambia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_76" model="seaport.names">
+            <field name="name">Kamsar,Guinea</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_77" model="seaport.names">
+            <field name="name">Conakry,Guinea</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_78" model="seaport.names">
+            <field name="name">Freetown,Sierra Leone</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_79" model="seaport.names">
+            <field name="name">Monrovia,Liberia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_80" model="seaport.names">
+            <field name="name">Buchanan,Liberia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_81" model="seaport.names">
+            <field name="name">Agadir,Morocco</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_82" model="seaport.names">
+            <field name="name">Tangier,Morocco</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_83" model="seaport.names">
+            <field name="name">Takoradi,Ghana</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_84" model="seaport.names">
+            <field name="name">Tema,Ghana</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_85" model="seaport.names">
+            <field name="name">Lome,Togo</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_86" model="seaport.names">
+            <field name="name">Tenes,Algeria</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_87" model="seaport.names">
+            <field name="name">Cotonou,Benin</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_88" model="seaport.names">
+            <field name="name">Algiers,Algeria</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_89" model="seaport.names">
+            <field name="name">Lagos,Nigeria</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_90" model="seaport.names">
+            <field name="name">Owendo,Gabon</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_91" model="seaport.names">
+            <field name="name">Douala,Cameroon</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_92" model="seaport.names">
+            <field name="name">Kribi,Cameroon</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_93" model="seaport.names">
+            <field name="name">Rades,Tunisia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_94" model="seaport.names">
+            <field name="name">Luanda,Angola</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_95" model="seaport.names">
+            <field name="name">Rijeka,Croatia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_96" model="seaport.names">
+            <field name="name">Walvis Bay,Namibia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_97" model="seaport.names">
+            <field name="name">Ploce,Croatia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_98" model="seaport.names">
+            <field name="name">Saldanha Bay,South Africa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_99" model="seaport.names">
+            <field name="name">Cape Town,South Africa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_100" model="seaport.names">
+            <field name="name">Durres,Albania</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_101" model="seaport.names">
+            <field name="name">Benghazi,Libya</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_102" model="seaport.names">
+            <field name="name">Ambarli,Turkey</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_103" model="seaport.names">
+            <field name="name">Alexandria,Egypt</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_104" model="seaport.names">
+            <field name="name">Chornomorsk,Ukraine</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_105" model="seaport.names">
+            <field name="name">Odessa,Ukraine</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_106" model="seaport.names">
+            <field name="name">Durban,South Africa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_107" model="seaport.names">
+            <field name="name">Nikolaev,Ukraine</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_108" model="seaport.names">
+            <field name="name">Richards Bay,South Africa</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_109" model="seaport.names">
+            <field name="name">Port Said,Egypt</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_110" model="seaport.names">
+            <field name="name">Matola,Mozambique</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_111" model="seaport.names">
+            <field name="name">Maputo,Mozambique</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_112" model="seaport.names">
+            <field name="name">Murmansk,Russia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_113" model="seaport.names">
+            <field name="name">Mersin,Turkey</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_114" model="seaport.names">
+            <field name="name">Beira,Mozambique</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_115" model="seaport.names">
+            <field name="name">Aqaba,Jordan</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_116" model="seaport.names">
+            <field name="name">Beirut,Lebanon</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_117" model="seaport.names">
+            <field name="name">Tripoli,Lebanon</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_118" model="seaport.names">
+            <field name="name">Al Qusayr,Syria</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_119" model="seaport.names">
+            <field name="name">Vostochny,Russia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_120" model="seaport.names">
+            <field name="name">Novorossiysk,Russia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_121" model="seaport.names">
+            <field name="name">Dar es Salaam,Tanzania</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_122" model="seaport.names">
+            <field name="name">Mombasa,Kenya</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_123" model="seaport.names">
+            <field name="name">Rostov,Russia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_124" model="seaport.names">
+            <field name="name">Batumi,Georgia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_125" model="seaport.names">
+            <field name="name">Poti,Georgia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_126" model="seaport.names">
+            <field name="name">Kismaayo,Somalia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_127" model="seaport.names">
+            <field name="name">Djibouti,Djibouti</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_128" model="seaport.names">
+            <field name="name">Moroni,Comoros</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_129" model="seaport.names">
+            <field name="name">Mutsamudu,Comoros</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_130" model="seaport.names">
+            <field name="name">Berbera,Somalia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_131" model="seaport.names">
+            <field name="name">Mogadishu,Somalia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_132" model="seaport.names">
+            <field name="name">Toamasina,Madagascar</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_133" model="seaport.names">
+            <field name="name">Port Victoria,Seychelles</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_134" model="seaport.names">
+            <field name="name">Mahe,Seychelles</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_135" model="seaport.names">
+            <field name="name">Port Louis,Mauritius</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_136" model="seaport.names">
+            <field name="name">Karachi,Pakistan</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_137" model="seaport.names">
+            <field name="name">Kandla,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_138" model="seaport.names">
+            <field name="name">Mumbai,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_139" model="seaport.names">
+            <field name="name">Male,Maldives</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_140" model="seaport.names">
+            <field name="name">Mangalore,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_141" model="seaport.names">
+            <field name="name">Calicut,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_142" model="seaport.names">
+            <field name="name">Cochin,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_143" model="seaport.names">
+            <field name="name">Quilon,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_144" model="seaport.names">
+            <field name="name">Tuticorin,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_145" model="seaport.names">
+            <field name="name">Colombo,Sri Lanka</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_146" model="seaport.names">
+            <field name="name">Chennai,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_147" model="seaport.names">
+            <field name="name">Ennore,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_148" model="seaport.names">
+            <field name="name">Kakinada,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_149" model="seaport.names">
+            <field name="name">Visakhapatnam,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_150" model="seaport.names">
+            <field name="name">Paradip,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_151" model="seaport.names">
+            <field name="name">Kolkata,India</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_152" model="seaport.names">
+            <field name="name">Chittagong,Bangladesh</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_153" model="seaport.names">
+            <field name="name">Yangon,Myanmar</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_154" model="seaport.names">
+            <field name="name">Thilawa,Myanmar</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_155" model="seaport.names">
+            <field name="name">Belawan, Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_156" model="seaport.names">
+            <field name="name">Kota Baru,Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_157" model="seaport.names">
+            <field name="name">Kompong Som,Cambodia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_158" model="seaport.names">
+            <field name="name">Can Tho,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_159" model="seaport.names">
+            <field name="name">Ho Chi Minh City,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_160" model="seaport.names">
+            <field name="name">Hai Phong,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_161" model="seaport.names">
+            <field name="name">Danang,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_162" model="seaport.names">
+            <field name="name">Qui Nhon,Vietnam</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_163" model="seaport.names">
+            <field name="name">Banjarmasin,Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_164" model="seaport.names">
+            <field name="name">Balikpapan,Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_165" model="seaport.names">
+            <field name="name">Makassar,Indonesia</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_166" model="seaport.names">
+            <field name="name">Manila,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_167" model="seaport.names">
+            <field name="name">Zamboanga,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_168" model="seaport.names">
+            <field name="name">Ozamiz,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_169" model="seaport.names">
+            <field name="name">Cebu,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_170" model="seaport.names">
+            <field name="name">Illigan,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_171" model="seaport.names">
+            <field name="name">Cagayan De Oro,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_172" model="seaport.names">
+            <field name="name">Nasipit,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_173" model="seaport.names">
+            <field name="name">Surigao,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_174" model="seaport.names">
+            <field name="name">Davao,Philippines</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_175" model="seaport.names">
+            <field name="name">Port Moresby ,Papua New Guinea</field>
+            <field name="local">False</field>
+        </record>
+        <record id="seaports_176" model="seaport.names">
+            <field name="name">Lagos Port Complex</field>
+            <field name="local">True</field>
+        </record>
+        <record id="seaports_177" model="seaport.names">
+            <field name="name">Tin Can Island Port</field>
+            <field name="local">True</field>
+        </record>
+        <record id="seaports_178" model="seaport.names">
+            <field name="name">Calabar Port</field>
+            <field name="local">True</field>
+        </record>
+        <record id="seaports_179" model="seaport.names">
+            <field name="name">Delta Port</field>
+            <field name="local">True</field>
+        </record>
+        <record id="seaports_180" model="seaport.names">
+            <field name="name">Rivers Port/Port Harcourt</field>
+            <field name="local">True</field>
+        </record>
+        <record id="seaports_181" model="seaport.names">
+            <field name="name">Onne Port</field>
+            <field name="local">True</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!--These are the rules-->
+        <record id="external_transactions_rule" model="ir.rule">
+            <field name="name">External Transactions Limit</field>
+            <field name="model_id" ref="model_in_transactions"/>
+            <field name="domain_force">['|',('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record id="call_reports_rule" model="ir.rule">
+            <field name="name">Call Reports Security</field>
+            <field name="model_id" ref="model_call_report"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record id="helpdesk_rule" model="ir.rule">
+            <field name="name">Helpdesk Security</field>
+            <field name="model_id" ref="model_help_ticket"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record id="claims_rule" model="ir.rule">
+            <field name="name">Claims Security</field>
+            <field name="model_id" ref="model_claim_details"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record id="claims_rule_deletes" model="ir.rule">
+            <field name="name">Claims Security - Delete</field>
+            <field name="model_id" ref="model_claim_details"/>
+            <field name="domain_force">[('soft_delete', '=', False)]</field>
+        </record>
+        <record id="fiu_data_rule" model="ir.rule">
+            <field name="name">Investigative Records Security</field>
+            <field name="model_id" ref="model_fraud_investigation"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+                <record id="policies_rule" model="ir.rule">
+            <field name="name">Policies Security</field>
+            <field name="model_id" ref="model_insurance_policy"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record id="actuarial_rule" model="ir.rule">
+            <field name="name">Actuarial Security</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_insurance_underwriting'))]"/>
+        </record>
+        <record id="actuarial_rule_admin" model="ir.rule">
+            <field name="name">Admin Actuarial Security</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_yebo_engineer')), (4, ref('group_yebo_operations'))]"/>
+        </record>
+        <record id="life_actuarial_rule" model="ir.rule">
+            <field name="name">Life Actuarial Security</field>
+            <field name="model_id" ref="model_life_actuarial"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_insurance_underwriting'))]"/>
+        </record>
+        <record id="life_actuarial_rule_admin" model="ir.rule">
+            <field name="name">Admin Life Actuarial Security</field>
+            <field name="model_id" ref="model_life_actuarial"/>
+            <field name="domain_force">[('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_yebo_engineer')), (4, ref('group_yebo_operations'))]"/>
+        </record>
+        <record id="locations_rule" model="ir.rule">
+            <field name="name">Locations Security</field>
+            <field name="model_id" ref="model_res_country_state_lga"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_insurance_underwriting'))]"/>
+        </record>
+        <record id="locations_rule_admin" model="ir.rule">
+            <field name="name">Admin Locations Security</field>
+            <field name="model_id" ref="model_res_country_state_lga"/>
+            <field name="domain_force">[('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_yebo_engineer')), (4, ref('group_yebo_operations'))]"/>
+        </record>
+
+        <record id="products_rule_admin" model="ir.rule">
+            <field name="name">Admin Product Security</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">['|',('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_yebo_engineer')), (4, ref('group_yebo_operations'))]"/>
+        </record>
+
+        <record id="contacts_non_employees_rule" model="ir.rule">
+            <field name="name">Customer Security</field>
+            <field name="model_id" ref="model_res_partner"/>
+            <field name="domain_force">['|',('company_id', 'in', company_ids), ('id', 'in', [int(2), int(3)])]
+            </field>
+            <field name="groups" eval="[(4, ref('group_base_insurance_users'))]"/>
+        </record>
+        <!--        <record id="contacts_non_employees_rule" model="ir.rule">-->
+        <!--            <field name="name">Employee Security</field>-->
+        <!--            <field name="model_id" ref="model_res_partner"/>-->
+        <!--            <field name="domain_force">['&amp;',('non_employee', '=', False), ('company_id', 'in', company_ids)]-->
+        <!--            </field>-->
+        <!--            <field name="groups" eval="[(4, ref('group_base_insurance_users'))]"/>-->
+        <!--        </record>-->
+        <!--        <record id="contacts_non_employees_yebo_rule" model="ir.rule">-->
+        <!--            <field name="name">Employee Security for Yebo Ops</field>-->
+        <!--            <field name="model_id" ref="model_res_partner"/>-->
+        <!--            <field name="domain_force">[('non_employee', '=', True)]-->
+        <!--            </field>-->
+        <!--            <field name="groups" eval="[(4, ref('group_yebo_operations'))]"/>-->
+        <!--        </record>-->
+
+
+        <record id="insurance_claims_approver_rule" model="ir.rule">
+            <field name="name">Insurance Claims Approver</field>
+            <field name="model_id" ref="model_transient_approvals"/>
+            <field name="domain_force">['&amp;',('company_id', 'in', company_ids), ('approval_type', '=',
+                'Claim')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_claim_approver'))]"/>
+        </record>
+        <record id="insurance_policy_approver_rule" model="ir.rule">
+            <field name="name">Insurance Policy Approver</field>
+            <field name="model_id" ref="model_transient_approvals"/>
+            <field name="domain_force">['&amp;',('company_id', 'in', company_ids), ('approval_type', '=',
+                'Policy')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_policy_approver'))]"/>
+        </record>
+        <record id="insurance_ops_company_rule" model="ir.rule">
+            <field name="name">Company Rule Yebo Operations</field>
+            <field name="model_id" ref="model_res_company"/>
+            <field name="domain_force">[(1,'=',1)]
+            </field>
+            <field name="groups" eval="[(4, ref('group_yebo_operations'))]"/>
+        </record>
+        <record id="insurance_quotation_approver_rule" model="ir.rule">
+            <field name="name">Insurance Quotation Approver</field>
+            <field name="model_id" ref="model_transient_approvals"/>
+            <field name="domain_force">['&amp;',('company_id', 'in', company_ids), ('approval_type', '=',
+                'Quotation')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_quotation_approver'))]"/>
+        </record>
+        <record id="ins_approval_creator_rule" model="ir.rule">
+            <field name="name">Approval Requestor: Own Documents</field>
+            <field name="model_id" ref="model_transient_approvals"/>
+            <field name="domain_force">['&amp;',('company_id', 'in', company_ids), ('create_uid', '=', user.id)]
+            </field>
+            <field name="groups" eval="[(4, ref('group_insurance_sales'))]"/>
+        </record>
+        <record id="insurance_api_rule" model="ir.rule">
+            <field name="name">Insurance Payment API</field>
+            <field name="model_id" ref="model_in_transactions"/>
+            <field name="groups" eval="[(4, ref('group_api_user'))]"/>
+        </record>
+        <record id="insurance_quotation_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Claims Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('model', '=','Claims')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_claim_approver'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+		<record id="insurance_investigation_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Investigations Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('model', '=','Investigations')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_insurance_fiu'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+		<record id="insurance_tickets_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Tickets Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('model', '=','Tickets')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_insurance_customer_care'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+		<record id="insurance_leads_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Leads Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('model', '=','Leads')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_insurance_sales'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+		<record id="insurance_payments_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Finance Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('model', '=','Payments')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_insurance_finance'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+		<record id="insurance_quotations_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Quotations Approver Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">['&amp;',('model', '=','Approvals'), ('approval_type', '=','Quotation')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_quotation_approver'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+		<record id="insurance_policy_uinbox_rule" model="ir.rule">
+            <field name="name">Insurance Policy Approver Employee</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">['&amp;',('model', '=','Approvals'), ('approval_type', '=','Policy')]
+            </field>
+            <field name="groups" eval="[(4, ref('group_policy_approver'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+        <record id="insurance_base_uinbox_rule" model="ir.rule">
+            <field name="name">Base Insurance Employees</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]
+            </field>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+        <record id="insurance_base_assigned_uinbox_rule" model="ir.rule">
+            <field name="name">Assigned Insurance Employees</field>
+            <field name="model_id" ref="model_universal_inbox"/>
+            <field name="domain_force">[('employee_id', '=',user.employee_id.id)]
+            </field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+                        <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+
+        <!--        First Contact Rule-->
+<!--        <function name="write" model="ir.model.data">-->
+<!--            <function name="search" model="ir.model.data">-->
+<!--                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule')]"/>-->
+<!--            </function>-->
+<!--            <value eval="{'noupdate': False}"/>-->
+<!--        </function>-->
+
+<!--        <record model="ir.rule" id="base.res_partner_rule">-->
+<!--            <field name="name">res.partner company</field>-->
+<!--            <field name="model_id" ref="base.model_res_partner"/>-->
+<!--            <field name="domain_force">['|', '|', ('partner_share', '=', False), ('company_id', 'in', company_ids),-->
+<!--                ('company_id', '=', False)]-->
+<!--            </field>-->
+<!--            <field name="active" eval="True"/>-->
+<!--            <field name="groups" eval="[(4, ref('group_yebo_engineer')), (4, ref('group_yebo_operations'))]"/>-->
+<!--        </record>-->
+
+<!--        <function name="write" model="ir.model.data">-->
+<!--            <function name="search" model="ir.model.data">-->
+<!--                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule')]"/>-->
+<!--            </function>-->
+<!--            <value eval="{'noupdate': True}"/>-->
+<!--        </function>-->
+
+<!--        &lt;!&ndash;        Second Contact Rule&ndash;&gt;-->
+<!--        <function name="write" model="ir.model.data">-->
+<!--            <function name="search" model="ir.model.data">-->
+<!--                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule_private_employee')]"/>-->
+<!--            </function>-->
+<!--            <value eval="{'noupdate': False}"/>-->
+<!--        </function>-->
+
+<!--        <record model="ir.rule" id="base.res_partner_rule_private_employee">-->
+<!--            <field name="name">res.partner.rule.private.employee</field>-->
+<!--            <field name="model_id" ref="base.model_res_partner"/>-->
+<!--            <field name="domain_force">['|', ('type', '!=', 'private'), ('type', '=', False)]-->
+<!--            </field>-->
+<!--            <field name="active" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <function name="write" model="ir.model.data">-->
+<!--            <function name="search" model="ir.model.data">-->
+<!--                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule_private_employee')]"/>-->
+<!--            </function>-->
+<!--            <value eval="{'noupdate': True}"/>-->
+<!--        </function>-->
+
+
+        <!--Product Rule-->
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'product'), ('name', '=', 'product_comp_rule')]"/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <record model="ir.rule" id="product.product_comp_rule">
+            <field name="name">product.comp.rule</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]
+            </field>
+            <field name="active" eval="True"/>
+            <field name="groups" eval="[(4, ref('group_base_insurance_users'))]"/>
+        </record>
+
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'product'), ('name', '=', 'product_comp_rule')]"/>
+            </function>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!--        Third Contact Rule-->
+        <!--        <function name="write" model="ir.model.data">-->
+        <!--            <function name="search" model="ir.model.data">-->
+        <!--                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule_private_employee')]"/>-->
+        <!--            </function>-->
+        <!--            <value eval="{'noupdate': False}"/>-->
+        <!--        </function>-->
+
+        <!--        <record model="ir.rule" id="base.res_partner_rule_private_employee">-->
+        <!--            <field name="name">res.partner.rule.private.employee</field>-->
+        <!--            <field name="model_id" ref="base.model_res_partner"/>-->
+        <!--            <field name="domain_force"> ['|', ('type', '!=', 'private'), ('type', '=', False)]-->
+        <!--            </field>-->
+        <!--            <field name="active" eval="False"/>-->
+        <!--        </record>-->
+
+        <!--        <function name="write" model="ir.model.data">-->
+        <!--            <function name="search" model="ir.model.data">-->
+        <!--                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule_private_employee')]"/>-->
+        <!--            </function>-->
+        <!--            <value eval="{'noupdate': True}"/>-->
+        <!--        </function>-->
+
+            <!--   Record rule for search history   -->
+    <record model="ir.rule" id="company_search_rule">
+        <field name="name">Company Search Rule</field>
+        <field name="model_id" ref="model_master_search"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+
+    <!--    Record rules for restrict search access    -->
+    <record model="ir.module.category" id="module_master_search">
+        <field name="name">Search Rights</field>
+        <field name="sequence">11</field>
+    </record>
+
+    <record id="master_search_read" model="res.groups">
+        <field name="name">Global Search</field>
+        <field name="comment">Global Search Group</field>
+    </record>
+
+
+    </data>
+</odoo>

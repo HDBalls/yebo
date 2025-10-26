@@ -1,0 +1,152 @@
+<odoo>
+    <template id="gadget_discharge_voucher_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="margin-bottom: 10px;">
+                            <div class="text-center"
+                                 style="font-weight: 400 !important; font-size: 2rem !important;">
+                                <para>
+                                    <u>DISCHARGE VOUCHER</u>
+                                </para>
+                                <br></br>
+                                <br></br>
+                                POLICY NUMBER:
+                                <t t-esc="o.insurance_id.name"/>
+                                <br></br>
+                                COVER TYPE:
+                                <t t-esc="o.policy_type.name"/>
+                            </div>
+                            <br/>
+                            <br></br>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>Customer :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Asset Details :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Incident Details :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>
+                                            <span t-field="o.partner_id"
+                                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                        </td>
+                                        <td>
+                                            Gadget Type:
+                                            <span t-field="o.insurance_id.gadget_type_name"/>
+                                            <br></br>
+                                            Brand:
+                                            <span t-field="o.insurance_id.gadget_manufacturer"/>
+                                            <br></br>
+                                            Serial Number:
+                                            <span t-field="o.insurance_id.gadget_serial_number"/>
+                                            <br></br>
+                                        </td>
+                                        <td>
+                                            Claim Number:
+                                            <span t-field="o.name"/>
+                                            <br></br>
+                                            Incident Date:
+                                            <span t-field="o.incident_date"/>
+                                            <br></br>
+                                            Incident Type:
+                                            <span t-field="o.incident_type"/>
+                                            <br></br>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <br></br>
+                        <br></br>
+                        <div>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>DISCHARGE DETAILS :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            From<span t-field="o.company_id"/>, the sum of ₦
+                                            <span t-field="o.final_amount"/>
+                                            is full and final settlement for the loss/damage that happened on the
+                                            <span t-field="o.insurance_id.gadget_type_name"/>
+                                            with serial number
+                                            <span
+                                                    t-field="o.insurance_id.gadget_serial_number"/>
+                                            insured under policy
+                                            <span t-field="o.insurance_id.name"/>.
+                                            <br></br>
+                                            <br></br>
+
+                                            I/We give the discharge policy to
+                                            <span t-field="o.company_id"/>
+                                            in full and final settlement of all my/our claims on the gadget.
+
+                                        </td>
+                                    </tr>
+
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                        <div>
+                            <br></br>
+                            <br></br>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>ACKNOWLEDGEMENT :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            NAME : ______________________________________________________________
+                                            <br></br>
+                                            <br></br>
+                                            DATE : _______________________________________________________________
+                                            <br></br>
+                                            <br></br>
+                                            SIGNATURE : _______________________________________________________
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="gadget_discharge_voucher" model="ir.actions.report">
+        <field name="name">Gadget Discharge Voucher</field>
+        <field name="model">claim.details</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">call_reports.gadget_discharge_voucher_report</field>
+        <field name="report_file">call_reports.gadget_discharge_voucher_report</field>
+    </record>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_quotation_extras_form" model="ir.ui.view">
+        <field name="name">sale.order.extras.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Quotation Details" name="quotation_details">
+                    <form string="Quotation Details Form">
+                        <header>
+                            <button name="action_get_policy_attributes" string="Coverage Detail" type="object" class="oe_highlight" attrs="{'invisible': ['&amp;',('product_id_asset','==',False), ('product_id_asset_trip','==',False)]}"/>
+<!--                            <button name="action_create_lead" string="Create Lead" type="object"-->
+<!--                                    class="oe_highlight"-->
+<!--                                    attrs="{'invisible': ['|','|',('opportunity_id','=',True), ('quote_created','=',True), ('product_id_asset','==',False)]}"-->
+<!--                                    groups="call_reports.group_submit_leads"/>-->
+                            <button name="action_quote_confirm" string="Confirm" type="object" class="oe_highlight"
+                                    attrs="{'invisible': ['|','|',('quote_amount','=',0), ('quote_created','=',True), ('requires_underwriting','=',True)]}"
+                                    groups="call_reports.group_submit_quotations"/>
+                            <button name="action_request_approval" string="Request for Approval" type="object"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': ['|','|','|',('discount_percentage','=',0), ('approval_required','=',False), ('quote_created','=',False), ('approval_requested','=',True)]}"/>
+                            <span class="o_form_label\" attrs="{'invisible': [('levels_of_approval','!=', 3)]}"
+                                  style="background-color: #D26856; color: #FFFFFF;">This discount will need 3 different
+                                levels of
+                                approval.
+                            </span>
+                            <span class="o_form_label\" attrs="{'invisible': [('levels_of_approval','!=', 2)]}"
+                                  style="background-color: #FFD966;">This discount will need 2 different levels of
+                                approval.
+                            </span>
+                            <span class="o_form_label\" attrs="{'invisible': [('levels_of_approval','!=', 1)]}"
+                                  style="background-color: #9CF60A;">This discount will need 1 level of
+                                approval.
+                            </span>
+                        </header>
+                        <sheet>
+                            <group>
+                                <group string="Cover Details" attrs="{'invisible': [('asset_details_retrieved', '=', False)]}">
+                                    <field name="form_view" invisible="1"/>
+                                    <field name="opportunity_id" invisible="1"/>
+                                    <field name="product_form_view" invisible="1"/>
+                                    <field name="asset_type" invisible="1"/>
+                                    <field name="partner_company_id" invisible="1"/>
+                                    <field name="asset_details_retrieved" invisible="1"/>
+                                    <field name="requires_underwriting" invisible="1"/>
+                                    <field name="levels_of_approval" invisible="1"/>
+                                    <field name="asset_verified" invisible="1"/>
+                                    <field name="allow_override_quote" invisible="1"/>
+                                    <field name="trip_type" invisible="1"/>
+
+                                    <field name="approval_required" invisible="1"/>
+                                    <field name="approval_requested" invisible="1"/>
+                                    <field name="product_id_asset" invisible="1"/>
+                                    <field name="product_id_asset_trip" invisible="1"/>
+                                    <label for="policy_duration" string="Policy Duration"/>
+                                    <div>
+                                        <field name="policy_duration" class="oe_inline ms-3"
+                                               attrs="{'invisible': [('asset_type', '=', False)]}" readonly="1"/>
+                                        <field name="line_separator" class="oe_inline"
+                                               attrs="{'invisible': [('asset_type', '=', False)]}" readonly="1" nolabel="True"/>
+                                        <field name="duration_type" class="oe_inline"
+                                               attrs="{'invisible': [('asset_type', '=', False)]}" readonly="1"/>
+                                    </div>
+
+                                    <field name="asset_value"
+                                           attrs="{'invisible': [('asset_type', '=', False)]}" readonly="1"/>
+
+                                </group>
+                                <group string="Quotation Details" attrs="{'invisible': [('asset_details_retrieved', '=', False)]}">
+
+                                    <field name="override_quote" invisible="1"/>
+                                    <field name="quote_created" readonly="1" widget="boolean_toggle" attrs="{'invisible':[('quote_created','==',False)]}"/>
+                                    <field name="override_quote" widget="boolean_toggle"
+                                           attrs="{'invisible':['|','|',('quote_amount','==',0), ('allow_override_quote','==',False), ('quote_created', '==', True)]}"
+                                           readonly="0" groups="call_reports.group_submit_quotations"/>
+                                    <field name="standard_quote_amount" invisible="0"
+                                           attrs="{'invisible':['|',('override_quote','==',False), ('standard_quote_amount','==',0)]}" readonly="1"/>
+                                    <field name="discount_amount"
+                                           attrs="{'invisible':['|',('override_quote','==',False), ('discount_amount','==',0)]}" readonly="1"/>
+                                    <field name="discount_percentage"
+                                           attrs="{'invisible':[('override_quote','==',False)], 'readonly': [('quote_created', '=', True)]}"
+                                           style="color:red ! important;"/>
+                                    <field name="notes" invisible="0"
+                                           attrs="{'invisible':[('override_quote','==',False)], 'readonly': [('quote_created', '=', True)]}"/>
+                                    <field name="incoming_notes"
+                                           attrs="{'invisible':[('incoming_notes','==',False)]}" readonly="1"/>
+                                    <field name="quote_amount"
+                                           attrs="{'invisible':[('quote_amount','==',0)]}"
+                                           style="color:blue ! important;" readonly="1"/>
+
+                                </group>
+
+                            </group>
+                        </sheet>
+                    </form>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="action_quotation_extras" model="ir.actions.act_window">
+        <field name="name">Quotation Extras</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                You haven't created any policy yet.
+            </p>
+        </field>
+    </record>
+</odoo>

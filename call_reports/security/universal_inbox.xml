@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="universal_inbox_admin_1" model="universal.inbox.admin">
+            <field name="model_internal">claim.details</field>
+            <field name="model">Claims</field>
+            <field name="form_view">call_reports.claim_details_view_form</field>
+        </record>
+
+        <record id="universal_inbox_admin_2" model="universal.inbox.admin">
+            <field name="model_internal">fraud.investigation</field>
+            <field name="model">Investigations</field>
+            <field name="form_view">call_reports.view_fraud_investigations_form</field>
+        </record>
+
+        <record id="universal_inbox_admin_3" model="universal.inbox.admin">
+            <field name="model_internal">help.ticket</field>
+            <field name="model">Tickets</field>
+            <field name="form_view">call_reports.view_helpdesk_form</field>
+        </record>
+        <record id="universal_inbox_admin_4" model="universal.inbox.admin">
+            <field name="model_internal">transient.approvals</field>
+            <field name="model">Approvals</field>
+            <field name="form_view">call_reports.transient_approvals_view_form</field>
+        </record>
+        <record id="universal_inbox_admin_5" model="universal.inbox.admin">
+            <field name="model_internal">crm.lead</field>
+            <field name="model">Leads</field>
+            <field name="form_view">crm.crm_lead_view_form</field>
+        </record>
+        <record id="universal_inbox_admin_6" model="universal.inbox.admin">
+            <field name="model_internal">account.move</field>
+            <field name="model">Payments</field>
+            <field name="form_view">account.view_move_form</field>
+        </record>
+        <record id="universal_inbox_admin_7" model="universal.inbox.admin">
+            <field name="model_internal">call.report</field>
+            <field name="model">Call Reports</field>
+            <field name="form_view">call_reports.view_call_reports_form</field>
+        </record>
+
+    </data>
+</odoo>

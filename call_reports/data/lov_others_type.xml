@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+        <!--        TRIP TYPES-->
+        <record id="lov_trip_type_1" model="lov.others.type">
+            <field name="name">Bus</field>
+            <field name="lov_type">trip_type</field>
+        </record>
+        <record id="lov_trip_type_2" model="lov.others.type">
+            <field name="name">Rail</field>
+            <field name="lov_type">trip_type</field>
+        </record>
+        <record id="lov_trip_type_3" model="lov.others.type">
+            <field name="name">Car</field>
+            <field name="lov_type">trip_type</field>
+        </record>
+        <record id="lov_trip_type_4" model="lov.others.type">
+            <field name="name">Air</field>
+            <field name="lov_type">trip_type</field>
+        </record>
+        <record id="lov_trip_type_5" model="lov.others.type">
+            <field name="name">Sea</field>
+            <field name="lov_type">trip_type</field>
+        </record>
+
+        <!--        GADGET TYPES-->
+        <record id="gadget_type_2" model="lov.others.type">
+            <field name="name">Phone</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+        <record id="gadget_type_3" model="lov.others.type">
+            <field name="name">Laptop</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+        <record id="gadget_typee_4" model="lov.others.type">
+            <field name="name">Tablet</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+        <record id="gadget_type_5" model="lov.others.type">
+            <field name="name">Drone</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+        <record id="gadget_type_6" model="lov.others.type">
+            <field name="name">Ear Pods</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+        <record id="gadget_type_7" model="lov.others.type">
+            <field name="name">Desktop</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+        <record id="gadget_type_8" model="lov.others.type">
+            <field name="name">Watch</field>
+            <field name="lov_type">gadget_type</field>
+        </record>
+
+        <!--RAIL STATIONS-->
+        <record id="rail_station_1" model="lov.others.type">
+            <field name="name">Marina Rail Station, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_2" model="lov.others.type">
+            <field name="name">Okokomaiko, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_3" model="lov.others.type">
+            <field name="name">Iju, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_4" model="lov.others.type">
+            <field name="name">Ikeja, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_5" model="lov.others.type">
+            <field name="name">Oshodi, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_6" model="lov.others.type">
+            <field name="name">Mushin, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_7" model="lov.others.type">
+            <field name="name">Osoosun, Kajola, Ogun State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_8" model="lov.others.type">
+            <field name="name">Oyingbo Rail Station, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_9" model="lov.others.type">
+            <field name="name">Ujevwu, Warri, Delta State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_10" model="lov.others.type">
+            <field name="name">Itakpe, Delta State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_11" model="lov.others.type">
+            <field name="name">Abeokuta Rail station, Abeokuta, Ogun State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_12" model="lov.others.type">
+            <field name="name">Woke Soyinka Rail Station, Abeokuta, Ogun State.</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_13" model="lov.others.type">
+            <field name="name">Ijoko, Ogun State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_14" model="lov.others.type">
+            <field name="name">Ibadan, Oyo State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_15" model="lov.others.type">
+            <field name="name">Iddo, Apapa, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_16" model="lov.others.type">
+            <field name="name">Ebute-meta, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_17" model="lov.others.type">
+            <field name="name">Mobolaji Johnson Station (MJS), Muritala Muhammad Way, Ebute-Metta Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_18" model="lov.others.type">
+            <field name="name">Babatunde Fashola, Lagos State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_19" model="lov.others.type">
+            <field name="name">Jere, Kaduna State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_20" model="lov.others.type">
+            <field name="name">Asham, Kaduna State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_21" model="lov.others.type">
+            <field name="name">Rijana, Kaduna State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_22" model="lov.others.type">
+            <field name="name">Rigasa, Kaduna State</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_23" model="lov.others.type">
+            <field name="name">Stadium Metro Rail Station, Kubwa Central Business District, Abuja FCT</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_24" model="lov.others.type">
+            <field name="name">Nnamdi Azikiwe Airport Rail Station, Abuja FCT</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="rail_station_25" model="lov.others.type">
+            <field name="name">Idu Rail Station, Abuja FCT</field>
+            <field name="lov_type">rail_station</field>
+        </record>
+        <record id="bus_companies_1" model="lov.others.type">
+            <field name="name">Agofure Transports</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_2" model="lov.others.type">
+            <field name="name">Achina Royal Mass Transit</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_3" model="lov.others.type">
+            <field name="name">Alakowe Bus</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_4" model="lov.others.type">
+            <field name="name">Associated Bus Co. Plc (ABC)</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_5" model="lov.others.type">
+            <field name="name">Benue Links Transport</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_6" model="lov.others.type">
+            <field name="name">Bonny Way Motors</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_7" model="lov.others.type">
+            <field name="name">Blessedkenechukwu Transport Services</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_8" model="lov.others.type">
+            <field name="name">Bus.com.ng</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_9" model="lov.others.type">
+            <field name="name">Chisco Transport</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_10" model="lov.others.type">
+            <field name="name">Cross Country Nigeria Limited</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_11" model="lov.others.type">
+            <field name="name">Caravan Transport and Logistics Company Limited</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_12" model="lov.others.type">
+            <field name="name">Chisco Transport Limited</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_13" model="lov.others.type">
+            <field name="name">Delta Line Motors</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_14" model="lov.others.type">
+            <field name="name">Dunamis Transport Company</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_15" model="lov.others.type">
+            <field name="name">Easy-Link Transport &amp; Logistics</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_16" model="lov.others.type">
+            <field name="name">E.Ekesons Transports</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_17" model="lov.others.type">
+            <field name="name">Efex Transports</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_18" model="lov.others.type">
+            <field name="name">Fair Plus International Limited</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_19" model="lov.others.type">
+            <field name="name">God Is Good Motors</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_20" model="lov.others.type">
+            <field name="name">GUO Transport</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_21" model="lov.others.type">
+            <field name="name">Hire A Bus Nig</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_22" model="lov.others.type">
+            <field name="name">Ifesinachi Transports</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_23" model="lov.others.type">
+            <field name="name">Iyare Motors</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_24" model="lov.others.type">
+            <field name="name">Libra Motors</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_25" model="lov.others.type">
+            <field name="name">New Nyanya Transport Co. Limited</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_26" model="lov.others.type">
+            <field name="name">OJ Transport Company</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_27" model="lov.others.type">
+            <field name="name">On the Dot Transport Services</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_28" model="lov.others.type">
+            <field name="name">Passagegold Logistics</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_29" model="lov.others.type">
+            <field name="name">Peace Mass Transport</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+        <record id="bus_companies_30" model="lov.others.type">
+            <field name="name">Young Shall Grow Motors</field>
+            <field name="lov_type">bus_companies</field>
+        </record>
+
+        <!--        QUOTATION METHOD-->
+        <record id="quotation_method_1" model="lov.others.type">
+            <field name="name">Fixed</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+        <record id="quotation_method_2" model="lov.others.type">
+            <field name="name">Percentage</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+        <record id="quotation_method_3" model="lov.others.type">
+            <field name="name">Calculated</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+        <record id="quotation_method_4" model="lov.others.type">
+            <field name="name">Learning</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+        <record id="quotation_method_5" model="lov.others.type">
+            <field name="name">Neural Network</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+        <record id="quotation_method_6" model="lov.others.type">
+            <field name="name">Range</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+        <record id="quotation_method_7" model="lov.others.type">
+            <field name="name">Special</field>
+            <field name="lov_type">quotation_method</field>
+        </record>
+
+        <!--        RELATIONSHIPS-->
+        <record id="dependant_relationships_1" model="lov.others.type">
+            <field name="name">Spouse</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+        <record id="dependant_relationships_2" model="lov.others.type">
+            <field name="name">Sibling</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+        <record id="dependant_relationships_3" model="lov.others.type">
+            <field name="name">Child</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+        <record id="dependant_relationships_4" model="lov.others.type">
+            <field name="name">Parent</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+        <record id="dependant_relationships_5" model="lov.others.type">
+            <field name="name">Grand Parent</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+        <record id="dependant_relationships_6" model="lov.others.type">
+            <field name="name">Other</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+        <record id="dependant_relationships_7" model="lov.others.type">
+            <field name="name">Member</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">group</field>
+        </record>
+        <record id="dependant_relationships_9" model="lov.others.type">
+            <field name="name">Primary Group Member</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">group</field>
+        </record>
+        <record id="dependant_relationships_8" model="lov.others.type">
+            <field name="name">Primary Family Member</field>
+            <field name="lov_type">dependant_relationship</field>
+            <field name="char_filter">family</field>
+        </record>
+
+        <!--        INVESTIGATIVE STATES-->
+
+        <record id="investigative_state_1" model="lov.others.type">
+            <field name="name">New</field>
+            <field name="lov_type">investigation_status</field>
+        </record>
+        <record id="investigative_state_2" model="lov.others.type">
+            <field name="name">Assigned</field>
+            <field name="lov_type">investigation_status</field>
+        </record>
+        <record id="investigative_state_3" model="lov.others.type">
+            <field name="name">Under Investigation</field>
+            <field name="lov_type">investigation_status</field>
+        </record>
+        <record id="investigative_state_5" model="lov.others.type">
+            <field name="name">Closed</field>
+            <field name="lov_type">investigation_status</field>
+        </record>
+
+        <!--        CLAIM REJECTIONS-->
+        <record id="claim_rejection_reason_1" model="lov.others.type">
+            <field name="name">Fraud</field>
+            <field name="lov_type">reject_reason</field>
+        </record>
+        <record id="claim_rejection_reason_2" model="lov.others.type">
+            <field name="name">Insufficient Information</field>
+            <field name="lov_type">reject_reason</field>
+        </record>
+
+        <record id="claim_rejection_reason_3" model="lov.others.type">
+            <field name="name">Excluded from Cover</field>
+            <field name="lov_type">reject_reason</field>
+        </record>
+
+        <!--        VEHICLE TYPE-->
+        <record id="vehicle_type_1" model="lov.others.type">
+            <field name="name">SALOON</field>
+            <field name="lov_type">vehicle_type</field>
+        </record>
+        <record id="vehicle_type_2" model="lov.others.type">
+            <field name="name">BUS</field>
+            <field name="lov_type">vehicle_type</field>
+        </record>
+        <record id="vehicle_type_3" model="lov.others.type">
+            <field name="name">TRUCK</field>
+            <field name="lov_type">vehicle_type</field>
+        </record>
+        <record id="vehicle_type_4" model="lov.others.type">
+            <field name="name">MINI_BUS</field>
+            <field name="lov_type">vehicle_type</field>
+        </record>
+        <record id="vehicle_type_5" model="lov.others.type">
+            <field name="name">MINI_TRUCK</field>
+            <field name="lov_type">vehicle_type</field>
+        </record>
+
+        <!--        VEHICLE USAGE-->
+        <record id="vehicle_usage_2" model="lov.others.type">
+            <field name="name">PRIVATE</field>
+            <field name="lov_type">vehicle_usage</field>
+        </record>
+        <record id="vehicle_usage_1" model="lov.others.type">
+            <field name="name">COMMERCIAL</field>
+            <field name="lov_type">vehicle_usage</field>
+        </record>
+
+        <!--        GADGET MANUFACTURERS-->
+
+        <record id="gadget_manufacturer_1" model="lov.others.type">
+            <field name="name">Samsung</field>
+            <field name="lov_type">gadget_manufacturer</field>
+        </record>
+        <record id="gadget_manufacturer_2" model="lov.others.type">
+            <field name="name">Apple</field>
+            <field name="lov_type">gadget_manufacturer</field>
+        </record>
+        <record id="gadget_manufacturer_3" model="lov.others.type">
+            <field name="name">Huawei</field>
+            <field name="lov_type">gadget_manufacturer</field>
+        </record>
+        <record id="gadget_manufacturer_4" model="lov.others.type">
+            <field name="name">Hydra</field>
+            <field name="lov_type">gadget_manufacturer</field>
+        </record>
+        <record id="gadget_manufacturer_5" model="lov.others.type">
+            <field name="name">Tecno</field>
+            <field name="lov_type">gadget_manufacturer</field>
+        </record>
+
+        <!--        INCIDENT TYPES-->
+
+        <record id="incident_type_1" model="lov.others.type">
+            <field name="name">Accident</field>
+            <field name="lov_type">incident_type</field>
+        </record>
+        <record id="incident_type_2" model="lov.others.type">
+            <field name="name">Theft</field>
+            <field name="lov_type">incident_type</field>
+        </record>
+        <record id="incident_type_3" model="lov.others.type">
+            <field name="name">Damage</field>
+            <field name="lov_type">incident_type</field>
+        </record>
+        <record id="incident_type_4" model="lov.others.type">
+            <field name="name">Lost/Misplaced</field>
+            <field name="lov_type">incident_type</field>
+        </record>
+
+        <!--        QUOTATION RANGE ATTRIBUTES-->
+        <record id="quot_range_type_1" model="lov.others.type">
+            <field name="name">Contact Exclusions</field>
+            <field name="lov_type">range_attribute</field>
+        </record>
+        <record id="quot_range_type_2" model="lov.others.type">
+            <field name="name">Asset Value</field>
+            <field name="lov_type">range_attribute</field>
+        </record>
+        <record id="quot_range_type_3" model="lov.others.type">
+            <field name="name">Static Variants</field>
+            <field name="lov_type">range_attribute</field>
+        </record>
+        <record id="quot_range_type_4" model="lov.others.type">
+            <field name="name">Fixed Value</field>
+            <field name="lov_type">range_attribute</field>
+        </record>
+
+        <!--        TRIP DIRECTION-->
+        <record id="trip_direction_1" model="lov.others.type">
+            <field name="name">One Way</field>
+            <field name="lov_type">trip_direction</field>
+        </record>
+        <record id="trip_direction_2" model="lov.others.type">
+            <field name="name">Return</field>
+            <field name="lov_type">trip_direction</field>
+        </record>
+        <record id="trip_direction_3" model="lov.others.type">
+            <field name="name">Annual</field>
+            <field name="lov_type">trip_direction</field>
+        </record>
+
+        <!--        TRIP TRAVELLERS-->
+        <record id="trip_travellers_1" model="lov.others.type">
+            <field name="name">Single</field>
+            <field name="lov_type">trip_travellers</field>
+        </record>
+        <record id="trip_travellers_2" model="lov.others.type">
+            <field name="name">Group</field>
+            <field name="lov_type">trip_travellers</field>
+        </record>
+
+        <!--        GLOBAL PRODUCT ATTRIBUTES-->
+        <record id="global_attribute_1" model="lov.others.type">
+            <field name="name">Age</field>
+            <field name="lov_type">global_attribute</field>
+        </record>
+        <record id="global_attribute_2" model="lov.others.type">
+            <field name="name">Salary</field>
+            <field name="lov_type">global_attribute</field>
+        </record>
+
+        <!--        CLAIM STAGES-->
+
+        <record id="claim_stage_00" model="claim.stage">
+            <field name="sequence">5</field>
+            <field name="name">New</field>
+            <field name="color">6</field>
+        </record>
+        <record id="claim_stage_01" model="claim.stage">
+            <field name="sequence">10</field>
+            <field name="name">In Progress</field>
+            <field name="color">4</field>
+        </record>
+        <record id="claim_stage_05" model="claim.stage">
+            <field name="sequence">15</field>
+            <field name="name">Awaiting Approval</field>
+            <field name="color">1</field>
+        </record>
+
+
+        <record id="claim_stage_02" model="claim.stage">
+            <field name="sequence">30</field>
+            <field name="name">Customer Update</field>
+            <field name="color">2</field>
+            <field name="folded" eval="True"/>
+        </record>
+
+        <record id="claim_stage_03" model="claim.stage">
+            <field name="sequence">20</field>
+            <field name="name">Awaiting Customer</field>
+            <field name="color">3</field>
+            <field name="folded" eval="True"/>
+        </record>
+
+        <record id="claim_stage_04" model="claim.stage">
+            <field name="sequence">40</field>
+            <field name="name">Done</field>
+            <field name="color">5</field>
+            <field name="folded" eval="True"/>
+            <field name="closing_stage" eval="True"/>
+        </record>
+
+        <!--        INVESTIGATION_STAGES-->
+
+
+        <record id="investigation_stage_00" model="investigation.stage">
+            <field name="sequence">5</field>
+            <field name="name">New</field>
+            <field name="color">6</field>
+        </record>
+        <record id="investigation_stage_01" model="investigation.stage">
+            <field name="sequence">10</field>
+            <field name="name">Assigned</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="investigation_stage_02" model="investigation.stage">
+            <field name="sequence">20</field>
+            <field name="name">Under Investigation</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="investigation_stage_03" model="investigation.stage">
+            <field name="sequence">30</field>
+            <field name="name">Closed</field>
+            <field name="color">3</field>
+            <field name="folded" eval="True"/>
+            <field name="closing_stage" eval="True"/>
+
+        </record>
+
+    </data>
+
+</odoo>

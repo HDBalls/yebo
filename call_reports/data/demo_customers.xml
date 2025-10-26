@@ -1,0 +1,315 @@
+<odoo>
+    <data noupdate="0">
+        <record id="demo_customers_base_1" model="res.partner">
+            <field name="title" ref="base.res_partner_title_mister"/>
+            <field name="name">Abdul Ahmed Mustapha</field>
+            <field name="email">funkymusty@example.com</field>
+            <field name="street">12, Ridge Street</field>
+            <field name="street2">Off Kanuri Road,</field>
+            <field name="city">Demsa South</field>
+            <field name="state_id" ref="ADA-NG"/>
+
+            <field name="lga_id" ref="Demsa"/>
+                        <field name="company_id" ref="insurance_company_4"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="nationality" ref="nationality_131_type"/>
+            <field name="function">Local Government Chairman</field>
+            <field name="relationship_gender">male</field>
+            <field name="date_of_birth">1982-05-06</field>
+            <field name="category_id"
+                   eval="[(6,0, [ref('res_partner_category_12'), ref('res_partner_category_0'), ref('res_partner_category_5')])]"/>
+            <field name="bvn">19876321345</field>
+            <field name="nin">987076654676</field>
+            <field name="kyc_done">True</field>
+            <field name="last_name">Abdul</field>
+            <field name="first_name">Ahmed</field>
+            <field name="other_name">Mustapha</field>
+        <field name="customerId">1</field>
+
+            <field name="id_type">Passport</field>
+            <field name="id_issue_date">2018-05-11</field>
+            <field name="id_issuing_authority">Passport Office, Adamawa</field>
+            <field name="id_expiry_date">2028-05-11</field>
+            <field name="income_source"><![CDATA[
+1) Salary as a Local Government Chairman
+2) Farming
+3) Investments]]></field>
+            <field name="banks2" ref="bank_name_base_10"/>
+            <field name="account_number">2032390876</field>
+            <field name="account_type">Current</field>
+            <field name="bank_branch">43, Rabiu Street. Off Kanuri Road.</field>
+            <field name="tax_id">Not Available</field>
+            <field name="recency_factor_progress">3</field>
+            <field name="frequency_factor_progress">3</field>
+            <field name="monetary_factor_progress">6</field>
+            <field name="claims_factor_progress">10</field>
+            <field name="satisfaction_factor_progress">2</field>
+            <field name="customer_occupation" ref="occupation_393_type"/>
+
+            <field name="mobile">+234 908 543 2987</field>
+            <field name="type">contact</field>
+            <field name="prospect">True</field>
+            <field name="active">True</field>
+            <field name="demo_customer">True</field>
+            <field name="image_1920" type="base64" file="call_reports/static/img/male_1.jpg"/>
+        </record>
+
+        <record id="demo_prospect_base_1" model="res.partner">
+            <field name="title" ref="base.res_partner_title_mister"/>
+            <field name="name">Kayode Adeyemo</field>
+            <field name="first_name">Kayode</field>
+            <field name="other_name">Mustapha</field>
+            <field name="last_name">Adeyemo</field>
+            <field name="email">kadeyemo17@aol.com</field>
+            <field name="street">17, LSDPC Housing Estate</field>
+            <field name="city">Akamkpa</field>
+            <field name="state_id" ref="CRO-NG"/>
+            <field name="lga_id" ref="Akamkpa"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="relationship_gender">male</field>
+            <field name="category_id" eval="[(6,0, [ref('res_partner_category_2')])]"/>
+<!--            <field name="ins_employee_id" ref="call_reports.sales0"/>-->
+            <field name="company_id" ref="insurance_company_4"/>
+            <field name="mobile">+234 908 543 2987</field>
+            <field name="type">contact</field>
+            <field name="active">True</field>
+            <field name="prospect">True</field>
+            <field name="demo_customer">True</field>
+        </record>
+
+        <record id="demo_customers_base_2" model="res.partner">
+            <field name="title" ref="base.res_partner_title_mister"/>
+            <field name="name">David Iseyin</field>
+            <field name="first_name">David</field>
+            <field name="other_name">Abdul</field>
+            <field name="last_name">Iseyin</field>
+            <field name="email">diseyin@yahoo.com</field>
+            <field name="street">35, Tutuola Street</field>
+            <field name="street2">Pleasure Bus Stop,</field>
+            <field name="city">Abule Egba</field>
+            <field name="state_id" ref="LAG-NG"/>
+            <field name="lga_id" ref="Alimosho"/>
+                        <field name="company_id" ref="insurance_company_4"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="nationality" ref="nationality_131_type"/>
+            <field name="function">Plumber</field>
+            <field name="relationship_gender">male</field>
+            <field name="date_of_birth">1972-11-08</field>
+            <field name="category_id" eval="[(6,0, [ref('res_partner_category_12'), ref('res_partner_category_11')])]"/>
+<!--            <field name="ins_employee_id" ref="call_reports.sales0"/>-->
+            <field name="bvn">34566098763</field>
+            <field name="nin">765788870998</field>
+            <field name="kyc_done">True</field>
+            <field name="customerId">2</field>
+            <field name="id_type">NationalIDCard</field>
+            <field name="id_issue_date">2022-12-11</field>
+            <field name="id_issuing_authority">ID Card Office, Alausa</field>
+            <field name="id_expiry_date">2030-09-07</field>
+            <field name="income_source"><![CDATA[
+Self employed Plumber]]></field>
+            <field name="banks2" ref="bank_name_base_16"/>
+            <field name="account_number">1009875723</field>
+            <field name="account_type">Current</field>
+            <field name="bank_branch">Pleasure Bus Stop branch.</field>
+            <field name="tax_id">TIN/432876A1</field>
+            <field name="recency_factor_progress">5</field>
+            <field name="frequency_factor_progress">8</field>
+            <field name="monetary_factor_progress">4</field>
+            <field name="claims_factor_progress">2</field>
+            <field name="satisfaction_factor_progress">10</field>
+            <field name="customer_occupation" ref="occupation_684_type"/>
+            <field name="mobile">+234 708 656 7002</field>
+            <field name="type">contact</field>
+            <field name="prospect">True</field>
+            <field name="active">True</field>
+            <field name="demo_customer">True</field>
+            <field name="image_1920" type="base64" file="call_reports/static/img/student_2.jpg"/>
+        </record>
+
+
+        <record id="demo_customers_base_3" model="res.partner">
+            <field name="title" ref="base.res_partner_title_miss"/>
+            <field name="name">Bintu Mohammed</field>
+            <field name="first_name">Bintu</field>
+            <field name="other_name">Abdul</field>
+            <field name="last_name">Mohammed</field>
+            <field name="email">bmohammed73@hotmail.com</field>
+            <field name="street">Unit 3, Nasarawa Housing Estate.</field>
+            <field name="street2">Off Kokona Expressway</field>
+            <field name="city">Kokona</field>
+            <field name="state_id" ref="NAS-NG"/>
+            <field name="lga_id" ref="Kokona"/>
+                        <field name="company_id" ref="insurance_company_4"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="nationality" ref="nationality_131_type"/>
+            <field name="function">School Teacher</field>
+            <field name="relationship_gender">female</field>
+            <field name="date_of_birth">1986-01-10</field>
+            <field name="category_id" eval="[(6,0, [ref('res_partner_category_12')])]"/>
+<!--            <field name="ins_employee_id" ref="call_reports.sales10"/>-->
+            <field name="bvn">6734767576</field>
+            <field name="nin">16527678899</field>
+            <field name="kyc_done">False</field>
+            <field name="customerId">3</field>
+            <field name="id_type"></field>
+            <field name="id_issuing_country"></field>
+            <field name="id_issuing_authority"></field>
+
+            <field name="income_source"><![CDATA[
+1) Teachers Salary
+2) Selling weave-on]]></field>
+            <field name="banks2" ref="bank_name_base_19"/>
+            <field name="account_number">7880967761</field>
+            <field name="account_type">Savings</field>
+            <field name="bank_branch">Kokona branch.</field>
+            <field name="tax_id"></field>
+            <field name="recency_factor_progress">7</field>
+            <field name="frequency_factor_progress">1</field>
+            <field name="monetary_factor_progress">5</field>
+            <field name="claims_factor_progress">10</field>
+            <field name="satisfaction_factor_progress">10</field>
+            <field name="customer_occupation" ref="occupation_945_type"/>
+            <field name="mobile">+234 709 543 0909</field>
+            <field name="type">contact</field>
+            <field name="prospect">True</field>
+            <field name="active">True</field>
+            <field name="demo_customer">True</field>
+            <field name="image_1920" type="base64" file="call_reports/static/img/fem_2.jpg"/>
+        </record>
+
+        <record id="demo_prospect_base_2" model="res.partner">
+            <field name="title" ref="base.res_partner_title_miss"/>
+            <field name="name">Halimat Sanni</field>
+            <field name="first_name">Halimat</field>
+            <field name="other_name">Abdul</field>
+            <field name="last_name">Sanni</field>
+            <field name="street">5 Court House Close</field>
+            <field name="street2">Off Miller Road</field>
+            <field name="city">Bompai</field>
+            <field name="state_id" ref="KAN-NG"/>
+            <field name="lga_id" ref="Kano_Municipal"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="relationship_gender">female</field>
+            <field name="category_id" eval="[(6,0, [ref('res_partner_category_2')])]"/>
+<!--            <field name="ins_employee_id" ref="call_reports.sales0"/>-->
+            <field name="company_id" ref="insurance_company_4"/>
+            <field name="mobile">+234 327 909 2312</field>
+            <field name="type">contact</field>
+            <field name="customerId">10</field>
+            <field name="active">True</field>
+            <field name="prospect">True</field>
+            <field name="demo_customer">True</field>
+        </record>
+
+        <record id="demo_customers_base_4" model="res.partner">
+            <field name="title" ref="base.res_partner_title_mister"/>
+            <field name="name">David Olasunkanmi</field>
+            <field name="first_name">David</field>
+            <field name="other_name">Abdul</field>
+            <field name="last_name">Olasukky</field>
+            <field name="email">lukassimon@example.com</field>
+            <field name="street">106, Allen Avenue</field>
+            <field name="street2">Off Adeniyi Jones Street,</field>
+            <field name="city">Ikeja</field>
+            <field name="state_id" ref="LAG-NG"/>
+            <field name="lga_id" ref="Ikeja"/>
+                        <field name="company_id" ref="insurance_company_4"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="nationality" ref="nationality_131_type"/>
+            <field name="function">IT Consultant</field>
+            <field name="relationship_gender">male</field>
+            <field name="date_of_birth">1972-05-11</field>
+            <field name="category_id" eval="[(6,0, [ref('res_partner_category_12'), ref('res_partner_category_5')])]"/>
+<!--            <field name="ins_employee_id" ref="call_reports.sales0"/>-->
+            <field name="bvn">897798803223</field>
+            <field name="nin">560828766829</field>
+            <field name="kyc_done">True</field>
+            <field name="customerId">6</field>
+            <field name="id_type">Passport</field>
+            <field name="id_issue_date">2022-05-12</field>
+            <field name="id_issuing_authority">Nigerian Passport Office, Ikoyi</field>
+            <field name="id_expiry_date">2032-05-11</field>
+            <field name="income_source"><![CDATA[
+1) IT Consulting
+2) Technology Guru]]></field>
+            <field name="comment"><![CDATA[
+David has referred many customers to us in the past.]]></field>
+            <field name="banks2" ref="bank_name_base_6"/>
+            <field name="account_number">0097762345</field>
+            <field name="account_type">Current</field>
+            <field name="bank_branch">FCMB Headquarters.</field>
+            <field name="tax_id">TIN/478688698</field>
+            <field name="recency_factor_progress">7</field>
+            <field name="frequency_factor_progress">8</field>
+            <field name="monetary_factor_progress">10</field>
+            <field name="claims_factor_progress">0</field>
+            <field name="satisfaction_factor_progress">6</field>
+            <field name="customer_occupation" ref="occupation_476_type"/>
+
+            <field name="mobile">+234 812 789 8033</field>
+            <field name="type">contact</field>
+            <field name="prospect">True</field>
+            <field name="active">True</field>
+            <field name="demo_customer">True</field>
+            <field name="image_1920" type="base64" file="call_reports/static/img/male_3.jpg"/>
+        </record>
+        <record id="demo_customers_base_7" model="res.partner">
+            <field name="title" ref="base.res_partner_title_madam"/>
+            <field name="name">Simbiat Ahmed</field>
+            <field name="first_name">Simbi</field>
+            <field name="other_name">Abdul</field>
+            <field name="last_name">Ahmed</field>
+
+
+            <field name="email">sahmed2389@yahoo.com</field>
+            <field name="street">Morocco Street</field>
+            <field name="street2">Off Bedlam Station,</field>
+            <field name="city">Market Town</field>
+            <field name="state_id" ref="ANA-NG"/>
+            <field name="lga_id" ref="Anaocha"/>
+                        <field name="company_id" ref="insurance_company_4"/>
+            <field name="country_id" ref="base.ng"/>
+            <field name="nationality" ref="nationality_131_type"/>
+            <field name="function">Retired Executive</field>
+            <field name="relationship_gender">female</field>
+            <field name="date_of_birth">1962-05-06</field>
+            <field name="category_id"
+                   eval="[(6,0, [ref('res_partner_category_12'), ref('res_partner_category_0'), ref('res_partner_category_5'), ref('res_partner_category_11')])]"/>
+<!--            <field name="ins_employee_id" ref="call_reports.sales10"/>-->
+            <field name="bvn">776642209799</field>
+            <field name="nin">354098876542</field>
+            <field name="kyc_done">True</field>
+            <field name="customerId">4</field>
+            <field name="id_type">DriversLicence</field>
+            <field name="id_issue_date">2019-03-12</field>
+            <field name="id_issuing_authority">Drivers License Issuing Authority, Lagos</field>
+            <field name="id_expiry_date">2029-03-11</field>
+            <field name="income_source"><![CDATA[
+1) Pension
+2) Investments
+3) Other Businesses]]></field>
+            <field name="comment"><![CDATA[
+Madam Simbiat has referred many customers and prospects to us in the past.<br />
+We need to continue to nurture the relationship.<br />
+Also based on her past experience as a private sector executive, she has some solid connections amongst corporate organizations.]]></field>
+            <field name="banks2" ref="bank_name_base_5"/>
+            <field name="account_number">879767869</field>
+            <field name="account_type">Savings</field>
+            <field name="bank_branch">First Bank, Nnewi Road.</field>
+            <field name="tax_id">TIN/09654233</field>
+            <field name="recency_factor_progress">2</field>
+            <field name="frequency_factor_progress">9</field>
+            <field name="monetary_factor_progress">5</field>
+            <field name="claims_factor_progress">0</field>
+            <field name="satisfaction_factor_progress">6</field>
+            <field name="customer_occupation" ref="occupation_707_type"/>
+            <field name="mobile">+234 987 082 5423</field>
+            <field name="type">contact</field>
+            <field name="prospect">True</field>
+            <field name="active">True</field>
+            <field name="demo_customer">True</field>
+            <field name="image_1920" type="base64" file="call_reports/static/img/fem_3.jpg"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,3870 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="occupation_1_type" model="occupation.names">
+            <field name="name">Able Seamen</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_2_type" model="occupation.names">
+            <field name="name">Account Collector</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_3_type" model="occupation.names">
+            <field name="name">Accounting Specialist</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_4_type" model="occupation.names">
+            <field name="name">Adjustment Clerk</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_5_type" model="occupation.names">
+            <field name="name">Administrative Assistant</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_6_type" model="occupation.names">
+            <field name="name">Administrative Law Judge</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_7_type" model="occupation.names">
+            <field name="name">Administrative Service Manager</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_8_type" model="occupation.names">
+            <field name="name">Admiralty Lawyer</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_9_type" model="occupation.names">
+            <field name="name">Adult Literacy and Remedial Education Teachers</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_10_type" model="occupation.names">
+            <field name="name">Advertising Account Executive</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_11_type" model="occupation.names">
+            <field name="name">Advertising Agency Coordinator</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_12_type" model="occupation.names">
+            <field name="name">Aeronautical &#38; Aerospace Engineer</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_13_type" model="occupation.names">
+            <field name="name">Aerospace Engineering Technician</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_14_type" model="occupation.names">
+            <field name="name">Agricultural Crop Farm Manager</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_15_type" model="occupation.names">
+            <field name="name">Agricultural Engineer</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_16_type" model="occupation.names">
+            <field name="name">Agricultural Equipment Operator</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_17_type" model="occupation.names">
+            <field name="name">Agricultural Inspector</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_18_type" model="occupation.names">
+            <field name="name">Agricultural Product Sorter</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_19_type" model="occupation.names">
+            <field name="name">Agricultural Sciences Professor</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_20_type" model="occupation.names">
+            <field name="name">Agricultural Technician</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_21_type" model="occupation.names">
+            <field name="name">Air Crew Member</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_22_type" model="occupation.names">
+            <field name="name">Air Crew Officer</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_23_type" model="occupation.names">
+            <field name="name">Air Traffic Controller</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_24_type" model="occupation.names">
+            <field name="name">Aircraft Assembler</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_25_type" model="occupation.names">
+            <field name="name">Aircraft Body and Bonded Structure Repairer</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_26_type" model="occupation.names">
+            <field name="name">Aircraft Cargo Handling Supervisor</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_27_type" model="occupation.names">
+            <field name="name">Aircraft Examiner</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_28_type" model="occupation.names">
+            <field name="name">Aircraft Launch and Recovery Officer</field>
+            <field name="risk">59</field>
+        </record>
+        <record id="occupation_29_type" model="occupation.names">
+            <field name="name">Aircraft Launch and Recovery Specialist</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_30_type" model="occupation.names">
+            <field name="name">Aircraft Mechanic</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_31_type" model="occupation.names">
+            <field name="name">Airfield Operations Specialist</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_32_type" model="occupation.names">
+            <field name="name">Airline Flight Attendant</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_33_type" model="occupation.names">
+            <field name="name">Airline Flight Control Administrator</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_34_type" model="occupation.names">
+            <field name="name">Airline Flight Operations Administrator</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_35_type" model="occupation.names">
+            <field name="name">Airline Flight Reservations Administrator</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_36_type" model="occupation.names">
+            <field name="name">Airport Administrator</field>
+            <field name="risk">27</field>
+        </record>
+        <record id="occupation_37_type" model="occupation.names">
+            <field name="name">Airport Design Engineer</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_38_type" model="occupation.names">
+            <field name="name">Alcohol &#38; Drug Abuse Assistance Coordinator</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_39_type" model="occupation.names">
+            <field name="name">Alumni Relations Coordinator</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_40_type" model="occupation.names">
+            <field name="name">Ambulance Drivers</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_41_type" model="occupation.names">
+            <field name="name">Amusement Park &#38; Recreation Attendants</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_42_type" model="occupation.names">
+            <field name="name">Anesthesiologist (MD)</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_43_type" model="occupation.names">
+            <field name="name">Animal Breeder</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_44_type" model="occupation.names">
+            <field name="name">Animal Control Worker</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_45_type" model="occupation.names">
+            <field name="name">Animal Husbandry Worker Supervisor</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_46_type" model="occupation.names">
+            <field name="name">Animal Keepers and Groomers</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_47_type" model="occupation.names">
+            <field name="name">Animal Kennel Supervisor</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_48_type" model="occupation.names">
+            <field name="name">Animal Scientist</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_49_type" model="occupation.names">
+            <field name="name">Animal Trainer</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_50_type" model="occupation.names">
+            <field name="name">Animation Cartoonist</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_51_type" model="occupation.names">
+            <field name="name">Answering Service Operator</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_52_type" model="occupation.names">
+            <field name="name">Anthropology and Archeology Professor</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_53_type" model="occupation.names">
+            <field name="name">Anti-Terrorism Intelligence Agent</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_54_type" model="occupation.names">
+            <field name="name">Appeals Referee</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_55_type" model="occupation.names">
+            <field name="name">Aquaculturist (Fish Farmer)</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_56_type" model="occupation.names">
+            <field name="name">Aquarium Curator</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_57_type" model="occupation.names">
+            <field name="name">Architecture Professor</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_58_type" model="occupation.names">
+            <field name="name">Area, Ethnic, and Cultural Studies Professor</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_59_type" model="occupation.names">
+            <field name="name">Armored Assault Vehicle Crew Member</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_60_type" model="occupation.names">
+            <field name="name">Armored Assault Vehicle Officer</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_61_type" model="occupation.names">
+            <field name="name">Art Appraiser</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_62_type" model="occupation.names">
+            <field name="name">Art Director</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_63_type" model="occupation.names">
+            <field name="name">Art Restorer</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_64_type" model="occupation.names">
+            <field name="name">Art Therapist</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_65_type" model="occupation.names">
+            <field name="name">Art, Drama, and Music Professor</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_66_type" model="occupation.names">
+            <field name="name">Artillery and Missile Crew Member</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_67_type" model="occupation.names">
+            <field name="name">Artillery and Missile Officer</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_68_type" model="occupation.names">
+            <field name="name">Artists Agent (Manager)</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_69_type" model="occupation.names">
+            <field name="name">Athletes' Business Manager</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_70_type" model="occupation.names">
+            <field name="name">Athletic Coach</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_71_type" model="occupation.names">
+            <field name="name">Athletic Director</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_72_type" model="occupation.names">
+            <field name="name">Athletic Trainer</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_73_type" model="occupation.names">
+            <field name="name">ATM Machine Servicer</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_74_type" model="occupation.names">
+            <field name="name">Atmospheric and Space Scientist</field>
+            <field name="risk">40</field>
+        </record>
+        <record id="occupation_75_type" model="occupation.names">
+            <field name="name">Audio-Visual Collections Specialist</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_76_type" model="occupation.names">
+            <field name="name">Audiovisual Production Specialist</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_77_type" model="occupation.names">
+            <field name="name">Automobile Mechanic</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_78_type" model="occupation.names">
+            <field name="name">Automotive Body Repairer</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_79_type" model="occupation.names">
+            <field name="name">Automotive Engineer</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_80_type" model="occupation.names">
+            <field name="name">Automotive Glass Installer</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_81_type" model="occupation.names">
+            <field name="name">Avionics Technician</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_82_type" model="occupation.names">
+            <field name="name">Baggage Porters and Bellhops</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_83_type" model="occupation.names">
+            <field name="name">Baker (Commercial)</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_84_type" model="occupation.names">
+            <field name="name">Ballistics Expert</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_85_type" model="occupation.names">
+            <field name="name">Bank and Branch Managers</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_86_type" model="occupation.names">
+            <field name="name">Bank Examiner</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_87_type" model="occupation.names">
+            <field name="name">Bank Teller</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_88_type" model="occupation.names">
+            <field name="name">Benefits Manager</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_89_type" model="occupation.names">
+            <field name="name">Bicycle Mechanic</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_90_type" model="occupation.names">
+            <field name="name">Billing Specialist</field>
+            <field name="risk">37</field>
+        </record>
+        <record id="occupation_91_type" model="occupation.names">
+            <field name="name">Bindery Machine Set-Up Operators</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_92_type" model="occupation.names">
+            <field name="name">Bindery Machine Tender</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_93_type" model="occupation.names">
+            <field name="name">Biological Technician</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_94_type" model="occupation.names">
+            <field name="name">Biology Professor</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_95_type" model="occupation.names">
+            <field name="name">Biomedical Engineer</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_96_type" model="occupation.names">
+            <field name="name">Biomedical Equipment Technician</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_97_type" model="occupation.names">
+            <field name="name">Boat Builder</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_98_type" model="occupation.names">
+            <field name="name">Book Editor</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_99_type" model="occupation.names">
+            <field name="name">Border Patrol Agent</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_100_type" model="occupation.names">
+            <field name="name">Brattice Builder</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_101_type" model="occupation.names">
+            <field name="name">Bridge and Lock Tenders</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_102_type" model="occupation.names">
+            <field name="name">Broadcast News Analyst</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_103_type" model="occupation.names">
+            <field name="name">Broadcast Technician</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_104_type" model="occupation.names">
+            <field name="name">Broker's Floor Representative</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_105_type" model="occupation.names">
+            <field name="name">Brokerage Clerk</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_106_type" model="occupation.names">
+            <field name="name">Budget Accountant</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_107_type" model="occupation.names">
+            <field name="name">Budget Analyst</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_108_type" model="occupation.names">
+            <field name="name">Building Inspector</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_109_type" model="occupation.names">
+            <field name="name">Building Maintenance Mechanic</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_110_type" model="occupation.names">
+            <field name="name">Bulldozer / Grader Operator</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_111_type" model="occupation.names">
+            <field name="name">Bus and Truck Mechanics</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_112_type" model="occupation.names">
+            <field name="name">Bus Boy / Bus Girl</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_113_type" model="occupation.names">
+            <field name="name">Bus Driver (School)</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_114_type" model="occupation.names">
+            <field name="name">Bus Driver (Transit)</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_115_type" model="occupation.names">
+            <field name="name">Business Professor</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_116_type" model="occupation.names">
+            <field name="name">Business Service Specialist</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_117_type" model="occupation.names">
+            <field name="name">Cabinet Maker</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_118_type" model="occupation.names">
+            <field name="name">Camp Director</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_119_type" model="occupation.names">
+            <field name="name">Caption Writer</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_120_type" model="occupation.names">
+            <field name="name">Cardiologist (MD)</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_121_type" model="occupation.names">
+            <field name="name">Cardiopulmonary Technologist</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_122_type" model="occupation.names">
+            <field name="name">Career Counselor</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_123_type" model="occupation.names">
+            <field name="name">Cargo and Freight Agents</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_124_type" model="occupation.names">
+            <field name="name">Carpenter's Assistant</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_125_type" model="occupation.names">
+            <field name="name">Carpet Installer</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_126_type" model="occupation.names">
+            <field name="name">Cartographer (Map Scientist)</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_127_type" model="occupation.names">
+            <field name="name">Cartographic Technician</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_128_type" model="occupation.names">
+            <field name="name">Cartoonist (Publications)</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_129_type" model="occupation.names">
+            <field name="name">Casino Cage Worker</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_130_type" model="occupation.names">
+            <field name="name">Casino Cashier</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_131_type" model="occupation.names">
+            <field name="name">Casino Dealer</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_132_type" model="occupation.names">
+            <field name="name">Casino Floor Person</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_133_type" model="occupation.names">
+            <field name="name">Casino Manager</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_134_type" model="occupation.names">
+            <field name="name">Casino Pit Boss</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_135_type" model="occupation.names">
+            <field name="name">Casino Slot Machine Mechanic</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_136_type" model="occupation.names">
+            <field name="name">Casino Surveillance Officer</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_137_type" model="occupation.names">
+            <field name="name">Casting Director</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_138_type" model="occupation.names">
+            <field name="name">Catering Administrator</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_139_type" model="occupation.names">
+            <field name="name">Ceiling Tile Installer</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_140_type" model="occupation.names">
+            <field name="name">Cement Mason</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_141_type" model="occupation.names">
+            <field name="name">Ceramic Engineer</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_142_type" model="occupation.names">
+            <field name="name">Certified Public Accountant (CPA)</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_143_type" model="occupation.names">
+            <field name="name">Chaplain (Prison, Military, Hospital)</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_144_type" model="occupation.names">
+            <field name="name">Chemical Engineer</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_145_type" model="occupation.names">
+            <field name="name">Chemical Equipment Operator</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_146_type" model="occupation.names">
+            <field name="name">Chemical Plant Operator</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_147_type" model="occupation.names">
+            <field name="name">Chemical Technicians</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_148_type" model="occupation.names">
+            <field name="name">Chemistry Professor</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_149_type" model="occupation.names">
+            <field name="name">Chief Financial Officer</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_150_type" model="occupation.names">
+            <field name="name">Child Care Center Administrator</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_151_type" model="occupation.names">
+            <field name="name">Child Care Worker</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_152_type" model="occupation.names">
+            <field name="name">Child Life Specialist</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_153_type" model="occupation.names">
+            <field name="name">Child Support Investigator</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_154_type" model="occupation.names">
+            <field name="name">Child Support Services Worker</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_155_type" model="occupation.names">
+            <field name="name">City Planning Aide</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_156_type" model="occupation.names">
+            <field name="name">Civil Drafter</field>
+            <field name="risk">87</field>
+        </record>
+        <record id="occupation_157_type" model="occupation.names">
+            <field name="name">Civil Engineer</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_158_type" model="occupation.names">
+            <field name="name">Civil Engineering Technician</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_159_type" model="occupation.names">
+            <field name="name">Clergy Member (Religious Leader)</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_160_type" model="occupation.names">
+            <field name="name">Clinical Dietitian</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_161_type" model="occupation.names">
+            <field name="name">Clinical Psychologist</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_162_type" model="occupation.names">
+            <field name="name">Clinical Sociologist</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_163_type" model="occupation.names">
+            <field name="name">Coatroom and Dressing Room Attendants</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_164_type" model="occupation.names">
+            <field name="name">College/University Professor</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_165_type" model="occupation.names">
+            <field name="name">Commercial Designer</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_166_type" model="occupation.names">
+            <field name="name">Commercial Diver</field>
+            <field name="risk">37</field>
+        </record>
+        <record id="occupation_167_type" model="occupation.names">
+            <field name="name">Commercial Fisherman</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_168_type" model="occupation.names">
+            <field name="name">Communication Equipment Mechanic</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_169_type" model="occupation.names">
+            <field name="name">Communications Professor</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_170_type" model="occupation.names">
+            <field name="name">Community Health Nurse</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_171_type" model="occupation.names">
+            <field name="name">Community Organization Worker</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_172_type" model="occupation.names">
+            <field name="name">Community Welfare Worker</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_173_type" model="occupation.names">
+            <field name="name">Compensation Administrator</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_174_type" model="occupation.names">
+            <field name="name">Compensation Specialist</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_175_type" model="occupation.names">
+            <field name="name">Compliance Officer</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_176_type" model="occupation.names">
+            <field name="name">Computer Aided Design (CAD) Technician</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_177_type" model="occupation.names">
+            <field name="name">Computer and Information Scientists, Research</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_178_type" model="occupation.names">
+            <field name="name">Computer and Information Systems Managers</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_179_type" model="occupation.names">
+            <field name="name">Computer Applications Engineer</field>
+            <field name="risk">95</field>
+        </record>
+        <record id="occupation_180_type" model="occupation.names">
+            <field name="name">Computer Controlled Machine Tool Operators</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_181_type" model="occupation.names">
+            <field name="name">Computer Customer Support Specialist</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_182_type" model="occupation.names">
+            <field name="name">Computer Hardware Technician</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_183_type" model="occupation.names">
+            <field name="name">Computer Operators</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_184_type" model="occupation.names">
+            <field name="name">Computer Programmer</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_185_type" model="occupation.names">
+            <field name="name">Computer Science Professor</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_186_type" model="occupation.names">
+            <field name="name">Computer Security Specialist</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_187_type" model="occupation.names">
+            <field name="name">Computer Software Engineers</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_188_type" model="occupation.names">
+            <field name="name">Computer Software Technician</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_189_type" model="occupation.names">
+            <field name="name">Computer Systems Engineer</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_190_type" model="occupation.names">
+            <field name="name">Congressional Aide</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_191_type" model="occupation.names">
+            <field name="name">Conservation Scientist</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_192_type" model="occupation.names">
+            <field name="name">Construction Driller</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_193_type" model="occupation.names">
+            <field name="name">Construction Laborer</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_194_type" model="occupation.names">
+            <field name="name">Construction Manager</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_195_type" model="occupation.names">
+            <field name="name">Construction Trades Supervisor</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_196_type" model="occupation.names">
+            <field name="name">Contract Administrator</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_197_type" model="occupation.names">
+            <field name="name">Contract Specialist</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_198_type" model="occupation.names">
+            <field name="name">Control Center Specialist (Military)</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_199_type" model="occupation.names">
+            <field name="name">Controller (Finance)</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_200_type" model="occupation.names">
+            <field name="name">Cook (Cafeteria)</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_201_type" model="occupation.names">
+            <field name="name">Cook (Fast Food)</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_202_type" model="occupation.names">
+            <field name="name">Cook (Private Household)</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_203_type" model="occupation.names">
+            <field name="name">Cook (Restaurant)</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_204_type" model="occupation.names">
+            <field name="name">Cook (Short Order)</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_205_type" model="occupation.names">
+            <field name="name">Copy Writer</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_206_type" model="occupation.names">
+            <field name="name">Corporation Lawyer</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_207_type" model="occupation.names">
+            <field name="name">Correction Officer</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_208_type" model="occupation.names">
+            <field name="name">Correspondence Clerk</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_209_type" model="occupation.names">
+            <field name="name">Cosmetologist (Hair Stylist)</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_210_type" model="occupation.names">
+            <field name="name">Cost Accountant</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_211_type" model="occupation.names">
+            <field name="name">Cost Analysis Engineer</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_212_type" model="occupation.names">
+            <field name="name">Cost Estimator</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_213_type" model="occupation.names">
+            <field name="name">Costume Attendant</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_214_type" model="occupation.names">
+            <field name="name">Counseling Psychologist</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_215_type" model="occupation.names">
+            <field name="name">Counter and Rental Clerks</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_216_type" model="occupation.names">
+            <field name="name">County or City Auditor</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_217_type" model="occupation.names">
+            <field name="name">Couriers and Messengers</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_218_type" model="occupation.names">
+            <field name="name">Court Administrator</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_219_type" model="occupation.names">
+            <field name="name">Court Clerk</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_220_type" model="occupation.names">
+            <field name="name">Court Reporter</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_221_type" model="occupation.names">
+            <field name="name">Craft Artist</field>
+            <field name="risk">27</field>
+        </record>
+        <record id="occupation_222_type" model="occupation.names">
+            <field name="name">Crane Operator</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_223_type" model="occupation.names">
+            <field name="name">Credit Adjuster</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_224_type" model="occupation.names">
+            <field name="name">Credit Analyst</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_225_type" model="occupation.names">
+            <field name="name">Credit Reporter</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_226_type" model="occupation.names">
+            <field name="name">Criminal Investigator (Detective)</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_227_type" model="occupation.names">
+            <field name="name">Criminal Justice Professor</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_228_type" model="occupation.names">
+            <field name="name">Criminal Lawyer</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_229_type" model="occupation.names">
+            <field name="name">Crop Workers Supervisor</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_230_type" model="occupation.names">
+            <field name="name">Crossing Guard</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_231_type" model="occupation.names">
+            <field name="name">Custom Tailor</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_232_type" model="occupation.names">
+            <field name="name">Customer Service Representative (Utilities)</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_233_type" model="occupation.names">
+            <field name="name">Customer Service Supervisor</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_234_type" model="occupation.names">
+            <field name="name">Customs Inspector</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_235_type" model="occupation.names">
+            <field name="name">Cutting Machine Operators</field>
+            <field name="risk">95</field>
+        </record>
+        <record id="occupation_236_type" model="occupation.names">
+            <field name="name">Dairy Technologist</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_237_type" model="occupation.names">
+            <field name="name">Database Administrator</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_238_type" model="occupation.names">
+            <field name="name">Deaf Students Teacher</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_239_type" model="occupation.names">
+            <field name="name">Delivery Driver</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_240_type" model="occupation.names">
+            <field name="name">Demonstrators and Product Promoters</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_241_type" model="occupation.names">
+            <field name="name">Dental / Orthodontic Office Administrator</field>
+            <field name="risk">40</field>
+        </record>
+        <record id="occupation_242_type" model="occupation.names">
+            <field name="name">Dental Assistant</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_243_type" model="occupation.names">
+            <field name="name">Dental Hygienist</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_244_type" model="occupation.names">
+            <field name="name">Dental Laboratory Technician</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_245_type" model="occupation.names">
+            <field name="name">Dentist (MD)</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_246_type" model="occupation.names">
+            <field name="name">Dermatologist (MD)</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_247_type" model="occupation.names">
+            <field name="name">Desktop Publishing Specialist</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_248_type" model="occupation.names">
+            <field name="name">Developmental Psychologist</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_249_type" model="occupation.names">
+            <field name="name">Die Cutter Operator</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_250_type" model="occupation.names">
+            <field name="name">Dietetic Technician</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_251_type" model="occupation.names">
+            <field name="name">Dietitian and Nutritionist</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_252_type" model="occupation.names">
+            <field name="name">Directory Assistance Operator</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_253_type" model="occupation.names">
+            <field name="name">Disabled Students Teacher</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_254_type" model="occupation.names">
+            <field name="name">Disk Jockey</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_255_type" model="occupation.names">
+            <field name="name">Dispatcher (Safety Vehicles)</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_256_type" model="occupation.names">
+            <field name="name">Door To Door Salesmen</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_257_type" model="occupation.names">
+            <field name="name">Dry Wall Installer</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_258_type" model="occupation.names">
+            <field name="name">Economics Professor</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_259_type" model="occupation.names">
+            <field name="name">Editorial Writer, Newspapers &#38; Magazines</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_260_type" model="occupation.names">
+            <field name="name">Education and Training Administrator</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_261_type" model="occupation.names">
+            <field name="name">Education Professor</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_262_type" model="occupation.names">
+            <field name="name">Educational Administrator</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_263_type" model="occupation.names">
+            <field name="name">Educational Psychologist</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_264_type" model="occupation.names">
+            <field name="name">Educational Resource Coordinator</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_265_type" model="occupation.names">
+            <field name="name">Educational Therapist</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_266_type" model="occupation.names">
+            <field name="name">EEG Technician/Technologist</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_267_type" model="occupation.names">
+            <field name="name">Electric Meter Installer</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_268_type" model="occupation.names">
+            <field name="name">Electric Motor Mechanic</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_269_type" model="occupation.names">
+            <field name="name">Electrical and Electronic Inspector</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_270_type" model="occupation.names">
+            <field name="name">Electrical Drafter</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_271_type" model="occupation.names">
+            <field name="name">Electrical Engineers</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_272_type" model="occupation.names">
+            <field name="name">Electrical Parts Reconditioner</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_273_type" model="occupation.names">
+            <field name="name">Electrical Technician</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_274_type" model="occupation.names">
+            <field name="name">Electro-Mechanical Technicians</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_275_type" model="occupation.names">
+            <field name="name">Electromechanical Equipment Assembler</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_276_type" model="occupation.names">
+            <field name="name">Electronic Drafter</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_277_type" model="occupation.names">
+            <field name="name">Electronics Engineer</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_278_type" model="occupation.names">
+            <field name="name">Electronics Technician</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_279_type" model="occupation.names">
+            <field name="name">Elementary School Administrator</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_280_type" model="occupation.names">
+            <field name="name">Elementary School Teacher</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_281_type" model="occupation.names">
+            <field name="name">Elevator Mechanic</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_282_type" model="occupation.names">
+            <field name="name">Emergency Management Specialist</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_283_type" model="occupation.names">
+            <field name="name">Emergency Medical Technician</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_284_type" model="occupation.names">
+            <field name="name">Employee Benefits Analyst</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_285_type" model="occupation.names">
+            <field name="name">Employee Training Instructor</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_286_type" model="occupation.names">
+            <field name="name">Employment Administrator</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_287_type" model="occupation.names">
+            <field name="name">Employment and Placement Specialist</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_288_type" model="occupation.names">
+            <field name="name">Employment Interviewer</field>
+            <field name="risk">94</field>
+        </record>
+        <record id="occupation_289_type" model="occupation.names">
+            <field name="name">Engine and Machine Assemblers</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_290_type" model="occupation.names">
+            <field name="name">Engineering Managers</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_291_type" model="occupation.names">
+            <field name="name">Engineering Professor</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_292_type" model="occupation.names">
+            <field name="name">English Language and Literature Professor</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_293_type" model="occupation.names">
+            <field name="name">Environmental Compliance Inspector</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_294_type" model="occupation.names">
+            <field name="name">Environmental Disease Analyst</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_295_type" model="occupation.names">
+            <field name="name">Environmental Engineer</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_296_type" model="occupation.names">
+            <field name="name">Environmental Planner</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_297_type" model="occupation.names">
+            <field name="name">Environmental Research Analyst</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_298_type" model="occupation.names">
+            <field name="name">Environmental Science Technician</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_299_type" model="occupation.names">
+            <field name="name">Environmental Science Professsor</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_300_type" model="occupation.names">
+            <field name="name">Environmental Technician</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_301_type" model="occupation.names">
+            <field name="name">Equal Opportunity Representative</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_302_type" model="occupation.names">
+            <field name="name">Etchers and Engravers</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_303_type" model="occupation.names">
+            <field name="name">Excavating Machine Operator</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_304_type" model="occupation.names">
+            <field name="name">Excavating Supervisor</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_305_type" model="occupation.names">
+            <field name="name">Executive Secretary</field>
+            <field name="risk">40</field>
+        </record>
+        <record id="occupation_306_type" model="occupation.names">
+            <field name="name">Exercise Physiologist</field>
+            <field name="risk">37</field>
+        </record>
+        <record id="occupation_307_type" model="occupation.names">
+            <field name="name">Exhibit Artist</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_308_type" model="occupation.names">
+            <field name="name">Exhibit Designer</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_309_type" model="occupation.names">
+            <field name="name">Experimental Psychologist</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_310_type" model="occupation.names">
+            <field name="name">Explosives Worker</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_311_type" model="occupation.names">
+            <field name="name">Export Agent</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_312_type" model="occupation.names">
+            <field name="name">Fabric and Apparel Patternmakers</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_313_type" model="occupation.names">
+            <field name="name">Facilities Planner</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_314_type" model="occupation.names">
+            <field name="name">Factory Layout Engineer</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_315_type" model="occupation.names">
+            <field name="name">Family Caseworker</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_316_type" model="occupation.names">
+            <field name="name">Family Practitioner (MD)</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_317_type" model="occupation.names">
+            <field name="name">Farm Equipment Mechanic</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_318_type" model="occupation.names">
+            <field name="name">Farm Hand</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_319_type" model="occupation.names">
+            <field name="name">Farm Labor Contractor</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_320_type" model="occupation.names">
+            <field name="name">Farm Manager</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_321_type" model="occupation.names">
+            <field name="name">Farm Products Purchasing Agent</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_322_type" model="occupation.names">
+            <field name="name">Farmers and Ranchers</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_323_type" model="occupation.names">
+            <field name="name">Fashion Artist</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_324_type" model="occupation.names">
+            <field name="name">Fashion Coordinator</field>
+            <field name="risk">40</field>
+        </record>
+        <record id="occupation_325_type" model="occupation.names">
+            <field name="name">Fashion Designer</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_326_type" model="occupation.names">
+            <field name="name">Fashion Model</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_327_type" model="occupation.names">
+            <field name="name">Fence Installer</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_328_type" model="occupation.names">
+            <field name="name">Field Contractor</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_329_type" model="occupation.names">
+            <field name="name">Field Health Officer</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_330_type" model="occupation.names">
+            <field name="name">File Clerk</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_331_type" model="occupation.names">
+            <field name="name">Film Editor</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_332_type" model="occupation.names">
+            <field name="name">Film Laboratory Technician</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_333_type" model="occupation.names">
+            <field name="name">Finance Manager</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_334_type" model="occupation.names">
+            <field name="name">Financial Aid Counselor</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_335_type" model="occupation.names">
+            <field name="name">Financial Analyst</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_336_type" model="occupation.names">
+            <field name="name">Financial Examiner</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_337_type" model="occupation.names">
+            <field name="name">Financial Planner</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_338_type" model="occupation.names">
+            <field name="name">Financial Services Sales Agent</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_339_type" model="occupation.names">
+            <field name="name">Fine Artist</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_340_type" model="occupation.names">
+            <field name="name">Fire Inspector</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_341_type" model="occupation.names">
+            <field name="name">Fire Investigator</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_342_type" model="occupation.names">
+            <field name="name">Fire Prevention Engineer</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_343_type" model="occupation.names">
+            <field name="name">Fire Protection Engineer</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_344_type" model="occupation.names">
+            <field name="name">Fire Protection Engineering Technician</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_345_type" model="occupation.names">
+            <field name="name">Fish &#38; Game Warden</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_346_type" model="occupation.names">
+            <field name="name">Fish Hatchery Specialist</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_347_type" model="occupation.names">
+            <field name="name">Fishery Worker Supervisor</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_348_type" model="occupation.names">
+            <field name="name">Fitness Trainer</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_349_type" model="occupation.names">
+            <field name="name">Flight Engineers</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_350_type" model="occupation.names">
+            <field name="name">Floral Designer</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_351_type" model="occupation.names">
+            <field name="name">Food &#38; Drug Inspector</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_352_type" model="occupation.names">
+            <field name="name">Food Batchmaker</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_353_type" model="occupation.names">
+            <field name="name">Food Preparation Worker</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_354_type" model="occupation.names">
+            <field name="name">Food Science Technicians</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_355_type" model="occupation.names">
+            <field name="name">Food Technologist</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_356_type" model="occupation.names">
+            <field name="name">Foreign Exchange Trader</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_357_type" model="occupation.names">
+            <field name="name">Foreign Language Interpreter</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_358_type" model="occupation.names">
+            <field name="name">Foreign Language Teacher</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_359_type" model="occupation.names">
+            <field name="name">Foreign Language Translator</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_360_type" model="occupation.names">
+            <field name="name">Foreign Service Officer</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_361_type" model="occupation.names">
+            <field name="name">Foreign Service Peacekeeping Specialist</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_362_type" model="occupation.names">
+            <field name="name">Foreign Student Adviser</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_363_type" model="occupation.names">
+            <field name="name">Forensic Science Technicians</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_364_type" model="occupation.names">
+            <field name="name">Forensics Psychologist</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_365_type" model="occupation.names">
+            <field name="name">Forest and Conservation Technician</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_366_type" model="occupation.names">
+            <field name="name">Forest Engineer</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_367_type" model="occupation.names">
+            <field name="name">Forest Fire Prevention Supervisor</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_368_type" model="occupation.names">
+            <field name="name">Forest Fire Inspector</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_369_type" model="occupation.names">
+            <field name="name">Forestry and Conservation Professor</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_370_type" model="occupation.names">
+            <field name="name">Forging Machine Operator</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_371_type" model="occupation.names">
+            <field name="name">Forklift and Industrial Truck Operators</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_372_type" model="occupation.names">
+            <field name="name">Fraud Investigator</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_373_type" model="occupation.names">
+            <field name="name">Freight and Stock Handler</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_374_type" model="occupation.names">
+            <field name="name">Fund Raiser</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_375_type" model="occupation.names">
+            <field name="name">Funds Development Administrator</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_376_type" model="occupation.names">
+            <field name="name">Funeral Attendant</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_377_type" model="occupation.names">
+            <field name="name">Funeral Director</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_378_type" model="occupation.names">
+            <field name="name">Furniture Designer</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_379_type" model="occupation.names">
+            <field name="name">Furniture Finishers</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_380_type" model="occupation.names">
+            <field name="name">Game Runner</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_381_type" model="occupation.names">
+            <field name="name">Gas Plant Operator</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_382_type" model="occupation.names">
+            <field name="name">General and Operations Managers</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_383_type" model="occupation.names">
+            <field name="name">General Farmworkers</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_384_type" model="occupation.names">
+            <field name="name">General Internists (MD)</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_385_type" model="occupation.names">
+            <field name="name">Geography Professor</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_386_type" model="occupation.names">
+            <field name="name">Geological Data Technicians</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_387_type" model="occupation.names">
+            <field name="name">Geological Technician (Drafter)</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_388_type" model="occupation.names">
+            <field name="name">Glass Blower</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_389_type" model="occupation.names">
+            <field name="name">Gluing Machine Operators</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_390_type" model="occupation.names">
+            <field name="name">Golf Course Superintendent</field>
+            <field name="risk">94</field>
+        </record>
+        <record id="occupation_391_type" model="occupation.names">
+            <field name="name">Government Budget Analyst</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_392_type" model="occupation.names">
+            <field name="name">Government Property Inspectors</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_393_type" model="occupation.names">
+            <field name="name">Government Service Executives</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_394_type" model="occupation.names">
+            <field name="name">Graduate Teaching Assistant</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_395_type" model="occupation.names">
+            <field name="name">Graphic Designer</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_396_type" model="occupation.names">
+            <field name="name">Greenhouse and Nursery Manager</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_397_type" model="occupation.names">
+            <field name="name">Gynecologist (MD)</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_398_type" model="occupation.names">
+            <field name="name">Hand and Portable Tool Mechanic</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_399_type" model="occupation.names">
+            <field name="name">Hand Sewer</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_400_type" model="occupation.names">
+            <field name="name">Harbor Master</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_401_type" model="occupation.names">
+            <field name="name">Harbor, Lake &#38; Waterways Police</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_402_type" model="occupation.names">
+            <field name="name">Hardwood Floor Finisher</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_403_type" model="occupation.names">
+            <field name="name">Hazardous Materials Removal Worker</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_404_type" model="occupation.names">
+            <field name="name">Hazardous Waste Management Analyst</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_405_type" model="occupation.names">
+            <field name="name">Health Care Facilities Inspector</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_406_type" model="occupation.names">
+            <field name="name">Health Case Manager</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_407_type" model="occupation.names">
+            <field name="name">Health Educators</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_408_type" model="occupation.names">
+            <field name="name">Health Psychologist</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_409_type" model="occupation.names">
+            <field name="name">Hearing Officer</field>
+            <field name="risk">59</field>
+        </record>
+        <record id="occupation_410_type" model="occupation.names">
+            <field name="name">Heating, A/C, Refrigeration Technician</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_411_type" model="occupation.names">
+            <field name="name">Heavy Equipment Mechanic</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_412_type" model="occupation.names">
+            <field name="name">High School Administrator</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_413_type" model="occupation.names">
+            <field name="name">High School Guidance Counselor</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_414_type" model="occupation.names">
+            <field name="name">High School Teacher</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_415_type" model="occupation.names">
+            <field name="name">Highway Maintenance Worker</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_416_type" model="occupation.names">
+            <field name="name">Highway Patrol Pilot</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_417_type" model="occupation.names">
+            <field name="name">Historic Site Administrator</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_418_type" model="occupation.names">
+            <field name="name">Historical Archivist</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_419_type" model="occupation.names">
+            <field name="name">History Professor</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_420_type" model="occupation.names">
+            <field name="name">Home Appliance Installer</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_421_type" model="occupation.names">
+            <field name="name">Home Appliance Repairer</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_422_type" model="occupation.names">
+            <field name="name">Home Economics Teacher</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_423_type" model="occupation.names">
+            <field name="name">Home Economist</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_424_type" model="occupation.names">
+            <field name="name">Home Entertainment System Installer</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_425_type" model="occupation.names">
+            <field name="name">Home Health Aide</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_426_type" model="occupation.names">
+            <field name="name">Home Health Technician</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_427_type" model="occupation.names">
+            <field name="name">Horticultural Worker Supervisor</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_428_type" model="occupation.names">
+            <field name="name">Horticulture Therapist</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_429_type" model="occupation.names">
+            <field name="name">Horticulturist (Vineyard)</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_430_type" model="occupation.names">
+            <field name="name">Hospital Administrator</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_431_type" model="occupation.names">
+            <field name="name">Hospital Nurse</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_432_type" model="occupation.names">
+            <field name="name">Hosts and Hostesses</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_433_type" model="occupation.names">
+            <field name="name">Hotel and Motel Desk Clerks</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_434_type" model="occupation.names">
+            <field name="name">Hotel Convention/Events Coordinator</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_435_type" model="occupation.names">
+            <field name="name">Hotel Manager</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_436_type" model="occupation.names">
+            <field name="name">Housekeeping Supervisors</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_437_type" model="occupation.names">
+            <field name="name">Human Factors Psychologist</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_438_type" model="occupation.names">
+            <field name="name">Human Resources Management Advisor</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_439_type" model="occupation.names">
+            <field name="name">Human Resources Management Consultant</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_440_type" model="occupation.names">
+            <field name="name">Hydraulic Engineer</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_441_type" model="occupation.names">
+            <field name="name">Immigration Inspector</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_442_type" model="occupation.names">
+            <field name="name">Industrial Air Pollution Analyst</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_443_type" model="occupation.names">
+            <field name="name">Industrial Arts Teacher</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_444_type" model="occupation.names">
+            <field name="name">Industrial Designer</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_445_type" model="occupation.names">
+            <field name="name">Industrial Engineer</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_446_type" model="occupation.names">
+            <field name="name">Industrial Engineering Technician</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_447_type" model="occupation.names">
+            <field name="name">Industrial Health Engineer</field>
+            <field name="risk">59</field>
+        </record>
+        <record id="occupation_448_type" model="occupation.names">
+            <field name="name">Industrial Hygienist</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_449_type" model="occupation.names">
+            <field name="name">Industrial Machinery Mechanics</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_450_type" model="occupation.names">
+            <field name="name">Industrial Relations Analyst</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_451_type" model="occupation.names">
+            <field name="name">Industrial Relations Specialist</field>
+            <field name="risk">94</field>
+        </record>
+        <record id="occupation_452_type" model="occupation.names">
+            <field name="name">Industrial Therapist</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_453_type" model="occupation.names">
+            <field name="name">Industrial Waste Inspector</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_454_type" model="occupation.names">
+            <field name="name">Industrial-Organizational Psychologist</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_455_type" model="occupation.names">
+            <field name="name">Infantry Officers</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_456_type" model="occupation.names">
+            <field name="name">Instructional Coordinators</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_457_type" model="occupation.names">
+            <field name="name">Instructor, Police-Canine Services</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_458_type" model="occupation.names">
+            <field name="name">Instrument Technician</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_459_type" model="occupation.names">
+            <field name="name">Insulation Installer</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_460_type" model="occupation.names">
+            <field name="name">Insurance Adjuster</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_461_type" model="occupation.names">
+            <field name="name">Insurance Agent</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_462_type" model="occupation.names">
+            <field name="name">Insurance Appraiser (Auto Damage)</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_463_type" model="occupation.names">
+            <field name="name">Insurance Claim Examiner</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_464_type" model="occupation.names">
+            <field name="name">Insurance Claims Adjuster</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_465_type" model="occupation.names">
+            <field name="name">Insurance Claims Clerks</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_466_type" model="occupation.names">
+            <field name="name">Insurance Estate Planner</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_467_type" model="occupation.names">
+            <field name="name">Insurance Lawyer</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_468_type" model="occupation.names">
+            <field name="name">Insurance Policy Processing Clerk</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_469_type" model="occupation.names">
+            <field name="name">Insurance Underwriter</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_470_type" model="occupation.names">
+            <field name="name">Intelligence Specialist (Government)</field>
+            <field name="risk">37</field>
+        </record>
+        <record id="occupation_471_type" model="occupation.names">
+            <field name="name">Interior Designer</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_472_type" model="occupation.names">
+            <field name="name">Internal Auditor</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_473_type" model="occupation.names">
+            <field name="name">Interpreter for the Hearing Impaired</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_474_type" model="occupation.names">
+            <field name="name">Irradiated-Fuel Handlers</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_475_type" model="occupation.names">
+            <field name="name">Irrigation Engineer</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_476_type" model="occupation.names">
+            <field name="name">IT Administrator (Information Technology)</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_477_type" model="occupation.names">
+            <field name="name">Janitorial Supervisors</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_478_type" model="occupation.names">
+            <field name="name">Job Analyst</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_479_type" model="occupation.names">
+            <field name="name">Job Development Specialist</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_480_type" model="occupation.names">
+            <field name="name">Job Printer (Graphic Arts)</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_481_type" model="occupation.names">
+            <field name="name">Kindergarten Teacher</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_482_type" model="occupation.names">
+            <field name="name">Labor Relations Advisor</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_483_type" model="occupation.names">
+            <field name="name">Laboratory Tester</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_484_type" model="occupation.names">
+            <field name="name">Land Surveyor</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_485_type" model="occupation.names">
+            <field name="name">Landscape Architect</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_486_type" model="occupation.names">
+            <field name="name">Landscape Contractor</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_487_type" model="occupation.names">
+            <field name="name">Lathe Operator</field>
+            <field name="risk">27</field>
+        </record>
+        <record id="occupation_488_type" model="occupation.names">
+            <field name="name">Law Clerks</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_489_type" model="occupation.names">
+            <field name="name">Law Professor</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_490_type" model="occupation.names">
+            <field name="name">Legal Assistant</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_491_type" model="occupation.names">
+            <field name="name">Legal Secretary</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_492_type" model="occupation.names">
+            <field name="name">Legislative Assistant</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_493_type" model="occupation.names">
+            <field name="name">Library Assistant</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_494_type" model="occupation.names">
+            <field name="name">Library Consultant</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_495_type" model="occupation.names">
+            <field name="name">Library Science Professor</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_496_type" model="occupation.names">
+            <field name="name">Library Technician</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_497_type" model="occupation.names">
+            <field name="name">License Clerk</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_498_type" model="occupation.names">
+            <field name="name">Licensed Practical Nurse (LPN)</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_499_type" model="occupation.names">
+            <field name="name">Livestock Commission Agent</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_500_type" model="occupation.names">
+            <field name="name">Loan Counselor</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_501_type" model="occupation.names">
+            <field name="name">Loan Interviewers and Clerks</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_502_type" model="occupation.names">
+            <field name="name">Loan Officer</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_503_type" model="occupation.names">
+            <field name="name">Locomotive Engineers</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_504_type" model="occupation.names">
+            <field name="name">Log Graders and Scalers</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_505_type" model="occupation.names">
+            <field name="name">Logging Tractor Operator</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_506_type" model="occupation.names">
+            <field name="name">Logging Worker Supervisor</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_507_type" model="occupation.names">
+            <field name="name">Machine Feeders and Offbearers</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_508_type" model="occupation.names">
+            <field name="name">Mail Clerk</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_509_type" model="occupation.names">
+            <field name="name">Mail Machine Operators</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_510_type" model="occupation.names">
+            <field name="name">Maintenance Supervisor</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_511_type" model="occupation.names">
+            <field name="name">Makeup Artists - Theatrical</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_512_type" model="occupation.names">
+            <field name="name">Management Consultant (Analyst)</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_513_type" model="occupation.names">
+            <field name="name">Manicurists and Pedicurists</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_514_type" model="occupation.names">
+            <field name="name">Manual Arts Therapist</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_515_type" model="occupation.names">
+            <field name="name">Mapping Technician</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_516_type" model="occupation.names">
+            <field name="name">Marina Boat Charter Administrator</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_517_type" model="occupation.names">
+            <field name="name">Marine and Aquatic Biologist</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_518_type" model="occupation.names">
+            <field name="name">Marine Architect</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_519_type" model="occupation.names">
+            <field name="name">Marine Cargo Surveyor</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_520_type" model="occupation.names">
+            <field name="name">Marine Drafter</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_521_type" model="occupation.names">
+            <field name="name">Marine Engineer</field>
+            <field name="risk">87</field>
+        </record>
+        <record id="occupation_522_type" model="occupation.names">
+            <field name="name">Marine Surveyor</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_523_type" model="occupation.names">
+            <field name="name">Marine/Port Engineer</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_524_type" model="occupation.names">
+            <field name="name">Market Research Analyst</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_525_type" model="occupation.names">
+            <field name="name">Marketing Managers</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_526_type" model="occupation.names">
+            <field name="name">Marking Clerk</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_527_type" model="occupation.names">
+            <field name="name">Marriage and Family Therapists</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_528_type" model="occupation.names">
+            <field name="name">Massage Therapist</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_529_type" model="occupation.names">
+            <field name="name">Materials Engineer</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_530_type" model="occupation.names">
+            <field name="name">Materials Inspector</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_531_type" model="occupation.names">
+            <field name="name">Materials Scientist</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_532_type" model="occupation.names">
+            <field name="name">Math Professor</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_533_type" model="occupation.names">
+            <field name="name">Mathematical Technician</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_534_type" model="occupation.names">
+            <field name="name">Meat Packers</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_535_type" model="occupation.names">
+            <field name="name">Meat, Poultry, and Fish Trimmers</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_536_type" model="occupation.names">
+            <field name="name">Mechanical Drafter</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_537_type" model="occupation.names">
+            <field name="name">Mechanical Engineer</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_538_type" model="occupation.names">
+            <field name="name">Mechanical Engineering Technician</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_539_type" model="occupation.names">
+            <field name="name">Mechanical Inspector</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_540_type" model="occupation.names">
+            <field name="name">Medical Administrative Assistant</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_541_type" model="occupation.names">
+            <field name="name">Medical and Public Health Social Workers</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_542_type" model="occupation.names">
+            <field name="name">Medical and Scientific Illustrator</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_543_type" model="occupation.names">
+            <field name="name">Medical Appliance Technician</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_544_type" model="occupation.names">
+            <field name="name">Medical Assistant</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_545_type" model="occupation.names">
+            <field name="name">Medical Equipment Preparer</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_546_type" model="occupation.names">
+            <field name="name">Medical Examiner/Coroner</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_547_type" model="occupation.names">
+            <field name="name">Medical Insurance Claims Analyst</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_548_type" model="occupation.names">
+            <field name="name">Medical Laboratory Technician</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_549_type" model="occupation.names">
+            <field name="name">Medical Photographer</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_550_type" model="occupation.names">
+            <field name="name">Medical Records Administrator</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_551_type" model="occupation.names">
+            <field name="name">Medical Records Technician</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_552_type" model="occupation.names">
+            <field name="name">Medical Secretary</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_553_type" model="occupation.names">
+            <field name="name">Medical Technologist</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_554_type" model="occupation.names">
+            <field name="name">Medical Transcriptionist</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_555_type" model="occupation.names">
+            <field name="name">Mental Health Counselor</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_556_type" model="occupation.names">
+            <field name="name">Mentally Retarded Students Teacher</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_557_type" model="occupation.names">
+            <field name="name">Merchandise Displayer</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_558_type" model="occupation.names">
+            <field name="name">Metal Casting Machine Operator</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_559_type" model="occupation.names">
+            <field name="name">Metal Fabricator</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_560_type" model="occupation.names">
+            <field name="name">Meter Mechanic</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_561_type" model="occupation.names">
+            <field name="name">Middle School Administrator</field>
+            <field name="risk">59</field>
+        </record>
+        <record id="occupation_562_type" model="occupation.names">
+            <field name="name">Middle School Guidance Counselor</field>
+            <field name="risk">40</field>
+        </record>
+        <record id="occupation_563_type" model="occupation.names">
+            <field name="name">Middle School Teacher</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_564_type" model="occupation.names">
+            <field name="name">Military Analyst</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_565_type" model="occupation.names">
+            <field name="name">Military Officer</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_566_type" model="occupation.names">
+            <field name="name">Military-Enlisted Personnel</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_567_type" model="occupation.names">
+            <field name="name">Mill Worker</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_568_type" model="occupation.names">
+            <field name="name">Mine Cutting Machine Operator</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_569_type" model="occupation.names">
+            <field name="name">Mine Inspector</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_570_type" model="occupation.names">
+            <field name="name">Mining Engineer</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_571_type" model="occupation.names">
+            <field name="name">Mining Machine Operator</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_572_type" model="occupation.names">
+            <field name="name">Mining Shovel Machine Operator</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_573_type" model="occupation.names">
+            <field name="name">Missing Person Investigator</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_574_type" model="occupation.names">
+            <field name="name">Missionary Worker (Foreign Country)</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_575_type" model="occupation.names">
+            <field name="name">Model Maker</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_576_type" model="occupation.names">
+            <field name="name">Model Makers, Metal and Plastic</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_577_type" model="occupation.names">
+            <field name="name">Motion Picture Director</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_578_type" model="occupation.names">
+            <field name="name">Motion Picture Projectionist</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_579_type" model="occupation.names">
+            <field name="name">Motor Vehicle Inspector</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_580_type" model="occupation.names">
+            <field name="name">Motorboat Mechanic</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_581_type" model="occupation.names">
+            <field name="name">Motorcycle Mechanic</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_582_type" model="occupation.names">
+            <field name="name">Municipal Fire Fighting Supervisor</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_583_type" model="occupation.names">
+            <field name="name">Museum Curator</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_584_type" model="occupation.names">
+            <field name="name">Museum Technicians and Conservators</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_585_type" model="occupation.names">
+            <field name="name">Music Arrangers and Orchestrators</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_586_type" model="occupation.names">
+            <field name="name">Music Director</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_587_type" model="occupation.names">
+            <field name="name">Music Teacher</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_588_type" model="occupation.names">
+            <field name="name">Music Therapist</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_589_type" model="occupation.names">
+            <field name="name">Musical Instrument Tuner</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_590_type" model="occupation.names">
+            <field name="name">Narcotics Investigator (Government)</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_591_type" model="occupation.names">
+            <field name="name">New Accounts Clerk (Banking)</field>
+            <field name="risk">94</field>
+        </record>
+        <record id="occupation_592_type" model="occupation.names">
+            <field name="name">Newspaper Editor</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_593_type" model="occupation.names">
+            <field name="name">Newspaper/Magazines Writer</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_594_type" model="occupation.names">
+            <field name="name">Non-Retail Sales Supervisor</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_595_type" model="occupation.names">
+            <field name="name">Nuclear Engineer</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_596_type" model="occupation.names">
+            <field name="name">Nuclear Equipment Operation Technician</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_597_type" model="occupation.names">
+            <field name="name">Nuclear Fuels Research Engineer</field>
+            <field name="risk">87</field>
+        </record>
+        <record id="occupation_598_type" model="occupation.names">
+            <field name="name">Nuclear Medicine Technologist</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_599_type" model="occupation.names">
+            <field name="name">Nuclear Monitoring Technician</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_600_type" model="occupation.names">
+            <field name="name">Nuclear Power Reactor Operator</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_601_type" model="occupation.names">
+            <field name="name">Nuclear Technicians</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_602_type" model="occupation.names">
+            <field name="name">Numerical Tool Programmer</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_603_type" model="occupation.names">
+            <field name="name">Nurse Practitioner</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_604_type" model="occupation.names">
+            <field name="name">Nurse's Aide</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_605_type" model="occupation.names">
+            <field name="name">Nursery Workers</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_606_type" model="occupation.names">
+            <field name="name">Nursing Professor</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_607_type" model="occupation.names">
+            <field name="name">Obstetrician (MD)</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_608_type" model="occupation.names">
+            <field name="name">Occupational Analyst</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_609_type" model="occupation.names">
+            <field name="name">Occupational Physician (MD)</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_610_type" model="occupation.names">
+            <field name="name">Occupational Safety &#38; Health Inspector</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_611_type" model="occupation.names">
+            <field name="name">Occupational Therapist</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_612_type" model="occupation.names">
+            <field name="name">Occupational Therapy Assistant</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_613_type" model="occupation.names">
+            <field name="name">Oceanographic Assistant</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_614_type" model="occupation.names">
+            <field name="name">Office Clerk</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_615_type" model="occupation.names">
+            <field name="name">Office Machine Mechanic</field>
+            <field name="risk">93</field>
+        </record>
+        <record id="occupation_616_type" model="occupation.names">
+            <field name="name">Office Supervisor</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_617_type" model="occupation.names">
+            <field name="name">Offset Press Operators</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_618_type" model="occupation.names">
+            <field name="name">Operating Engineers</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_619_type" model="occupation.names">
+            <field name="name">Operations Management Analyst</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_620_type" model="occupation.names">
+            <field name="name">Ophthalmic Laboratory Technician</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_621_type" model="occupation.names">
+            <field name="name">Ophthalmologist (MD)</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_622_type" model="occupation.names">
+            <field name="name">Oral and Maxillofacial Surgeons</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_623_type" model="occupation.names">
+            <field name="name">Order Clerk</field>
+            <field name="risk">70</field>
+        </record>
+        <record id="occupation_624_type" model="occupation.names">
+            <field name="name">Order Fillers, Wholesale and Retail Sales</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_625_type" model="occupation.names">
+            <field name="name">Ordinary Seamen</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_626_type" model="occupation.names">
+            <field name="name">Ornamental-Metalwork Designer</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_627_type" model="occupation.names">
+            <field name="name">Orthodontic Assistant</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_628_type" model="occupation.names">
+            <field name="name">Orthodontic Laboratory Technician</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_629_type" model="occupation.names">
+            <field name="name">Orthodontist (MD)</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_630_type" model="occupation.names">
+            <field name="name">Outdoor Education Teacher</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_631_type" model="occupation.names">
+            <field name="name">Overhead Door Installer</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_632_type" model="occupation.names">
+            <field name="name">Package Designer</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_633_type" model="occupation.names">
+            <field name="name">Packaging Machine Operator</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_634_type" model="occupation.names">
+            <field name="name">Packers and Packagers, Hand</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_635_type" model="occupation.names">
+            <field name="name">Painter (Industrial)</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_636_type" model="occupation.names">
+            <field name="name">Painters, Construction and Maintenance</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_637_type" model="occupation.names">
+            <field name="name">Painters, Transportation Equipment</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_638_type" model="occupation.names">
+            <field name="name">Park Naturalist</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_639_type" model="occupation.names">
+            <field name="name">Parking Enforcement Officer</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_640_type" model="occupation.names">
+            <field name="name">Parking Lot Attendant</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_641_type" model="occupation.names">
+            <field name="name">Parole Officer</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_642_type" model="occupation.names">
+            <field name="name">Parts Salesperson</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_643_type" model="occupation.names">
+            <field name="name">Paste-Up Worker (Graphic Arts)</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_644_type" model="occupation.names">
+            <field name="name">Patent Agent</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_645_type" model="occupation.names">
+            <field name="name">Patent Lawyer</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_646_type" model="occupation.names">
+            <field name="name">Pathologist (MD)</field>
+            <field name="risk">11</field>
+        </record>
+        <record id="occupation_647_type" model="occupation.names">
+            <field name="name">Payroll and Timekeeping Clerks</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_648_type" model="occupation.names">
+            <field name="name">PBX Installer and Repairer</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_649_type" model="occupation.names">
+            <field name="name">Peace Corps Worker (Volunteer)</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_650_type" model="occupation.names">
+            <field name="name">Pediatric Dentist</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_651_type" model="occupation.names">
+            <field name="name">Pediatrician (MD)</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_652_type" model="occupation.names">
+            <field name="name">Personal Service Supervisor</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_653_type" model="occupation.names">
+            <field name="name">Personnel Administrator</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_654_type" model="occupation.names">
+            <field name="name">Personnel Assistant</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_655_type" model="occupation.names">
+            <field name="name">Personnel Recruiter</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_656_type" model="occupation.names">
+            <field name="name">Pest Control Workers</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_657_type" model="occupation.names">
+            <field name="name">Pesticide Handlers</field>
+            <field name="risk">74</field>
+        </record>
+        <record id="occupation_658_type" model="occupation.names">
+            <field name="name">Petroleum Engineer</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_659_type" model="occupation.names">
+            <field name="name">Petroleum Geologist</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_660_type" model="occupation.names">
+            <field name="name">Petroleum Laboratory Assistant</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_661_type" model="occupation.names">
+            <field name="name">Petroleum Refinery Operator</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_662_type" model="occupation.names">
+            <field name="name">Petroleum Technician</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_663_type" model="occupation.names">
+            <field name="name">Pharmacy Aides</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_664_type" model="occupation.names">
+            <field name="name">Pharmacy Technician</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_665_type" model="occupation.names">
+            <field name="name">Philosophy and Religion Professor</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_666_type" model="occupation.names">
+            <field name="name">Photo-Optics Technician</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_667_type" model="occupation.names">
+            <field name="name">Photoengravers (Graphic Arts)</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_668_type" model="occupation.names">
+            <field name="name">Photogrammetric Engineer</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_669_type" model="occupation.names">
+            <field name="name">Photographic Equipment Mechanic</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_670_type" model="occupation.names">
+            <field name="name">Photographic Process Workers</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_671_type" model="occupation.names">
+            <field name="name">Physical Education Instructor</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_672_type" model="occupation.names">
+            <field name="name">Physical Therapist</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_673_type" model="occupation.names">
+            <field name="name">Physical Therapist Aides</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_674_type" model="occupation.names">
+            <field name="name">Physical Therapy Assistant</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_675_type" model="occupation.names">
+            <field name="name">Physician's Assistant (PA)</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_676_type" model="occupation.names">
+            <field name="name">Physician's Office Nurse</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_677_type" model="occupation.names">
+            <field name="name">Physics Professor</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_678_type" model="occupation.names">
+            <field name="name">Pilot (Commercial Airlines)</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_679_type" model="occupation.names">
+            <field name="name">Plant Breeder</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_680_type" model="occupation.names">
+            <field name="name">Plant Manager (Manufacturing)</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_681_type" model="occupation.names">
+            <field name="name">Plasterers and Stucco Masons</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_682_type" model="occupation.names">
+            <field name="name">Plastic Surgeon</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_683_type" model="occupation.names">
+            <field name="name">Platemakers (Graphic Arts)</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_684_type" model="occupation.names">
+            <field name="name">Plumber (Plumbing Contractor)</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_685_type" model="occupation.names">
+            <field name="name">Poets and Lyricists</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_686_type" model="occupation.names">
+            <field name="name">Police and Detectives Supervisor</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_687_type" model="occupation.names">
+            <field name="name">Police Artist</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_688_type" model="occupation.names">
+            <field name="name">Police Identification and Records Officers</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_689_type" model="occupation.names">
+            <field name="name">Police Officer</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_690_type" model="occupation.names">
+            <field name="name">Political Science Professor</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_691_type" model="occupation.names">
+            <field name="name">Political Scientist</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_692_type" model="occupation.names">
+            <field name="name">Postal Service Clerks</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_693_type" model="occupation.names">
+            <field name="name">Postal Service Mail Carriers</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_694_type" model="occupation.names">
+            <field name="name">Postal Service Mail Sorter</field>
+            <field name="risk">13</field>
+        </record>
+        <record id="occupation_695_type" model="occupation.names">
+            <field name="name">Postmasters and Mail Superintendents</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_696_type" model="occupation.names">
+            <field name="name">Power Plant Operators</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_697_type" model="occupation.names">
+            <field name="name">Power-Line Installer and Mechanic</field>
+            <field name="risk">37</field>
+        </record>
+        <record id="occupation_698_type" model="occupation.names">
+            <field name="name">Precision Devices Inspectors and Testers</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_699_type" model="occupation.names">
+            <field name="name">Preschool Administrator</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_700_type" model="occupation.names">
+            <field name="name">Preschool Teacher</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_701_type" model="occupation.names">
+            <field name="name">Pressing Machine Operator</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_702_type" model="occupation.names">
+            <field name="name">Pressure Vessel Inspectors</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_703_type" model="occupation.names">
+            <field name="name">Printing/Graphic Arts Reproduction Technician</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_704_type" model="occupation.names">
+            <field name="name">Printmaker (Artist)</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_705_type" model="occupation.names">
+            <field name="name">Private Detectives and Investigators</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_706_type" model="occupation.names">
+            <field name="name">Private Nurse</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_707_type" model="occupation.names">
+            <field name="name">Private Sector Executives</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_708_type" model="occupation.names">
+            <field name="name">Probate Lawyer</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_709_type" model="occupation.names">
+            <field name="name">Probation Officer</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_710_type" model="occupation.names">
+            <field name="name">Procurement Clerks</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_711_type" model="occupation.names">
+            <field name="name">Product Planner</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_712_type" model="occupation.names">
+            <field name="name">Product Safety Engineer</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_713_type" model="occupation.names">
+            <field name="name">Production Planner</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_714_type" model="occupation.names">
+            <field name="name">Production, Planning, and Expediting Clerks</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_715_type" model="occupation.names">
+            <field name="name">Professional Sports Scout</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_716_type" model="occupation.names">
+            <field name="name">Proofreaders and Copy Markers</field>
+            <field name="risk">38</field>
+        </record>
+        <record id="occupation_717_type" model="occupation.names">
+            <field name="name">Property Accountant</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_718_type" model="occupation.names">
+            <field name="name">Property Assessor</field>
+            <field name="risk">27</field>
+        </record>
+        <record id="occupation_719_type" model="occupation.names">
+            <field name="name">Property Managers</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_720_type" model="occupation.names">
+            <field name="name">Props and Lighting Technicians</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_721_type" model="occupation.names">
+            <field name="name">Prosthetic Technician</field>
+            <field name="risk">59</field>
+        </record>
+        <record id="occupation_722_type" model="occupation.names">
+            <field name="name">Psychiatric Aide</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_723_type" model="occupation.names">
+            <field name="name">Psychiatric Technician</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_724_type" model="occupation.names">
+            <field name="name">Psychiatrist (MD)</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_725_type" model="occupation.names">
+            <field name="name">Psychology Professor</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_726_type" model="occupation.names">
+            <field name="name">Public Health Service Officer</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_727_type" model="occupation.names">
+            <field name="name">Public Relations Manager</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_728_type" model="occupation.names">
+            <field name="name">Public Relations Specialist</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_729_type" model="occupation.names">
+            <field name="name">Public Transportation Inspector</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_730_type" model="occupation.names">
+            <field name="name">Publications Editor</field>
+            <field name="risk">80</field>
+        </record>
+        <record id="occupation_731_type" model="occupation.names">
+            <field name="name">Purchasing Agent</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_732_type" model="occupation.names">
+            <field name="name">Purchasing Manager</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_733_type" model="occupation.names">
+            <field name="name">Quality Control Coordinator</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_734_type" model="occupation.names">
+            <field name="name">Quality Control Engineer</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_735_type" model="occupation.names">
+            <field name="name">Quality Control Inspector</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_736_type" model="occupation.names">
+            <field name="name">Quality Control Technician</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_737_type" model="occupation.names">
+            <field name="name">Quarry Worker</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_738_type" model="occupation.names">
+            <field name="name">Radar and Sonar Technicians</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_739_type" model="occupation.names">
+            <field name="name">Radiation Protection Engineer</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_740_type" model="occupation.names">
+            <field name="name">Radiation Therapists</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_741_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Announcer</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_742_type" model="occupation.names">
+            <field name="name">Radio &#38; TV News Commentator</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_743_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Newscaster</field>
+            <field name="risk">95</field>
+        </record>
+        <record id="occupation_744_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Producer</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_745_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Program Director</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_746_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Sports Announcer</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_747_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Station Administrator</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_748_type" model="occupation.names">
+            <field name="name">Radio &#38; TV Talk Show Host</field>
+            <field name="risk">27</field>
+        </record>
+        <record id="occupation_749_type" model="occupation.names">
+            <field name="name">Radio Mechanics</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_750_type" model="occupation.names">
+            <field name="name">Radio Operators</field>
+            <field name="risk">10</field>
+        </record>
+        <record id="occupation_751_type" model="occupation.names">
+            <field name="name">Radiologic Technicians</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_752_type" model="occupation.names">
+            <field name="name">Radiologic Technologist</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_753_type" model="occupation.names">
+            <field name="name">Radiologist (MD)</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_754_type" model="occupation.names">
+            <field name="name">Rail Yard Engineers</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_755_type" model="occupation.names">
+            <field name="name">Railroad Conductors and Yardmasters</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_756_type" model="occupation.names">
+            <field name="name">Railroad Engineer</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_757_type" model="occupation.names">
+            <field name="name">Railroad Inspector</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_758_type" model="occupation.names">
+            <field name="name">Range Manager</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_759_type" model="occupation.names">
+            <field name="name">Real Estate Appraiser</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_760_type" model="occupation.names">
+            <field name="name">Real Estate Assessor</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_761_type" model="occupation.names">
+            <field name="name">Real Estate Broker</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_762_type" model="occupation.names">
+            <field name="name">Real Estate Lawyer</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_763_type" model="occupation.names">
+            <field name="name">Real Estate Sales Agents</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_764_type" model="occupation.names">
+            <field name="name">Recreation Leader</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_765_type" model="occupation.names">
+            <field name="name">Recreational Protective Service Worker</field>
+            <field name="risk">58</field>
+        </record>
+        <record id="occupation_766_type" model="occupation.names">
+            <field name="name">Recreational Therapist</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_767_type" model="occupation.names">
+            <field name="name">Recreational Vehicle Mechanic</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_768_type" model="occupation.names">
+            <field name="name">Referee / Umpire</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_769_type" model="occupation.names">
+            <field name="name">Refuse and Recyclable Material Collectors</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_770_type" model="occupation.names">
+            <field name="name">Registrar Administrator</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_771_type" model="occupation.names">
+            <field name="name">Reliability Engineer</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_772_type" model="occupation.names">
+            <field name="name">Religious Institution Education Coordinator</field>
+            <field name="risk">98</field>
+        </record>
+        <record id="occupation_773_type" model="occupation.names">
+            <field name="name">Reservation Ticket Agent</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_774_type" model="occupation.names">
+            <field name="name">Residence Counselor</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_775_type" model="occupation.names">
+            <field name="name">Resource Recovery Engineer</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_776_type" model="occupation.names">
+            <field name="name">Resource Teacher</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_777_type" model="occupation.names">
+            <field name="name">Respiratory Care Technician</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_778_type" model="occupation.names">
+            <field name="name">Respiratory Therapist</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_779_type" model="occupation.names">
+            <field name="name">Respiratory Therapy Technicians</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_780_type" model="occupation.names">
+            <field name="name">Restaurant Food Coordinator</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_781_type" model="occupation.names">
+            <field name="name">Restaurant Manager</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_782_type" model="occupation.names">
+            <field name="name">Retail Buyer</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_783_type" model="occupation.names">
+            <field name="name">Retail Customer Service Representative</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_784_type" model="occupation.names">
+            <field name="name">Retail Inventory Control Analyst</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_785_type" model="occupation.names">
+            <field name="name">Retail Sales Department Supervisor</field>
+            <field name="risk">27</field>
+        </record>
+        <record id="occupation_786_type" model="occupation.names">
+            <field name="name">Retail Salespersons</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_787_type" model="occupation.names">
+            <field name="name">Retail Store Manager</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_788_type" model="occupation.names">
+            <field name="name">Revenue Agent (Government)</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_789_type" model="occupation.names">
+            <field name="name">Safety Inspector</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_790_type" model="occupation.names">
+            <field name="name">Sales Engineers</field>
+            <field name="risk">29</field>
+        </record>
+        <record id="occupation_791_type" model="occupation.names">
+            <field name="name">Sales Floor Stock Clerk</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_792_type" model="occupation.names">
+            <field name="name">Sales Managers</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_793_type" model="occupation.names">
+            <field name="name">Sales Promoter</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_794_type" model="occupation.names">
+            <field name="name">Sales Representative (Aircraft)</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_795_type" model="occupation.names">
+            <field name="name">Sales Representative (Chemicals &#38; Drugs)</field>
+            <field name="risk">97</field>
+        </record>
+        <record id="occupation_796_type" model="occupation.names">
+            <field name="name">Sales Representative (Computers)</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_797_type" model="occupation.names">
+            <field name="name">Sales Representative (Graphic Arts)</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_798_type" model="occupation.names">
+            <field name="name">Sales Representative (Hotel Furnishings)</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_799_type" model="occupation.names">
+            <field name="name">Sales Representative (Medical Equipment)</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_800_type" model="occupation.names">
+            <field name="name">Sales Representative (Printed Advertising)</field>
+            <field name="risk">41</field>
+        </record>
+        <record id="occupation_801_type" model="occupation.names">
+            <field name="name">Sales Representative (Radio &#38; TV Time)</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_802_type" model="occupation.names">
+            <field name="name">Sales Representative (Telecommunications)</field>
+            <field name="risk">95</field>
+        </record>
+        <record id="occupation_803_type" model="occupation.names">
+            <field name="name">Sales Representative (Teleconferencing)</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_804_type" model="occupation.names">
+            <field name="name">Sales Representative (Education Programs)</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_805_type" model="occupation.names">
+            <field name="name">Sales Representatives (Agricultural Products)</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_806_type" model="occupation.names">
+            <field name="name">Sales Representatives (Instruments)</field>
+            <field name="risk">87</field>
+        </record>
+        <record id="occupation_807_type" model="occupation.names">
+            <field name="name">Sales Representatives (Mechanical Equipment)</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_808_type" model="occupation.names">
+            <field name="name">Sales Representitive (Psychological Tests)</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_809_type" model="occupation.names">
+            <field name="name">Sanitary Engineer</field>
+            <field name="risk">94</field>
+        </record>
+        <record id="occupation_810_type" model="occupation.names">
+            <field name="name">Sawing Machine Operator</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_811_type" model="occupation.names">
+            <field name="name">Scanner Operators</field>
+            <field name="risk">36</field>
+        </record>
+        <record id="occupation_812_type" model="occupation.names">
+            <field name="name">School Nurse</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_813_type" model="occupation.names">
+            <field name="name">School Plant Consultant</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_814_type" model="occupation.names">
+            <field name="name">School Psychologist</field>
+            <field name="risk">87</field>
+        </record>
+        <record id="occupation_815_type" model="occupation.names">
+            <field name="name">Scientific Linguist</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_816_type" model="occupation.names">
+            <field name="name">Scientific Photographer</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_817_type" model="occupation.names">
+            <field name="name">Screen Printing Machine Operators</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_818_type" model="occupation.names">
+            <field name="name">Screen Writer</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_819_type" model="occupation.names">
+            <field name="name">Script Editor</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_820_type" model="occupation.names">
+            <field name="name">Securities Broker</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_821_type" model="occupation.names">
+            <field name="name">Security and Fire Alarm Systems Installers</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_822_type" model="occupation.names">
+            <field name="name">Security Guard</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_823_type" model="occupation.names">
+            <field name="name">Self-Enrichment Education Teachers</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_824_type" model="occupation.names">
+            <field name="name">Septic Tank and Sewer Servicers</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_825_type" model="occupation.names">
+            <field name="name">Service Station Attendants</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_826_type" model="occupation.names">
+            <field name="name">Set Designer</field>
+            <field name="risk">57</field>
+        </record>
+        <record id="occupation_827_type" model="occupation.names">
+            <field name="name">Set Illustrator</field>
+            <field name="risk">77</field>
+        </record>
+        <record id="occupation_828_type" model="occupation.names">
+            <field name="name">Sewing Machine Operators</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_829_type" model="occupation.names">
+            <field name="name">Sheet Metal Workers</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_830_type" model="occupation.names">
+            <field name="name">Ship Carpenters and Joiners</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_831_type" model="occupation.names">
+            <field name="name">Ship Engineers</field>
+            <field name="risk">23</field>
+        </record>
+        <record id="occupation_832_type" model="occupation.names">
+            <field name="name">Ship Master</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_833_type" model="occupation.names">
+            <field name="name">Ship Mate</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_834_type" model="occupation.names">
+            <field name="name">Ship Pilot</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_835_type" model="occupation.names">
+            <field name="name">Shipping, Receiving, and Traffic Clerks</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_836_type" model="occupation.names">
+            <field name="name">Shoe Machine Operators</field>
+            <field name="risk">52</field>
+        </record>
+        <record id="occupation_837_type" model="occupation.names">
+            <field name="name">Signal Switch Repairers</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_838_type" model="occupation.names">
+            <field name="name">Skin Care Specialists</field>
+            <field name="risk">20</field>
+        </record>
+        <record id="occupation_839_type" model="occupation.names">
+            <field name="name">Small Engine Mechanics</field>
+            <field name="risk">68</field>
+        </record>
+        <record id="occupation_840_type" model="occupation.names">
+            <field name="name">Social and Community Service Managers</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_841_type" model="occupation.names">
+            <field name="name">Social and Human Service Assistants</field>
+            <field name="risk">37</field>
+        </record>
+        <record id="occupation_842_type" model="occupation.names">
+            <field name="name">Social Psychologist</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_843_type" model="occupation.names">
+            <field name="name">Social Science Research Assistants</field>
+            <field name="risk">55</field>
+        </record>
+        <record id="occupation_844_type" model="occupation.names">
+            <field name="name">Social Service Volunteer</field>
+            <field name="risk">84</field>
+        </record>
+        <record id="occupation_845_type" model="occupation.names">
+            <field name="name">Social Welfare Administrator</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_846_type" model="occupation.names">
+            <field name="name">Social Work Professor</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_847_type" model="occupation.names">
+            <field name="name">Social Worker</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_848_type" model="occupation.names">
+            <field name="name">Sociology Professor</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_849_type" model="occupation.names">
+            <field name="name">Soil Conservation Technician</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_850_type" model="occupation.names">
+            <field name="name">Soil Conservationist</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_851_type" model="occupation.names">
+            <field name="name">Soil Engineer</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_852_type" model="occupation.names">
+            <field name="name">Soil Scientist</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_853_type" model="occupation.names">
+            <field name="name">Solar Energy Systems Designer</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_854_type" model="occupation.names">
+            <field name="name">Solid Waste Disposal Administrator</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_855_type" model="occupation.names">
+            <field name="name">Sound Engineering Technicians</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_856_type" model="occupation.names">
+            <field name="name">Special Education Administrator</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_857_type" model="occupation.names">
+            <field name="name">Special Forces</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_858_type" model="occupation.names">
+            <field name="name">Special Forces Officers</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_859_type" model="occupation.names">
+            <field name="name">Speech Pathologist</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_860_type" model="occupation.names">
+            <field name="name">Speech Writer</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_861_type" model="occupation.names">
+            <field name="name">Sport Psychologist</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_862_type" model="occupation.names">
+            <field name="name">Sport's/Entertainment Agent (Manager)</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_863_type" model="occupation.names">
+            <field name="name">Sports Agent</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_864_type" model="occupation.names">
+            <field name="name">Sports Events Business Manager</field>
+            <field name="risk">63</field>
+        </record>
+        <record id="occupation_865_type" model="occupation.names">
+            <field name="name">Sports Physician (Orthopedist)</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_866_type" model="occupation.names">
+            <field name="name">Sportswriter (Journalist)</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_867_type" model="occupation.names">
+            <field name="name">Stained Glass Artist</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_868_type" model="occupation.names">
+            <field name="name">Standards Engineer</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_869_type" model="occupation.names">
+            <field name="name">Statement Clerks</field>
+            <field name="risk">62</field>
+        </record>
+        <record id="occupation_870_type" model="occupation.names">
+            <field name="name">Stationary Engineers</field>
+            <field name="risk">65</field>
+        </record>
+        <record id="occupation_871_type" model="occupation.names">
+            <field name="name">Statistical Assistants</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_872_type" model="occupation.names">
+            <field name="name">Steel Workers</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_873_type" model="occupation.names">
+            <field name="name">Storage and Distribution Manager</field>
+            <field name="risk">85</field>
+        </record>
+        <record id="occupation_874_type" model="occupation.names">
+            <field name="name">Stress Analyst Engineer</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_875_type" model="occupation.names">
+            <field name="name">Structural Drafter</field>
+            <field name="risk">75</field>
+        </record>
+        <record id="occupation_876_type" model="occupation.names">
+            <field name="name">Structural Engineer</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_877_type" model="occupation.names">
+            <field name="name">Student Admissions Administrator</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_878_type" model="occupation.names">
+            <field name="name">Student Affairs Administrator</field>
+            <field name="risk">53</field>
+        </record>
+        <record id="occupation_879_type" model="occupation.names">
+            <field name="name">Student Financial Aid Administrator</field>
+            <field name="risk">69</field>
+        </record>
+        <record id="occupation_880_type" model="occupation.names">
+            <field name="name">Substance Abuse Counselor</field>
+            <field name="risk">30</field>
+        </record>
+        <record id="occupation_881_type" model="occupation.names">
+            <field name="name">Subway and Streetcar Conductor</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_882_type" model="occupation.names">
+            <field name="name">Surgeons (MD)</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_883_type" model="occupation.names">
+            <field name="name">Surgical Technician/Technologist</field>
+            <field name="risk">86</field>
+        </record>
+        <record id="occupation_884_type" model="occupation.names">
+            <field name="name">Survey Researchers</field>
+            <field name="risk">34</field>
+        </record>
+        <record id="occupation_885_type" model="occupation.names">
+            <field name="name">Surveying Technicians</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_886_type" model="occupation.names">
+            <field name="name">Switchboard Operator</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_887_type" model="occupation.names">
+            <field name="name">Systems Accountant</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_888_type" model="occupation.names">
+            <field name="name">Systems Analyst, Data Processing</field>
+            <field name="risk">54</field>
+        </record>
+        <record id="occupation_889_type" model="occupation.names">
+            <field name="name">Tax Accountant</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_890_type" model="occupation.names">
+            <field name="name">Tax Auditor</field>
+            <field name="risk">95</field>
+        </record>
+        <record id="occupation_891_type" model="occupation.names">
+            <field name="name">Tax Collector</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_892_type" model="occupation.names">
+            <field name="name">Tax Examiner</field>
+            <field name="risk">19</field>
+        </record>
+        <record id="occupation_893_type" model="occupation.names">
+            <field name="name">Tax Lawyer</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_894_type" model="occupation.names">
+            <field name="name">Tax Preparer</field>
+            <field name="risk">88</field>
+        </record>
+        <record id="occupation_895_type" model="occupation.names">
+            <field name="name">Taxi Drivers and Chauffeurs</field>
+            <field name="risk">16</field>
+        </record>
+        <record id="occupation_896_type" model="occupation.names">
+            <field name="name">Teacher of the Blind</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_897_type" model="occupation.names">
+            <field name="name">Teachers Aide</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_898_type" model="occupation.names">
+            <field name="name">Team Assemblers</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_899_type" model="occupation.names">
+            <field name="name">Technical &#38; Scientific Publications Editor</field>
+            <field name="risk">42</field>
+        </record>
+        <record id="occupation_900_type" model="occupation.names">
+            <field name="name">Technical Directors/Managers</field>
+            <field name="risk">89</field>
+        </record>
+        <record id="occupation_901_type" model="occupation.names">
+            <field name="name">Technical Illustrator</field>
+            <field name="risk">79</field>
+        </record>
+        <record id="occupation_902_type" model="occupation.names">
+            <field name="name">Technical Publications Writer</field>
+            <field name="risk">60</field>
+        </record>
+        <record id="occupation_903_type" model="occupation.names">
+            <field name="name">Technological Espionage Intelligence Agent</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_904_type" model="occupation.names">
+            <field name="name">Telecommunications Line Installers and Repairers</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_905_type" model="occupation.names">
+            <field name="name">Telecommunications Maintenance Worker</field>
+            <field name="risk">66</field>
+        </record>
+        <record id="occupation_906_type" model="occupation.names">
+            <field name="name">Telecommunications Technician</field>
+            <field name="risk">51</field>
+        </record>
+        <record id="occupation_907_type" model="occupation.names">
+            <field name="name">Telephone Station Installers</field>
+            <field name="risk">25</field>
+        </record>
+        <record id="occupation_908_type" model="occupation.names">
+            <field name="name">Textile Bleaching and Dyeing Machine Operators</field>
+            <field name="risk">18</field>
+        </record>
+        <record id="occupation_909_type" model="occupation.names">
+            <field name="name">Textile Cutting Machine Operators</field>
+            <field name="risk">64</field>
+        </record>
+        <record id="occupation_910_type" model="occupation.names">
+            <field name="name">Textile Designer</field>
+            <field name="risk">82</field>
+        </record>
+        <record id="occupation_911_type" model="occupation.names">
+            <field name="name">Tile and Marble Setters</field>
+            <field name="risk">92</field>
+        </record>
+        <record id="occupation_912_type" model="occupation.names">
+            <field name="name">Title Examiner</field>
+            <field name="risk">100</field>
+        </record>
+        <record id="occupation_913_type" model="occupation.names">
+            <field name="name">Title Searchers</field>
+            <field name="risk">47</field>
+        </record>
+        <record id="occupation_914_type" model="occupation.names">
+            <field name="name">Tool &#38; Machine Designer</field>
+            <field name="risk">81</field>
+        </record>
+        <record id="occupation_915_type" model="occupation.names">
+            <field name="name">Tool and Die Makers</field>
+            <field name="risk">31</field>
+        </record>
+        <record id="occupation_916_type" model="occupation.names">
+            <field name="name">Tool Grinders, Filers, and Sharpeners</field>
+            <field name="risk">67</field>
+        </record>
+        <record id="occupation_917_type" model="occupation.names">
+            <field name="name">Tour Guide</field>
+            <field name="risk">83</field>
+        </record>
+        <record id="occupation_918_type" model="occupation.names">
+            <field name="name">Town Clerk</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_919_type" model="occupation.names">
+            <field name="name">Traffic Administrator (Freight &#38; Passenger)</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_920_type" model="occupation.names">
+            <field name="name">Traffic Agent</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_921_type" model="occupation.names">
+            <field name="name">Traffic Technicians</field>
+            <field name="risk">15</field>
+        </record>
+        <record id="occupation_922_type" model="occupation.names">
+            <field name="name">Transit and Railroad Police</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_923_type" model="occupation.names">
+            <field name="name">Transportation Attendants</field>
+            <field name="risk">45</field>
+        </record>
+        <record id="occupation_924_type" model="occupation.names">
+            <field name="name">Transportation Systems Design Engineer</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_925_type" model="occupation.names">
+            <field name="name">Travel Agent</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_926_type" model="occupation.names">
+            <field name="name">Travel Clerks</field>
+            <field name="risk">28</field>
+        </record>
+        <record id="occupation_927_type" model="occupation.names">
+            <field name="name">Travel Counselor</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_928_type" model="occupation.names">
+            <field name="name">Travel Writer (Journalist)</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_929_type" model="occupation.names">
+            <field name="name">Treasurer (Corporate)</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_930_type" model="occupation.names">
+            <field name="name">Treatment Plant Operators</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_931_type" model="occupation.names">
+            <field name="name">Tree Trimmers and Pruners</field>
+            <field name="risk">73</field>
+        </record>
+        <record id="occupation_932_type" model="occupation.names">
+            <field name="name">Truck Driver, Light Duty</field>
+            <field name="risk">91</field>
+        </record>
+        <record id="occupation_933_type" model="occupation.names">
+            <field name="name">Truck Driver, Long Distance</field>
+            <field name="risk">78</field>
+        </record>
+        <record id="occupation_934_type" model="occupation.names">
+            <field name="name">Ultrasound Technologist</field>
+            <field name="risk">76</field>
+        </record>
+        <record id="occupation_935_type" model="occupation.names">
+            <field name="name">Unemployment Inspector</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_936_type" model="occupation.names">
+            <field name="name">Urban and Regional Planner</field>
+            <field name="risk">49</field>
+        </record>
+        <record id="occupation_937_type" model="occupation.names">
+            <field name="name">Ushers and Lobby Attendants</field>
+            <field name="risk">33</field>
+        </record>
+        <record id="occupation_938_type" model="occupation.names">
+            <field name="name">Utility Meter Reader</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_939_type" model="occupation.names">
+            <field name="name">Vending Machine Mechanic</field>
+            <field name="risk">35</field>
+        </record>
+        <record id="occupation_940_type" model="occupation.names">
+            <field name="name">Veterinarian (VMD)</field>
+            <field name="risk">14</field>
+        </record>
+        <record id="occupation_941_type" model="occupation.names">
+            <field name="name">Veterinarian Technician</field>
+            <field name="risk">46</field>
+        </record>
+        <record id="occupation_942_type" model="occupation.names">
+            <field name="name">Veterinary Assistant</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_943_type" model="occupation.names">
+            <field name="name">Video Engineer</field>
+            <field name="risk">48</field>
+        </record>
+        <record id="occupation_944_type" model="occupation.names">
+            <field name="name">Vocational Education Instructors College</field>
+            <field name="risk">44</field>
+        </record>
+        <record id="occupation_945_type" model="occupation.names">
+            <field name="name">Vocational Education Teachers, High School</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_946_type" model="occupation.names">
+            <field name="name">Vocational Education Teachers, Middle School</field>
+            <field name="risk">99</field>
+        </record>
+        <record id="occupation_947_type" model="occupation.names">
+            <field name="name">Vocational Rehabilitation Counselor</field>
+            <field name="risk">17</field>
+        </record>
+        <record id="occupation_948_type" model="occupation.names">
+            <field name="name">Voice Pathologist</field>
+            <field name="risk">43</field>
+        </record>
+        <record id="occupation_949_type" model="occupation.names">
+            <field name="name">Waiters and Waitresses</field>
+            <field name="risk">96</field>
+        </record>
+        <record id="occupation_950_type" model="occupation.names">
+            <field name="name">Warehouse Stock Clerk</field>
+            <field name="risk">24</field>
+        </record>
+        <record id="occupation_951_type" model="occupation.names">
+            <field name="name">Watch Repairers</field>
+            <field name="risk">12</field>
+        </record>
+        <record id="occupation_952_type" model="occupation.names">
+            <field name="name">Water Pollution Control Inspector</field>
+            <field name="risk">22</field>
+        </record>
+        <record id="occupation_953_type" model="occupation.names">
+            <field name="name">Weather Observer</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_954_type" model="occupation.names">
+            <field name="name">Web Art Director</field>
+            <field name="risk">72</field>
+        </record>
+        <record id="occupation_955_type" model="occupation.names">
+            <field name="name">Weighers and Measurers</field>
+            <field name="risk">21</field>
+        </record>
+        <record id="occupation_956_type" model="occupation.names">
+            <field name="name">Welder (Gas, Arc, Plasma, Laser)</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_957_type" model="occupation.names">
+            <field name="name">Welfare Eligibility Workers and Interviewers</field>
+            <field name="risk">50</field>
+        </record>
+        <record id="occupation_958_type" model="occupation.names">
+            <field name="name">Wholesale Buyers</field>
+            <field name="risk">90</field>
+        </record>
+        <record id="occupation_959_type" model="occupation.names">
+            <field name="name">Wildlife Biologist</field>
+            <field name="risk">26</field>
+        </record>
+        <record id="occupation_960_type" model="occupation.names">
+            <field name="name">Wildlife Control Agent</field>
+            <field name="risk">94</field>
+        </record>
+        <record id="occupation_961_type" model="occupation.names">
+            <field name="name">Windows - Draperies Treatment Specialist</field>
+            <field name="risk">71</field>
+        </record>
+        <record id="occupation_962_type" model="occupation.names">
+            <field name="name">Woodworking Machine Operators</field>
+            <field name="risk">56</field>
+        </record>
+        <record id="occupation_963_type" model="occupation.names">
+            <field name="name">Word Processing Specialist</field>
+            <field name="risk">61</field>
+        </record>
+        <record id="occupation_964_type" model="occupation.names">
+            <field name="name">Writer/Author</field>
+            <field name="risk">32</field>
+        </record>
+        <record id="occupation_965_type" model="occupation.names">
+            <field name="name">Zoo Veterinarian</field>
+            <field name="risk">39</field>
+        </record>
+        <record id="occupation_966_type" model="occupation.names">
+            <field name="name">Zoologist</field>
+            <field name="risk">76</field>
+        </record>
+
+    </data>
+</odoo>

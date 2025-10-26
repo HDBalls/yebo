@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_fraud_investigations_form" model="ir.ui.view">
+        <field name="name">fraud.investigations.form</field>
+        <field name="model">fraud.investigation</field>
+        <field name="arch" type="xml">
+            <form string="Fraud Details Form" create="false">
+                <header>
+                    <button name="action_close_case" string="Close" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('state_name', '=', 'Closed')]}"/>
+                    <button name="action_get_global_report_attachment" string="Generate Report" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('state_name', '!=', 'Under Investigation'), ('ins_investigator_id', '!=', True)]}"/>
+                    <!--                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>-->
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="partner_id"/>
+                            <div class="o_row">
+                                <field name="partner_id"/>
+                                <button name="open_edit_popup_contact_quick_view" class="fa fa-key" type="object"
+                                        string="INSIGHT"/>
+                            </div>
+                            <field name="claim_id" readonly="1"/>
+                            <field name="policy_id" readonly="1"/>
+                            <field name="asset_type"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="state_name" invisible="1"/>
+                            <field name="ins_employee_id" readonly="1" widget="many2one_avatar_user"/>
+                            <field name="amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="claim_amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+
+
+                        </group>
+                        <group>
+
+                            <field name="comments"/>
+                            <field name="ins_investigator_id" widget="many2one_avatar_user"
+                                   attrs="{'readonly': [('state_name', '=', 'Closed')]}"
+                                   domain="[('department_id','=','Fraud Investigations'), ('company_id','=',allowed_company_ids[0])]"/>
+                            <field name="recommendation" attrs="{'readonly': [('state_name', '=', 'Closed')]}"/>
+                            <field name="action" widget="radio" options="{'horizontal': true}"
+                                   attrs="{'readonly': [('state_name', '=', 'Closed')]}"/>
+                            <field name="rejection_reason"
+                                   options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                                   attrs="{'invisible': [('action', '!=', 'reject_claim')], 'readonly': [('state_name', '=', 'Closed')], 'required': [('action', '=', 'reject_claim')]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="investigation_view_activity" model="ir.ui.view">
+        <field name="name">investigation.view.model.activity</field>
+        <field name="model">fraud.investigation</field>
+        <field name="arch" type="xml">
+            <activity string="Investigative Activities">
+                <templates>
+                    <div t-name="activity-box">
+                        <div>
+                            <field name="currency_id" invisible="1" style="color:white ! important;"/>
+                            <div>
+                                <strong>
+                                    <field name="name" display="full"/>
+                                </strong>
+                            </div>
+                            <field name="partner_id" display="full"/>
+                            <field name="claim_amount" display="full" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="asset_type" display="full"/>
+                            <field name="state_name" display="full"/>
+
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+    <record id="view_investigation_kanban" model="ir.ui.view">
+        <field name="name">view.investigation.kanban</field>
+        <field name="model">fraud.investigation</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_kanban_small_column" quick_create="false"
+                    create="false" group_create="0">
+                <field name="color"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="claim_id"/>
+
+                <field name="state_name"/>
+                <field name="stage_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{kanban_color(record.color.raw_value)} oe_kanban_global_click">
+                            <div class="o_dropdown_kanban dropdown">
+                                <a role="button" class="dropdown-toggle o-no-caret btn" data-toggle="dropdown" href="#"
+                                   aria-label="Dropdown menu" title="Dropdown menu">
+                                    <span class="fa fa-ellipsis-v"/>
+                                </a>
+                                <div class="dropdown-menu" role="menu">
+                                    <t t-if="widget.editable">
+                                        <a role="menuitem" type="edit" class="dropdown-item">Edit...</a>
+                                    </t>
+                                    <t t-if="widget.deletable">
+                                        <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                    </t>
+                                    <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                </div>
+                            </div>
+                            <div class="oe_kanban_content">
+                                <div>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                                <!--                                <div class="text-muted">-->
+                                <!--                                    <field name="next_step" style="color:blue ! important;"/>-->
+                                <!--                                </div>-->
+                                <div class="text-muted">
+                                    <a>Customer :</a>
+                                    <field name="partner_id"/>
+
+                                </div>
+
+                                <div class="text-muted" attrs="{'invisible': [('state_name', '!=', 'Closed')]}">
+                                    <a>Result :</a>
+                                    <field name="action"/>
+                                </div>
+                                <div class="text-muted" attrs="{'invisible': [('action', '!=', 'reject_claim')]}">
+                                    <a>Reason :</a>
+                                    <field name="rejection_reason"/>
+                                </div>
+                                <div>
+                                    <a>Amount :</a>
+                                    <field name="claim_amount" widget='monetary'
+                                           options="{'currency_field': 'currency_id'}"
+                                           readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_fraud_investigations_tree" model="ir.ui.view">
+        <field name="name">fraud.investigation.tree</field>
+        <field name="model">fraud.investigation</field>
+        <field name="arch" type="xml">
+            <tree string="Investigations Details Tree" create="false">
+                <field name="name"/>
+
+                <field name="claim_id"/>
+                <field name="partner_id"/>
+                <field name="policy_id"/>
+                <field name="state_name" widget="badge" decoration-primary="state_name == 'Assigned'"
+                       decoration-success="state_name == 'Under Investigation'"
+                       decoration-warning="state_name == 'Closed'" decoration-info="state_name == 'New'"
+                       string="Status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_investigation_stage_form" model="ir.ui.view">
+        <field name="name">investigation.stage.form</field>
+        <field name="model">investigation.stage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="sequence"/>
+                        <field name="closing_stage"/>
+                        <field name="color"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_investigation_stage_tree" model="ir.ui.view">
+        <field name="name">investigation.stage.tree</field>
+        <field name="model">investigation.stage</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="sequence"/>
+                <field name="closing_stage"/>
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

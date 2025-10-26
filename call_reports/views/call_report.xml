@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_call_reports_form" model="ir.ui.view">
+        <field name="name">call.report.form</field>
+        <field name="model">call.report</field>
+        <field name="arch" type="xml">
+            <form create="False">
+                                <header>
+
+                    <button name="action_lock_call_report" string="LOCK" type="object" class="btn-success"
+                            attrs="{'invisible': [('call_report_locked', '!=', False)]}"/>
+                    <button name="action_unlock_call_report" string="UNLOCK" type="object" class="btn-danger"
+                            attrs="{'invisible': [('call_report_locked', '!=', True)]}"/>
+                                    <button name="send_call_report_with_attachment" string="Send Report" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|','|',('call_report_locked', '!=', False), ('private', '!=', False), ('sensitive', '!=', False)]}"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ref" readonly="1"/>
+                        </h1>
+
+                    </div>
+                    <group>
+                        <group>
+                            <field name="call_report_locked" invisible="1"/>
+                            <field name="name" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="summary" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="visit_type" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="location" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="partner_id"
+                                   domain="['&amp;',('company_id','=',allowed_company_ids[0]), ('non_employee','=',True)]"
+                                   string="Client" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="visited_by_ids" domain="[('company_id','=',allowed_company_ids[0])]"
+                                   widget="many2many_tags" options="{'color_field': 'color_field'}" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="visit_date" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="outcome_of_visit" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="visit_detail" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+
+                        </group>
+                        <group>
+                            <field name="opportunity_id" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="next_activity_id" invisible="1"/>
+                            <field name="expected_revenue" widget='monetary' readonly="1"/>
+                            <label for="probability" string="Probability"/>
+                            <div id="probability" class="d-inline-block">
+                                <field name="probability" readonly="1" widget="float" class="oe_inline"/>
+                                %
+                            </div>
+                            <field name="asset_type" readonly="1"/>
+                            <field name="product_id_asset" readonly="1"/>
+                            <field name="ins_emp_id" readonly="1" widget="many2one_avatar_user"/>
+                            <field name="date_deadline" readonly="1"/>
+                            <field name="description" readonly="1"/>
+                            <field name="complete_report" readonly="1" invisible="1"/>
+                        </group>
+                        <grou>
+
+                        </grou>
+                        <group string="Call Report Attributes">
+                            <field name="private" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="sensitive" attrs="{'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="cc_line_mgr" widget="boolean_toggle" attrs="{'invisible': ['|',('private', '!=', False), ('sensitive', '!=', False)], 'readonly': [('call_report_locked', '!=', False)]}"/>
+                            <field name="distribution_list_ids" domain="[('company_id','=',allowed_company_ids[0])]"
+                                   widget="many2many_tags" options="{'color_field': 'color_field'}" attrs="{'invisible': ['|',('private', '!=', False), ('sensitive', '!=', False)], 'readonly': [('call_report_locked', '!=', False)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="view_call_reports_tree" model="ir.ui.view">
+        <field name="name">call.report.tree</field>
+        <field name="model">call.report</field>
+        <field name="arch" type="xml">
+            <tree create="False">
+                <field name="disp_name"/>
+                <field name="partner_id"/>
+                <field name="summary"/>
+                <field name="visit_type"/>
+                <field name="outcome_of_visit"/>
+                <field name="location"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_call_reports_search" model="ir.ui.view">
+        <field name="name">call.report.search</field>
+        <field name="model">call.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="disp_name" filter_domain="['|', ('disp_name','ilike',self), ('ref','ilike',self)]"
+                       string="Name"/>
+                <field name="summary"/>
+                <field name="visit_type"/>
+                <field name="outcome_of_visit"/>
+                <field name="location"/>
+                <field name="visit_date"/>
+                <separator/>
+                <filter string="Incomplete Reports" name="incomplete_report"
+                        domain="[('complete_report', '=', False)]"/>
+                <group expand="0" string="Group By...">
+                    <filter string="Visit Type" name="visittype" domain="" context="{'group_by':'visit_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!--    <record id="action_call_reports" model="ir.actions.act_window">-->
+    <!--        <field name="name">Call Reports</field>-->
+    <!--        <field name="res_model">call.report</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--        <field name="help" type="html">-->
+    <!--            <p class="oe_view_nocontent_create">-->
+    <!--                You haven't created any call reports yet.-->
+    <!--            </p>-->
+    <!--        </field>-->
+    <!--    </record>-->
+</odoo>

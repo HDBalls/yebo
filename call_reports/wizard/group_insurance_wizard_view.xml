@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="insurance_details_group_popup_form_inside_wizard" model="ir.ui.view">
+            <field name="name">insurance.details.group.popup.form.inside.wizard</field>
+            <field name="model">group.insurance.wizard</field>
+            <field name="priority">199</field>
+            <field name="arch" type="xml">
+                <form string="Family Details">
+                    <group>
+                        <group>
+                            <field name="quotation_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="photo_field" widget="image" class="oe_avatar" no_label="1"/>
+                            <field name="full_name" required="True"/>
+                            <field name="date_of_birth"/>
+                            <field name="relationship_gender"/>
+                            <field name="street"/>
+                            <field name="street2"/>
+                            <field name="email_address"/>
+                            <field name="mobile"/>
+                            <field name="state_id"/>
+                            <field name="lga_id"/>
+
+
+                        </group>
+                        <group>
+                            <field name="member_job"/>
+                            <field name="quotation_id_product_name" invisible="1"/>
+                            <field name="basic_salary" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="housing_component" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="transport_component" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="riders" required="True" domain="[('char_filter','=',quotation_id_product_name)]"/>
+                            <field name="asset_value" required="True" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}" string="Assured Cover"/>
+                            <field name="premium" attrs="{'invisible': [('premium', '=', 0)]}" readonly="True"
+                                   widget='monetary'
+                                   options="{'currency_field': 'currency_id'}" string="Premium"/>
+                            <field name="include_asset" string="Include"/>
+                            <field name="for_edit" string="For Edit" invisible="1"/>
+                            <field name="attachment_ids" widget="many2many_binary" class="oe_inline"/>
+                        </group>
+                    </group>
+                    <footer>
+
+                        <button name="action_write_group_details" string="Add" type="object" class="oe_highlight"/>
+<!--                        <button name="action_import_members" string="Import Members" type="object" class="oe_highlight"/>-->
+                        <button name="action_compute_premium" string="COMPUTE" type="object" class="btn-success"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="noortakaful_import_product_sub_assets_wizard" model="ir.ui.view">
+        <field name="name">noortakaful.import.mambers.wizard.tree</field>
+        <field name="model">group.insurance.wizard</field>
+            <field name="priority">299</field>
+        <field name="arch" type="xml">
+            <tree create="true">
+                <field name="cover_name"/>
+                <field name="group_name"/>
+                <field name="full_name"/>
+                <field name="date_of_birth"/>
+                <field name="relationship_gender"/>
+                <field name="street"/>
+                <field name="street2"/>
+                <field name="email_address"/>
+                <field name="mobile"/>
+                <field name="state_id"/>
+                <field name="lga_id"/>
+                <field name="member_job"/>
+                <field name="basic_salary"/>
+                <field name="housing_component"/>
+                <field name="transport_component"/>
+                <field name="riders"/>
+                <field name="asset_value" string="Assured Amount"/>
+                <field name="transport_component"/>
+                <field name="riders"/>
+            </tree>
+        </field>
+    </record>
+
+    </data>
+</odoo>

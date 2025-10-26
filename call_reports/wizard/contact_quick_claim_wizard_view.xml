@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="res_partner_quick_popup_claim_wizard" model="ir.ui.view">
+            <field name="name">res.partner.quick.popup.claim.wizard</field>
+            <field name="model">contact.quick.claim.wizard</field>
+            <field name="priority">200</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+
+                        <group string="Customer Behaviour">
+                            <field name="partner_id" invisible="1"/>
+                            <field name="claim_id" invisible="1"/>
+                            <field name="max_rate" invisible="1"/>
+                            <field name="next_best_action_id" invisible="1"/>
+                            <field name="insurance_count" string="Policies Held"/>
+                            <field name="claim_count" string="Claims Made"/>
+                            <field name="rejected_claim_count" string="Rejected Claims"/>
+                            <field name="comment" readonly="1"
+                                   string="Internal Comments"/>
+                        </group>
+
+
+                        <group string="Cover Statistics">
+                            <field name="claim_id" invisible="1"/>
+                            <field name="product_id" invisible="0" string="COVER"/>
+                            <field name="trigger" invisible="1"/>
+                            <field name="num_sales" string="SALES OF COVER:"/>
+
+                            <label for="num_claims" string="CLAIMS MADE:"/>
+                            <div>
+                                <field name="num_claims" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="num_claims_per" class="oe_inline" widget="percentage"/>
+                                of all Sales
+                            </div>
+                            <label for="num_frauds" string="FRAUD ATTEMPTS:"/>
+                            <div>
+                                <field name="num_frauds" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="num_frauds_per" class="oe_inline" widget="percentage"/>
+                                out of all Claims
+                            </div>
+                            <label for="num_lost" string=" - LOSSES:"/>
+                            <div>
+                                <field name="num_lost" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="num_lost_per" class="oe_inline" widget="percentage"/>
+                                of all Claims
+                            </div>
+                            <label for="num_stolen" string=" - THEFTS:"/>
+                            <div>
+                                <field name="num_stolen" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="num_stolen_per" class="oe_inline" widget="percentage"/>
+                                of all Claims
+                            </div>
+                            <label for="num_damaged" string=" - DAMAGE:"/>
+                            <div>
+                                <field name="num_damaged" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="num_damaged_per" class="oe_inline" widget="percentage"/>
+                                of all Claims
+                            </div>
+
+                        </group>
+                        <group string="Customer RFM">
+                            <field name="recency_factor_progress" widget="priority" readonly="1"
+                                   string="Recency"/>
+                            <field name="frequency_factor_progress" widget="priority" readonly="1"
+                                   string="Frequency"/>
+                            <field name="monetary_factor_progress" widget="priority" readonly="1"
+                                   string="Monetary"/>
+                            <field name="claims_factor_progress" widget="priority" readonly="1"
+                                   string="Reliability"/>
+                            <field name="satisfaction_factor_progress" widget="priority" readonly="1"
+                                   string="Satisfaction"/>
+
+                        </group>
+                        <group string="Local Government Statistics">
+                            <field name="lga_id"/>
+                            <field name="numl_sales" string="SALES OF PRODUCT:"/>
+
+                            <label for="numl_claims" string="CLAIMS MADE:"/>
+                            <div>
+                                <field name="numl_claims" class="oe_inline ms-3"/>
+                                in the customers area (LGA).
+                                <field name="numl_claims_per" class="oe_inline" widget="percentage"/>
+                                of all Sales
+                            </div>
+                            <label for="numl_frauds" string="FRAUD ATTEMPTS:"/>
+                            <div>
+                                <field name="numl_frauds" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="numl_frauds_per" class="oe_inline" widget="percentage"/>
+                                out of all Claims
+                            </div>
+                            <label for="numl_lost" string=" - LOSSES:"/>
+                            <div>
+                                <field name="numl_lost" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="numl_lost_per" class="oe_inline" widget="percentage"/>
+                                of all Claims
+                            </div>
+                            <label for="numl_stolen" string=" - THEFTS:"/>
+                            <div>
+                                <field name="numl_stolen" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="numl_stolen_per" class="oe_inline" widget="percentage"/>
+                                of all Claims
+                            </div>
+                            <label for="numl_damaged" string=" - DAMAGE:"/>
+                            <div>
+                                <field name="numl_damaged" class="oe_inline ms-3"/>
+                                on the product.
+                                <field name="numl_damaged_per" class="oe_inline" widget="percentage"/>
+                                of all Claims
+                            </div>
+                        </group>
+                        <group string="Recommendation">
+                            <field name="fraud_prob_progress" widget="gauge" options="{'max_field': 'max_rate'}"
+                                   string="."/>
+                        </group>
+                        <group string="Analysis">
+                            <field name="analysis" readonly="1" string="."/>
+                        </group>
+                        <group >
+                            <field name="stop_image" widget="image" attrs="{'invisible': [('next_best_action_id', '!=', 1)]}"/>
+                                    <field name="caution_image" widget="image" attrs="{'invisible': [('next_best_action_id', '!=', 2)]}"/>
+                                    <field name="go_image" widget="image" attrs="{'invisible': [('next_best_action_id', '!=', 3)]}"/>
+                        </group>
+                        <group>
+                            <field name="next_best_action" readonly="1" string="."/>
+                        </group>
+                    </group>
+                    <footer>
+                        <!--                        <button name="action_get_statistics" string="Recommend" type="object" class="btn-success"/>-->
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

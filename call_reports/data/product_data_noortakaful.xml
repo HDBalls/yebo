@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!--        NOOR TAKAFUL PRODUCT CATEGORIES-->
+
+              <record id="noortakaful_product_header_1" model="lov.others.type">
+            <field name="name">Individual</field>
+            <field name="lov_type">insurance_product_header</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_header_2" model="lov.others.type">
+            <field name="name">Group</field>
+            <field name="lov_type">insurance_product_header</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+
+<!--        CHILD PRODUCTS-->
+
+                      <record id="noortakaful_product_rider_1" model="lov.others.type">
+            <field name="name">Permanent Disability</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_2" model="lov.others.type">
+            <field name="name">Total Temporary Disability</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_3" model="lov.others.type">
+            <field name="name">Medical Expenses</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_4" model="lov.others.type">
+            <field name="name">Critical Illness</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_5" model="lov.others.type">
+            <field name="name">Spouse Death</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_6" model="lov.others.type">
+            <field name="name">Funeral Expenses</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_7" model="lov.others.type">
+            <field name="name">Temporary Disability</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Group Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+
+                <record id="noortakaful_product_rider_8" model="lov.others.type">
+            <field name="name">Job Loss (3 Months Repayment)</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Credit Life Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+        <record id="noortakaful_product_rider_9" model="lov.others.type">
+            <field name="name">Job Loss (6 Months Repayment)</field>
+            <field name="lov_type">riders</field>
+            <field name="char_filter">Noor Credit Life Family - Takaful Plan</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+
+
+        <!--        PRODUCTS-->
+<!--        GLOBAL-->
+
+        <record id="noortakaful_global_trip_age_record" model="product.template">
+            <field name="name">NOOR TAKAFUL GLOBAL PRODUCTS</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="default_code">GLOBAL</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">CORNERSTONE GLOBAL PRODUCTS</field>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+        </record>
+
+<!---->
+
+        <!--        LIFE INSURANCE-->
+        <record id="noortakaful_pro_save" model="product.template">
+            <field name="name">Noor Prosave Family - Takaful Plan</field>
+            <field name="standard_price">10000</field>
+            <field name="list_price">10000</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="list_price_duration_type">months</field>
+            <field name="minimum_policy_duration">1</field>
+            <field name="minimum_policy_duration_type">year</field>
+            <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Prosave Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items.</field>
+            <field name="default_code">NPF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 1 year
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.noortakaful_group_life_policy_report</field>
+            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+
+        <record id="noortakaful_mort_save" model="product.template">
+            <field name="name">Noor Mortsave Family - Takaful Plan</field>
+            <field name="standard_price">10000</field>
+            <field name="list_price">10000</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="list_price_duration_type">months</field>
+            <field name="minimum_policy_duration">2</field>
+            <field name="minimum_policy_duration_type">year</field>
+            <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Mortsave Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NMF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 2 years<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <record id="noortakaful_enchart_save" model="product.template">
+            <field name="name">Noor Enchart Family - Takaful Plan</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="list_price_duration_type">months</field>
+            <field name="minimum_policy_duration">5</field>
+            <field name="minimum_policy_duration_type">year</field>
+            <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Enchart Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NES-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 5 years<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+                <record id="noortakaful_provest_save" model="product.template">
+            <field name="name">Noor Provest Family - Takaful Plan</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+                    <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="list_price_duration_type">months</field>
+            <field name="minimum_policy_duration">5</field>
+            <field name="minimum_policy_duration_type">year</field>
+                    <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Provest Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NPF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 5 years<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+                    <field name="policy_template">call_reports.life_policy_report</field>
+                    <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+                        <record id="noortakaful_edu_plus_save" model="product.template">
+            <field name="name">Noor Education Plus Family - Takaful Plan</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+                            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="minimum_policy_duration">5</field>
+            <field name="minimum_policy_duration_type">year</field>
+                            <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Education Plus Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NEPF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 5 years<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+                            <field name="policy_template">call_reports.life_policy_report</field>
+                            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+                                <record id="noortakaful_flexip_save" model="product.template">
+            <field name="name">Noor Education Flexip - Takaful Plan</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+                                    <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="minimum_policy_duration">6</field>
+            <field name="minimum_policy_duration_type">year</field>
+                                    <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Education Flexip - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NEF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 5 years<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+                                    <field name="policy_template">call_reports.life_policy_report</field>
+                                    <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+                                        <record id="noortakaful_hajj_save" model="product.template">
+            <field name="name">Noor Hajj Family - Takaful Plan</field>
+            <field name="standard_price">10000</field>
+            <field name="list_price">10000</field>
+                                            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="minimum_policy_duration">1</field>
+            <field name="minimum_policy_duration_type">year</field>
+                                            <field name="payment_schedule">12</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Hajj Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NHF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 1 year<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+                                            <field name="policy_template">call_reports.life_policy_report</field>
+                                            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+                                            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <record id="noortakaful_group_family_plan" model="product.template">
+            <field name="name">Noor Group Family - Takaful Plan</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="quotation_percentage">0.006</field>
+            <field name="minimum_policy_duration">1</field>
+            <field name="minimum_policy_duration_type">year</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Group Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NGGF-TP</field>
+            <field name="maintain_one_purchase_unit">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 1 year<br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 1 year<br />
+2) The policy covers only members in the schedule<br />
+2) The policy is only valid as long as the premiums are paid<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_group_life_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.noortakaful_group_life_policy_report</field>
+            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="child_sub_asset_type">GroupLife</field>
+             <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <record id="noortakaful_credit_life_family_plan" model="product.template">
+            <field name="name">Noor Credit Life Family - Takaful Plan</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="quotation_percentage">1</field>
+            <field name="minimum_policy_duration">1</field>
+            <field name="minimum_policy_duration_type">year</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Credit Life Family - Takaful Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NGGF-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 1 year<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_underwriting">True</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+                                            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+                <record id="noortakaful_hajj_and_umrah" model="product.template">
+            <field name="name">Noor Hajj and Umrah</field>
+            <field name="standard_price">10000</field>
+            <field name="list_price">10000</field>
+                    <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+                <field name="minimum_policy_duration">1</field>
+            <field name="minimum_policy_duration_type">year</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Noor Hajj and Umrah</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">NHAU-TP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Minimum cover period is 1 year<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+                    <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+<!--        VEHICLE INSURANCE-->
+<record id="noortakaful_comp_vehicle_insurance_classic" model="product.template">
+            <field name="name">Comprehensive Vehicle Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+    <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Comprehensive Vehicle Insurance</field>
+            <field name="summary">This is the cover for comprehensive car insurance premiums.
+                This is a variable cost and depends on the car value as well as other attributes. Refer to coverage.
+            </field>
+            <field name="default_code">NTICP</field>
+            <field name="override_quote">True</field>
+            <field name="quotation_percentage">5</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+Total Loss due to Accident.<br />
+Fire and Theft.<br />
+Damage to Part of Vehicle.<br />
+Flood.<br />
+Strikes.<br />
+Riots.<br />
+Civil Commotion.<br />
+Unlimited but reasonable liability to 3rd parties.<br />
+Specified upper limit to 3rd party property.<br />
+Specified upper limit for towing.<br />
+Specified upper limit for Medical expenses.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br /><br />
+
+			</p>]]></field>
+    <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+    <field name="requires_discharge_voucher">True</field>
+    <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/comp_vehicle.png"/>
+        </record>
+
+<!--        BUILDING INSURANCE-->
+<record id="noortakaful_product_product_building_insurance" model="product.template">
+            <field name="name">Building Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+    <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+    <field name="quotation_percentage">0.25</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Building Insurance</field>
+                        <field name="summary">This for building only and requires the location of the building as well as the type of building to successfully calculate the premium to be paid.
+The location is gathered from the LGA of the customer.</field>
+            <field name="default_code">NTHBI</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_5')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_home"/>
+            <field name="terms"><![CDATA[<p>COVERAGE
+<br />
+
+Building Coverage only.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Home Ownership Documents.<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_building_only_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_home"/>
+            <field name="parent_child_type">Parent</field>
+    <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/building_insurance.png"/>
+        </record>
+
+        <record id="noortakaful_product_product_content_only_insurance" model="product.template">
+            <field name="name">Content Only Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="quotation_percentage">1</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Content Only Insurance</field>
+                        <field name="summary">This for only contents insurance and requires the location of the building as well as the value of contents to successfully calculate the premium to be paid.
+The location is gathered from the LGA of the customer. Please refer to the coverage items</field>
+            <field name="default_code">NTHCOI</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_5')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="child_sub_asset_type">Content</field>
+            <field name="parent_child_type">Child</field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_contents_only_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="api_external_name" ref="product_api_home"/>
+            <field name="terms"><![CDATA[<p>COVERAGE
+<br />
+
+Selected Content in the Home.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Purchase of Goods.<br />
+
+
+			</p>]]></field>
+            <field name="product_sub_type" ref="product_sub_type_home"/>
+            <field name="company_id" ref="call_reports.insurance_company_1"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/home_contents.png"/>
+        </record>
+
+        <record id="noortakaful_product_sub_product_grouplife_dependant" model="product.template">
+            <field name="name">GroupLife Dependant</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">GroupLife Dependant</field>
+            <field name="form_view">call_reports.noortakaful_insurance_details_group_life_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">GroupLife</field>
+        </record>
+
+    </data>
+</odoo>

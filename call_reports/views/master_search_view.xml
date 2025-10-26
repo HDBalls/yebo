@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- form view  -->
+        <record model="ir.ui.view" id="master_search_form">
+            <field name="name">Search</field>
+            <field name="model">master.search</field>
+            <field name="arch" type="xml">
+                <form string="Search">
+                    <style>
+                        .o_control_panel{display: none;}
+                    </style>
+                    <script>
+                        $(document).ready(function(){
+                        $(".disable_open").unbind("click");
+                        if ($(".oe_search_bgnd").length &gt; 0){document.title =
+                        'Search';}
+                        function toggleDetailsTree($target) {
+                        var element =
+                        $target.closest('.oe_result_div').find('.oe_details_tree');
+                        element.toggleClass('oe_details_tree--show');
+                        }
+                        $(document).on("click", ".expand_tile", function(event)
+                        {
+                        var $target = $(event.target);
+
+                        if ($target.hasClass('expand_tile')) {
+                        toggleDetailsTree($target);
+                        } else if ($target.hasClass('history')) {
+                        toggleDetailsTree($target);
+                        } else if ($target.hasClass('dropdown')) {
+                        toggleDetailsTree($target);
+                        }
+                        });
+                        $('.o_radio_input').on('change', function(){
+                        let targetEl = $(this).data().value;
+                        $('.oe_details_tree').addClass('d-none');
+                        $('.oe_details_tree').removeClass('oe_details_tree--show');
+                        switch(targetEl){
+                        case 'customers':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#customer_search_results').addClass('d-block');
+                        $('#customer_search_results').removeClass('d-none');
+
+                        break;
+
+                        <!--                        case 'product':-->
+
+                        <!--                        $('.oe_search_tab').addClass('d-none');-->
+                        <!--                        $('#product_search_results').addClass('d-block');-->
+                        <!--                        $('#product_search_results').removeClass('d-none');-->
+
+                        <!--                        break;-->
+
+                        case 'transaction details':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#inventory_search_results').addClass('d-block');
+                        $('#inventory_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'sale details':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#sale_search_results').addClass('d-block');
+                        $('#sale_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'purchase details':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#purchase_search_results').addClass('d-block');
+                        $('#purchase_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'account details':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#accounting_search_results').addClass('d-block');
+                        $('#accounting_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'policy':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#policy_search_results').addClass('d-block');
+                        $('#policy_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'claim':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#claim_search_results').addClass('d-block');
+                        $('#claim_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'ticket':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#ticket_search_results').addClass('d-block');
+                        $('#ticket_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'opportunity details':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#opportunity_search_results').addClass('d-block');
+                        $('#opportunity_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'call reports':
+
+                        $('.oe_search_tab').addClass('d-none');
+                        $('#callreport_search_results').addClass('d-block');
+                        $('#callreport_search_results').removeClass('d-none');
+
+                        break;
+
+                        case 'any':
+                        $('.oe_search_tab').removeClass('d-none');
+                        break;
+                        }
+                        $('#recent_searches').addClass('d-block');
+                        $('#recent_searches').removeClass('d-none');
+                        })
+                        });
+                    </script>
+                    <sheet>
+                        <div class="row oe_search_bgnd"
+                             style="padding: 24px 32px; border-radius: 5px;">
+                            <div class="col-12 col-md-8 col-xl-8">
+                                <label for="search_string" string="Search  " style="display: inline-block;"
+                                       class="oe_read_only"/>
+                                <field name="search_string" default_focus="1" class="search_input"
+                                       style="width: 80%; display: inline-block;margin-right: 0px;block-size: 32px;"
+                                       placeholder="Type here to search.."/>
+                                <button name="action_clear_search" type="object" title="Search"
+                                        class="fa fa-times oe_edit_only btn_master_search"/>
+                                <button name="action_search" type="object" title="Search"
+                                        class="fa fa-search oe_search_btn btn_master_search oe_edit_only"/>
+                                <div class="not-allowed">Regular expressions are
+                                    not allowed in search.
+                                </div>
+                                <div>
+                                    <label for="match_entire" string="Match Phrase :" style="display: inline-block;"/>
+                                    <field name="match_entire" style="display: inline-block; margin-left: 10px;"/>
+                                </div>
+                                <div style="display: block;">
+                                    <label for="search_by" string="Search For :" class="oe_read_only"/>
+                                    <field name="search_by" widget="radio" options="{'horizontal': true}"/>
+                                </div>
+                            </div>
+<!--                            <div class="col-12 col-md-4 col-xl-4">-->
+<!--                                <div style="display: block;">-->
+<!--                                    <label for="search_mode" string="Mode :" class="oe_read_only"/>-->
+<!--                                    <field name="search_mode" widget="radio" nolabel="1"-->
+<!--                                           options="{'horizontal': false}"/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+                        </div>
+
+                        <div class="oe_result_div">
+                            <div id="recent_searches"
+                                 style="width: 100%; padding: 5px 10px;                             margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab expand_tile">
+                                Recent Searches
+                                <div class="history" style="float: right;">
+                                    <field name="history_count" class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="font-size: 16px; color: #fff !important;" title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;" class="oe_details_tree">
+                                <field name="master_search_ids">
+                                    <tree create="0" class="disable_open">
+                                        <field name="search_string" class="re_search oe_key"/>
+                                        <field name="search_mode" string="Mode" class="re_search"/>
+                                        <field name="search_by" string="Type" class="re_search"/>
+                                        <!--<field name="create_date" string="Date" optional="hide" class="re_search"/>-->
+                                        <button style="display: inline-block;" name="action_unlink_search"
+                                                title="Search" type="object" class="fa fa-trash"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+
+                        <div class="oe_result_div">
+                            <div id="customer_search_results"
+                                 style="width: 100%; padding: 5px 10px; margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Customer Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="customer_count" class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="font-size: 16px; color: #fff !important;" title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;" class="oe_details_tree">
+                                <field name="customer_ids"
+                                       domain="[('company_id','=',allowed_company_ids[0]), ('non_employee','=',True)]">
+                                    <tree create="0" delete="0">
+                                        <field name="kyc_done" string="KYC"/>
+                                        <field name="title" string="Title"/>
+                                        <field name="name" string="Name"/>
+                                        <field name="email" string="Email"/>
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+
+                        <div class="oe_result_div">
+                            <div id="sale_search_results"
+                                 style="width: 100%; padding: 5px 10px;                             margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Sale Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="sale_count" class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="font-size: 16px; color: #fff !important;" title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;" class="oe_details_tree">
+                                <field name="sale_details">
+                                    <tree create="0" delete="0">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="name" string="Number # "/>
+                                        <field name="partner_id" string="Customer"/>
+                                        <field name="product_name" string="Cover"/>
+                                        <field name="amount_total" widget='monetary' string="Amount"/>
+                                        <field name="date_order" string="Order Date"/>
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="oe_result_div">
+                            <div id="opportunity_search_results" style="width: 100%; padding: 5px 10px;
+                            margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Leads Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="opportunity_count"
+                                           class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="color: #fff !important; font-size: 16px;"
+                                           title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;"
+                                 class="oe_details_tree">
+                                <field name="opportunity_ids">
+                                    <tree create="0" delete="0">
+                                        <field name="name" string="Name"/>
+                                        <field name="partner_id" string="Customer"/>
+                                        <field name="user_id" string="Salesperson"/>
+                                        <field name="asset_type" string="Cover Type"/>
+                                        <field name="product_id" string="Cover"/>
+                                        <field name="stage_id" string="Stage"/>
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="oe_result_div">
+                            <div id="policy_search_results" style="width: 100%; padding: 5px 10px;
+                            margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Policy Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="policy_count"
+                                           class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="color: #fff !important; font-size: 16px;"
+                                           title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;"
+                                 class="oe_details_tree">
+                                <field name="policy_ids">
+                                    <tree create="0" delete="0">
+                                        <field name="name" string="Name"/>
+                                        <field name="partner_id" string="Customer"/>
+                                        <field name="policy_id" string="Policy"/>
+                                        <field name="policy_type" string="Policy Type"/>
+                                        <field name="policy_expiration" string="Expiration"/>
+                                        <field name="state"/>
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="oe_result_div">
+                            <div id="claim_search_results" style="width: 100%; padding: 5px 10px;
+                            margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Claims Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="claim_count"
+                                           class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="color: #fff !important; font-size: 16px;"
+                                           title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;"
+                                 class="oe_details_tree">
+                                <field name="claim_ids">
+                                    <tree create="0" delete="0">
+                                        <field name="name" string="Name"/>
+                                        <field name="partner_id" string="Customer"/>
+                                        <field name="insurance_id" string="Policy"/>
+                                        <field name="policy_type" string="Cover"/>
+                                        <field name="ins_employee_id_claim" string="Assigned To"/>
+                                        <field name="next_step" string="Expiration"/>
+
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="oe_result_div">
+                            <div id="accounting_search_results"
+                                 style="width: 100%; padding: 5px 10px;                             margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Accounting Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="account_count" class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="font-size: 16px; color: #fff !important;" title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;" class="oe_details_tree">
+                                <field name="account_details">
+                                    <tree create="false" delete="false" edit="false">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="id" string="Ref Id"/>
+                                        <field name="name" string=" # "/>
+                                        <field name="ins_invoice_type" string="Type"/>
+                                        <field name="amount_total" widget='monetary' string="Status"/>
+                                        <field name="payment_state" string="Status"/>
+                                        <field name="date" string="Date"/>
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="oe_result_div">
+                            <div id="ticket_search_results"
+                                 style="width: 100%; padding: 5px 10px;                             margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                 class="oe_search_tab accordion_tab expand_tile">
+                                Helpdesk Search Results
+                                <div class="history" style="float: right;">
+                                    <field name="ticket_count" class="oe_tab_count" readonly="1"/>
+                                    Records Found
+                                    <span class="oe_drop_down">
+                                        <i style="font-size: 16px; color: #fff !important;" title="Search"
+                                           class="fa fa-caret-down dropdown"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="height: 200px; overflow-y: scroll;width: 100%;" class="oe_details_tree">
+                                <field name="ticket_ids">
+                                    <tree create="0" delete="0">
+                                        <field name="name" string="Ticket # "/>
+                                        <field name="person_name" string="Name"/>
+                                        <field name="contact_type" string="Type"/>
+                                        <field name="request_type" string="Cover"/>
+                                        <field name="stage_id" string="Stage"/>
+                                        <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                class="btn-info"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+
+
+
+                            <div class="oe_result_div">
+                                <div id="callreport_search_results" style="width: 100%; padding: 5px 10px;
+                            margin-top: 10px; border-top-right-radius: 5px;border-top-left-radius: 5px;"
+                                     class="oe_search_tab accordion_tab expand_tile">
+                                    Call Reports Search Results
+                                    <div class="history" style="float: right;">
+                                        <field name="callreport_count"
+                                               class="oe_tab_count" readonly="1"/>
+                                        Records Found
+                                        <span class="oe_drop_down">
+                                            <i style="color: #fff !important; font-size: 16px;"
+                                               title="Search"
+                                               class="fa fa-caret-down dropdown"/>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div style="height: 200px; overflow-y: scroll;width: 100%;"
+                                     class="oe_details_tree">
+                                    <field name="callreport_ids">
+                                        <tree create="0" delete="0">
+                                            <field name="name" string="Name"/>
+                                            <field name="partner_id" string="Customer"/>
+                                            <field name="visit_date" string="Call Date"/>
+                                            <field name="ins_emp_id" string="Salesperson"/>
+                                            <button name="get_formview_action" string="NAVIGATE" type="object"
+                                                    class="btn-info"/>
+                                        </tree>
+                                    </field>
+                                </div>
+                            </div>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- actions opening views on models -->
+        <record model="ir.actions.act_window" id="master_search_action">
+            <field name="name">Search</field>
+            <field name="res_model">master.search</field>
+            <field name="view_mode">form</field>
+            <field name="context">{'active_test': False,
+                'search_default_filter_active': 1}
+            </field>
+        </record>
+
+        <!-- Search root menu -->
+        <menuitem id="master_search_root" name="Search"
+                  action="master_search_action"
+                  web_icon="call_reports,static/img/search_icon.png"
+                  sequence="2" groups="call_reports.master_search_read"/>
+
+        <record id="call_reports.master_search_root" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager'))]"/>
+        </record>
+    </data>
+</odoo>

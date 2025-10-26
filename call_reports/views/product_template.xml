@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_product_form_inherit" model="ir.ui.view">
+            <field name="name">product.template.inherit</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/*" position="before">
+                    <header>
+                        <button name="action_publish_product" string="Publish Product" type="object"
+                                class="oe_highlight" attrs="{'invisible':[('product_published','!=',False)]}"/>
+                    </header>
+                    <header>
+                        <button name="action_add_cover_company" string="Add Product to Company" type="object"
+                                class="oe_highlight" attrs="{'invisible':[('product_published','!=',True)]}"/>
+                    </header>
+                </xpath>
+                <notebook position="inside">
+                    <page string="Terms, Clauses &amp; Comments">
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="terms"/>
+                                    <field name="product_published" invisible="1"/>
+                                    <field name="product_linked" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="policy_clauses"/>
+                                </group>
+                                <group>
+                                    <field name="policy_comments"/>
+                                </group>
+                                <group>
+                                    <field name="minimum_policy_duration"/>
+                                    <field name="minimum_policy_duration_type"/>
+                                </group>
+                            </group>
+
+                        </form>
+                    </page>
+                    <page string="Technical" groups="call_reports.group_yebo_engineer">
+                        <form>
+                            <group>
+                                <field name="form_view" optional="show" readonly="0"/>
+                                <field name="policy_template" optional="show" readonly="0"/>
+                                <field name="quotation_template" optional="show" readonly="0"/>
+                                <field name="use_other_parameters"/>
+                                <field name="requires_underwriting"/>
+                                <field name="requires_discharge_voucher"/>
+                                <field name="discharge_voucher_template" readonly="0" attrs="{'invisible':[('requires_discharge_voucher','!=',True)]}"/>
+                                <field name="sub_asset"/>
+                                <field name="sub_asset_type"/>
+                                <field name="trip_type"/>
+                                <field name="coverId" readonly="0"/>
+                                <field name="insurercoverId" readonly="0"/>
+                                <field name="maintain_one_purchase_unit"/>
+                                <field name="api_external_name"/>
+                                <field name="product_sub_type"/>
+                                <field name="global_attribute"/>
+                                <field name="parent_child_type"/>
+                                <field name="modelling_method"/>
+                                <field name="payment_schedule"/>
+                                <field name="product_published"/>
+                                <field name="standard_tariff_commission" widget="percentage"/>
+                                <field name="management_fee_commission" widget="percentage"/>
+                                <field name="productId"/>
+                                <field name="productName"/>
+                                <field name="riskId"/>
+
+                            </group>
+                        </form>
+                    </page>
+                </notebook>
+                <data>
+                    <xpath expr="//button[@name='action_open_label_layout']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+                    <xpath expr="//field[@name='categ_id']" position="after">
+                        <field name="sub_asset" readonly="1"/>
+                        <field name="override_quote"/>
+                        <field name="instant_claim_payout"/>
+                        <field name="modelling_method_name" invisible="1"/>
+                        <field name="num_instant_threshold" attrs="{'invisible':[('instant_claim_payout','!=',True)]}"/>
+                        <field name="amount_instant_threshold"
+                               attrs="{'invisible':[('instant_claim_payout','!=',True)]}" widget='monetary'
+                               options="{'currency_field': 'currency_id'}"/>
+
+
+                    </xpath>
+                </data>
+            </field>
+        </record>
+
+        <record id="view_product_assets_import_tree" model="ir.ui.view">
+        <field name="name">product.sub.assets.import.tree</field>
+        <field name="model">product.sub.assets</field>
+        <field name="arch" type="xml">
+            <tree create="true">
+                                <field name="full_name" required="True"/>
+                                <field name="date_of_birth"/>
+                                <field name="c_relationship"/>
+                                <field name="asset_value" string="Assured Amount" widget='monetary'
+                                       options="{'currency_field': 'currency_id'}"/>
+                                <field name="premium" string="Premium" widget='monetary'
+                                       options="{'currency_field': 'currency_id'}"/>
+
+            </tree>
+        </field>
+    </record>
+
+    </data>
+
+
+</odoo>

@@ -1,0 +1,2024 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!--        TRAVEL COVERAGE GEOGRAPHICAL SCOPE - CORNERSTONE-->
+        <record id="cornerstone_coverage_scope_1" model="lov.others.type">
+            <field name="name">Schengen Only</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="cornerstone_coverage_scope_2" model="lov.others.type">
+            <field name="name">Europe</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="cornerstone_coverage_scope_3" model="lov.others.type">
+            <field name="name">Worldwide</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <record id="cornerstone_coverage_scope_child_3_1" model="lov.others.type">
+            <field name="name">Traveller</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_3_2" model="lov.others.type">
+            <field name="name">Pearl</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_3_3" model="lov.others.type">
+            <field name="name">Family</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_3_4" model="lov.others.type">
+            <field name="name">Economy</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_2_1" model="lov.others.type">
+            <field name="name">Schengen</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_2"/>
+        </record>
+
+
+        <!--        STUDENT CLASS-->
+        <record id="cornerstone_coverage_scope_student" model="lov.others.type">
+            <field name="name">Student</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <record id="cornerstone_coverage_scope_class_student_econ" model="lov.others.type">
+            <field name="name">Student Economy</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_student"/>
+        </record>
+        <record id="cornerstone_coverage_scope_class_student_classic" model="lov.others.type">
+            <field name="name">Student Classic</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_student"/>
+        </record>
+        <record id="cornerstone_coverage_scope_class_student_premium" model="lov.others.type">
+            <field name="name">Student Premium</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_student"/>
+        </record>
+
+        <!--        STUDENT COVER PLAN-->
+        <record id="cornerstone_coverage_scope_ww1_wide" model="lov.others.type">
+            <field name="name">WWide1</field>
+            <field name="lov_type">trip_coverage_scope_sub_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="cornerstone_coverage_scope_ww_wide" model="lov.others.type">
+            <field name="name">WWide</field>
+            <field name="lov_type">trip_coverage_scope_sub_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <!--        HAJJ CLASS-->
+        <record id="cornerstone_coverage_scope_hajj" model="lov.others.type">
+            <field name="name">Hajj &amp; Umrah Protection</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <!--        PRODUCTS-->
+
+        <record id="cornerstone_global_trip_age_record" model="product.template">
+            <field name="name">CORNERSTONE GLOBAL PRODUCTS</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="default_code">GLOBAL</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">CORNERSTONE GLOBAL PRODUCTS</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <record id="cornerstone_trip_europe_schegen" model="product.template">
+            <field name="name">Europe Schengen</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Europe Schengen</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_2"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_wwt" model="product.template">
+            <field name="name">Worldwide Traveller</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Worldwide Traveller</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_wwp" model="product.template">
+            <field name="name">Worldwide Pearl</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Worldwide Pearl</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_wwe" model="product.template">
+            <field name="name">Worldwide Economy</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Worldwide Economy</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_3"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_wwf" model="product.template">
+            <field name="name">Worldwide Family</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Worldwide Family</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+        <record id="cornerstone_trip_student" model="product.template">
+            <field name="name">Student Plan</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Student Plan</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_pilgr_plus" model="product.template">
+            <field name="name">Pilgrimage Plus</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Pilgrimage Plus</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_pilgr_basic" model="product.template">
+            <field name="name">Pilgrimage Basic</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Pilgrimage Basic</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_europe_pilgr_extra" model="product.template">
+            <field name="name">Pilgrimage Extra</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Pilgrimage Extra</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="form_view">call_reports.cornerstone_insurance_details_air_trip_intl_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="range_attribute" ref="call_reports.quot_range_type_3"/>
+            <field name="global_attribute" ref="call_reports.global_attribute_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+        <!--        VEHICLE INSURANCE-->
+        <record id="cornerstone_third_party_vehicle_insurance" model="product.template">
+            <field name="name">3rd Party Vehicle Insurance</field>
+            <field name="standard_price">15000</field>
+            <field name="list_price">15000</field>
+                        <field name="productId">1013</field>
+            <field name="riskId">V</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="quotation_percentage">0</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+        <record id="cornerstone_third_party_pmi" model="product.template">
+            <field name="name">Private Motor Individual</field>
+            <field name="productName">Private Motor Individual</field>
+            <field name="productId">1001</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">15000</field>
+            <field name="list_price">15000</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="quotation_percentage">0</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">3</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+        <record id="cornerstone_third_party_pmc" model="product.template">
+            <field name="name">Private Motor Corporate</field>
+            <field name="productName">Private Motor Corporate</field>
+            <field name="productId">1002</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">15000</field>
+            <field name="list_price">15000</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="quotation_percentage">0</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+		<record id="cornerstone_third_party_pmf" model="product.template">
+            <field name="name">Private Motor Fleet</field>
+            <field name="productName">Private Motor Fleet</field>
+            <field name="productId">1003</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">15000</field>
+            <field name="list_price">15000</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="quotation_percentage">0</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+		<record id="cornerstone_third_party_pm_en" model="product.template">
+            <field name="name">Private Motor - Enhanced</field>
+            <field name="productName">Private Motor - Enhanced</field>
+            <field name="productId">1004</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">15000</field>
+            <field name="list_price">15000</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="quotation_percentage">0</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+		<record id="cornerstone_third_party_pm_c_lt" model="product.template">
+            <field name="name">Private Motor Corporate - Long Term</field>
+            <field name="productName">Private Motor Corporate - Long Term</field>
+            <field name="productId">1005</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="quotation_percentage">7.5</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+<record id="cornerstone_third_party_pm_auto_c" model="product.template">
+            <field name="name">Private Motor - Auto Compact</field>
+            <field name="productName">Private Motor - Auto Compact</field>
+            <field name="productId">1006</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="quotation_percentage">7.5</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+
+		<record id="cornerstone_third_party_pm_carrying" model="product.template">
+            <field name="name">Commercial Motor Passenger Carrying - Own Use</field>
+            <field name="productName">Commercial Motor Passenger Carrying - Own Use</field>
+            <field name="productId">1010</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="quotation_percentage">7.5</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+
+		<record id="cornerstone_third_party_fleet_carrying" model="product.template">
+            <field name="name">Commercial Motor Fleet Passenger - Own Use</field>
+            <field name="productName">Commercial Motor Fleet Passenger - Own Use</field>
+            <field name="productId">1011</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="quotation_percentage">7.5</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+
+<record id="cornerstone_passenger_carrying_hire" model="product.template">
+            <field name="name">Commercial Motor Passenger Carrying (Hire)</field>
+            <field name="productName">Commercial Motor Passenger Carrying (Hire)</field>
+            <field name="productId">1012</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="quotation_percentage">7.5</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+
+<record id="cornerstone_commercial_motor_fleet_passenger_hire" model="product.template">
+            <field name="name">Commercial Motor Fleet - Passenger (Hire)</field>
+            <field name="productName">Commercial Motor Fleet - Passenger (Hire)</field>
+            <field name="productId">1013</field>
+            <field name="riskId">V</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVIB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="quotation_percentage">7.5</field>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="sub_attribute">Vehicle</field>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+
+
+
+
+
+
+
+
+
+
+
+        <record id="cornerstone_comp_vehicle_insurance_classic" model="product.template">
+            <field name="name">Comprehensive Vehicle Insurance Auto Classic and Plus</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+                        <field name="productId">1013</field>
+            <field name="riskId">V</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Comprehensive Vehicle Insurance Auto Classic and Plus</field>
+            <field name="summary">This is the cover for comprehensive car insurance premiums.
+                This is a variable cost and depends on the car value as well as other attributes. Refer to coverage.
+            </field>
+            <field name="default_code">CVICP</field>
+            <field name="override_quote">True</field>
+            <field name="quotation_percentage">5</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+Total Loss due to Accident.<br />
+Fire and Theft.<br />
+Damage to Part of Vehicle.<br />
+Flood.<br />
+Strikes.<br />
+Riots.<br />
+Civil Commotion.<br />
+Unlimited but reasonable liability to 3rd parties.<br />
+Specified upper limit to 3rd party property.<br />
+Specified upper limit for towing.<br />
+Specified upper limit for Medical expenses.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br /><br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">35</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/comp_vehicle.png"/>
+        </record>
+        <record id="cornerstone_comp_vehicle_insurance_uber" model="product.template">
+            <field name="name">Comprehensive Vehicle Insurance Auto Uber Classic</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+                        <field name="productId">1013</field>
+            <field name="riskId">V</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Comprehensive Vehicle Insurance Auto Uber Classic</field>
+            <field name="summary">This is the cover for comprehensive car insurance premiums.
+                This is a variable cost and depends on the car value as well as other attributes. Refer to coverage.
+            </field>
+            <field name="default_code">CVIU</field>
+            <field name="override_quote">True</field>
+            <field name="quotation_percentage">5.75</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+Total Loss due to Accident.<br />
+Fire and Theft.<br />
+Damage to Part of Vehicle.<br />
+Flood.<br />
+Strikes.<br />
+Riots.<br />
+Civil Commotion.<br />
+Unlimited but reasonable liability to 3rd parties.<br />
+Specified upper limit to 3rd party property.<br />
+Specified upper limit for towing.<br />
+Specified upper limit for Medical expenses.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br /><br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">35</field>
+            <field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/comp_vehicle.png"/>
+        </record>
+
+        <!--        LOCAL TRIP PRODUCTS-->
+        <record id="cornerstone_trip_travel_safeguard_air_compact" model="product.template">
+            <field name="name">Travel Safeguard Air Compact</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Air Compact</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_travel_safeguard_air_essential" model="product.template">
+            <field name="name">Travel Safeguard Air Essential</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Air Essential</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_travel_safeguard_air_gold" model="product.template">
+            <field name="name">Travel Safeguard Air Gold</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Air Gold</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_travel_safeguard_air_premium" model="product.template">
+            <field name="name">Travel Safeguard Air Premium</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Air Premium</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_travel_safeguard_road_essential" model="product.template">
+            <field name="name">Travel Safeguard Road Essential</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Road Essential</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_1"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_travel_safeguard_road_gold" model="product.template">
+            <field name="name">Travel Safeguard Road Gold</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Road Gold</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_1"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+        <record id="cornerstone_trip_travel_safeguard_road_platinum" model="product.template">
+            <field name="name">Travel Safeguard Road Platinum</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Travel Safeguard Road Platinum</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+			</p>]]></field>
+
+            <field name="policy_clauses"><![CDATA[<p>
+            Maximum of 92 consecutive days per trip
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_1"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+        <!--        LIFE INSURANCE-->
+        <record id="cornerstone_product_product_life_insure" model="product.template">
+            <field name="name">Life Insurance Plan</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Life Insurance Plan</field>
+            <field name="summary">This is for life insurance. Please refer to the coverage items</field>
+            <field name="default_code">LIPCO</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_4"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Death Only<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_life_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <!--    GADGET INSURANCE-->
+        <record id="cornerstone_gadget_insurance" model="product.template">
+            <field name="name">Gadget Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Gadget Insurance</field>
+            <field name="summary">This cover is for all gadgets and needs the gadget value to successfully calculate the
+                premium to be paid. Please refer to the coverage items
+            </field>
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">5000</field>
+            <field name="maximum_insureable_value">250000</field>
+            <field name="default_code">GADG</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_6"/>
+            <field name="range_attribute" ref="quot_range_type_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.
+<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.cornerstone_insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">40</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/iphone10.png"/>
+        </record>
+
+
+        <!--        TRAVEL COVERAGE GEOGRAPHICAL SCOPE - CORNERSTONE-->
+        <record id="cornerstone_coverage_scope_1" model="lov.others.type">
+            <field name="name">Schengen Only</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="cornerstone_coverage_scope_2" model="lov.others.type">
+            <field name="name">Europe</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+        <record id="cornerstone_coverage_scope_3" model="lov.others.type">
+            <field name="name">Worldwide</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <record id="cornerstone_coverage_scope_child_3_1" model="lov.others.type">
+            <field name="name">Traveller</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_3_2" model="lov.others.type">
+            <field name="name">Pearl</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_3_3" model="lov.others.type">
+            <field name="name">Family</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_3_4" model="lov.others.type">
+            <field name="name">Economy</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_3"/>
+        </record>
+        <record id="cornerstone_coverage_scope_child_2_1" model="lov.others.type">
+            <field name="name">Schengen</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_2"/>
+        </record>
+
+
+        <!--        STUDENT CLASS-->
+        <record id="cornerstone_coverage_scope_student" model="lov.others.type">
+            <field name="name">Student</field>
+            <field name="lov_type">trip_coverage_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+        </record>
+
+        <record id="cornerstone_coverage_scope_class_student_econ" model="lov.others.type">
+            <field name="name">Student Economy</field>
+            <field name="lov_type">trip_coverage_scope_child</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="many2one_id" ref="call_reports.cornerstone_coverage_scope_student"/>
+        </record>
+
+        <!--        TRAVEL COVERAGE PERIOD SCOPE - CORNERSTONE-->
+        <record id="cornerstone_period_europe_schegen_coverage_scope_1" model="lov.others.type">
+            <field name="name">Up to 7 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_2" model="lov.others.type">
+            <field name="name">Up to 10 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_3" model="lov.others.type">
+            <field name="name">Up to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_4" model="lov.others.type">
+            <field name="name">Up to 21 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_5" model="lov.others.type">
+            <field name="name">Up to 30 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_6" model="lov.others.type">
+            <field name="name">Up to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_7" model="lov.others.type">
+            <field name="name">Up to 60 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_8" model="lov.others.type">
+            <field name="name">Up to 92 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_9" model="lov.others.type">
+            <field name="name">Up to 180 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_10" model="lov.others.type">
+            <field name="name">Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+        <record id="cornerstone_period_europe_schegen_coverage_scope_11" model="lov.others.type">
+            <field name="name">Bi-Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_schegen"/>
+        </record>
+
+        <record id="cornerstone_period_europe_wwt_coverage_scope_1" model="lov.others.type">
+            <field name="name">Up to 7 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_2" model="lov.others.type">
+            <field name="name">Up to 10 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_3" model="lov.others.type">
+            <field name="name">Up to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_4" model="lov.others.type">
+            <field name="name">Up to 21 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_5" model="lov.others.type">
+            <field name="name">Up to 30 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_6" model="lov.others.type">
+            <field name="name">Up to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_7" model="lov.others.type">
+            <field name="name">Up to 60 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_8" model="lov.others.type">
+            <field name="name">Up to 92 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_9" model="lov.others.type">
+            <field name="name">Up to 180 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_10" model="lov.others.type">
+            <field name="name">Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+        <record id="cornerstone_period_europe_wwt_coverage_scope_11" model="lov.others.type">
+            <field name="name">Bi-Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwt"/>
+        </record>
+
+        <record id="cornerstone_period_europe_wwp_coverage_scope_1" model="lov.others.type">
+            <field name="name">Up to 7 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_2" model="lov.others.type">
+            <field name="name">Up to 10 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_3" model="lov.others.type">
+            <field name="name">Up to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_4" model="lov.others.type">
+            <field name="name">Up to 21 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_5" model="lov.others.type">
+            <field name="name">Up to 30 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_6" model="lov.others.type">
+            <field name="name">Up to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_7" model="lov.others.type">
+            <field name="name">Up to 60 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_8" model="lov.others.type">
+            <field name="name">Up to 92 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_9" model="lov.others.type">
+            <field name="name">Up to 180 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_10" model="lov.others.type">
+            <field name="name">Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+        <record id="cornerstone_period_europe_wwp_coverage_scope_11" model="lov.others.type">
+            <field name="name">Bi-Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwp"/>
+        </record>
+
+        <record id="cornerstone_period_europe_wwe_coverage_scope_1" model="lov.others.type">
+            <field name="name">Up to 7 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_2" model="lov.others.type">
+            <field name="name">Up to 10 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_3" model="lov.others.type">
+            <field name="name">Up to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_4" model="lov.others.type">
+            <field name="name">Up to 21 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_5" model="lov.others.type">
+            <field name="name">Up to 30 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_6" model="lov.others.type">
+            <field name="name">Up to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_7" model="lov.others.type">
+            <field name="name">Up to 60 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_8" model="lov.others.type">
+            <field name="name">Up to 92 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_9" model="lov.others.type">
+            <field name="name">Up to 180 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_10" model="lov.others.type">
+            <field name="name">Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+        <record id="cornerstone_period_europe_wwe_coverage_scope_11" model="lov.others.type">
+            <field name="name">Bi-Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwe"/>
+        </record>
+
+        <record id="cornerstone_period_europe_wwf_coverage_scope_1" model="lov.others.type">
+            <field name="name">Up to 7 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_2" model="lov.others.type">
+            <field name="name">Up to 10 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_3" model="lov.others.type">
+            <field name="name">Up to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_4" model="lov.others.type">
+            <field name="name">Up to 21 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_5" model="lov.others.type">
+            <field name="name">Up to 30 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_6" model="lov.others.type">
+            <field name="name">Up to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_7" model="lov.others.type">
+            <field name="name">Up to 60 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_8" model="lov.others.type">
+            <field name="name">Up to 92 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_9" model="lov.others.type">
+            <field name="name">Up to 180 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_10" model="lov.others.type">
+            <field name="name">Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+        <record id="cornerstone_period_europe_wwf_coverage_scope_11" model="lov.others.type">
+            <field name="name">Bi-Annual Multi-Trip</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_wwf"/>
+        </record>
+
+        <!--        HAJJ-->
+        <record id="cornerstone_period_hajj_coverage_scope_1" model="lov.others.type">
+            <field name="name">1 to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_plus"/>
+        </record>
+        <record id="cornerstone_period_hajj_coverage_scope_2" model="lov.others.type">
+            <field name="name">16 to 25 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_plus"/>
+        </record>
+        <record id="cornerstone_period_hajj_coverage_scope_3" model="lov.others.type">
+            <field name="name">26 to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_plus"/>
+        </record>
+
+        <record id="cornerstone_period_hajj_coverage_scope_11" model="lov.others.type">
+            <field name="name">1 to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_basic"/>
+        </record>
+        <record id="cornerstone_period_hajj_coverage_scope_12" model="lov.others.type">
+            <field name="name">16 to 25 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_basic"/>
+        </record>
+        <record id="cornerstone_period_hajj_coverage_scope_13" model="lov.others.type">
+            <field name="name">26 to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_basic"/>
+        </record>
+
+        <record id="cornerstone_period_hajj_coverage_scope_111" model="lov.others.type">
+            <field name="name">1 to 15 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_extra"/>
+        </record>
+        <record id="cornerstone_period_hajj_coverage_scope_121" model="lov.others.type">
+            <field name="name">16 to 25 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_extra"/>
+        </record>
+        <record id="cornerstone_period_hajj_coverage_scope_131" model="lov.others.type">
+            <field name="name">26 to 45 Days</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_europe_pilgr_extra"/>
+        </record>
+
+        <!--        STUDENT-->
+        <record id="cornerstone_period_student_1" model="lov.others.type">
+            <field name="name">6 Months Maximum</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_student"/>
+        </record>
+        <record id="cornerstone_period_student_2" model="lov.others.type">
+            <field name="name">9 Months Maximum</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_student"/>
+        </record>
+        <record id="cornerstone_period_student_3" model="lov.others.type">
+            <field name="name">1 Year Maximum</field>
+            <field name="lov_type">trip_coverage_period_scope</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="product_id" ref="call_reports.cornerstone_trip_student"/>
+        </record>
+
+    </data>
+</odoo>

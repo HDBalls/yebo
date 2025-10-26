@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_product_ranges_view_inherit" model="ir.ui.view">
+            <field name="name">product.ranges.view.inherit.page</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="call_reports.actuarial_model_view_form"/>
+            <field name="priority">203</field>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="Ranges" attrs="{'invisible': [('modelling_method_name', 'not in', ['Range', 'Percentage'])]}">
+                        <field name="range_lines">
+                            <tree>
+                                <field name="name"/>
+                                <!--                                <field name="parent_product"/>-->
+                                <field name="attribute"/>
+                                <field name="sub_attribute"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="insurance_list_price" widget='monetary'
+                                       options="{'currency_field': 'currency_id'}"/>
+                                <field name="surcharge_percentage"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <group string="Parent Attributes">
+                                        <field name="parent_product" readonly="1"/>
+                                        <field name="attribute_name"
+                                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                        <field name="sub_attribute"/>
+                                        <field name="trip_type_local"
+                                               attrs="{'invisible':[('sub_attribute', '!=', 'Travel')]}"/>
+                                        <field name="range_description"
+                                               attrs="{'invisible':[('sub_attribute', '=', 'Travel')]}" readonly="1"/>
+                                        <field name="insurance_list_price" widget='monetary'
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </group>
+                                    <group string="Contact Exclusions">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="attribute_name" invisible="1"/>
+                                        <field name="lower_integer_threshold" string="Lower Age Threshold"/>
+                                        <field name="upper_integer_threshold" string="Upper Age Threshold"/>
+                                        <field name="surcharge_percentage" attrs="{'invisible':[('trip_type_local', '=', 'local')]}"/>
+                                    </group>
+                                    <group string="Asset Value">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="attribute_name" invisible="1"/>
+                                        <field name="lower_float_value" string="Lower Asset Value"/>
+                                        <field name="upper_float_value" string="Upper Asset Value"/>
+                                    </group>
+                                    <group string="Fixed Value">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="attribute_name" invisible="1"/>
+                                        <field name="lower_float_value" string="Fixed Sum"/>
+<!--                                        <field name="upper_float_value" string="Upper Asset Value"/>-->
+                                    </group>
+                                    <group string="Static Variants">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="attribute_name" invisible="1"/>
+                                        <field name="trip_travellers" widget="radio" options="{'horizontal': true}"
+                                               attrs="{'invisible':[('trip_type_local', '!=', 'local')]}"/>
+                                        <field name="trip_direction" widget="radio" options="{'horizontal': true}"
+                                               attrs="{'invisible':[('trip_type_local', '!=', 'local')]}"/>
+                                        <field name="trip_scope_period"
+                                               attrs="{'invisible':[('trip_type_local', '=', 'local')]}" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                        <field name="trip_scope_destination"
+                                               attrs="{'invisible':[('trip_type_local', '=', 'local')]}" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                        <field name="trip_scope_class"
+                                               attrs="{'invisible':[('trip_type_local', '=', 'local')]}" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+
+                                    </group>
+                                    <group string="Child Percentages">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="attribute_name" invisible="1"/>
+                                        <field name="child_name" string="Child Name"/>
+                                        <field name="surcharge_percentage"/>
+                                    </group>
+                                </group>
+
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+    </data>
+</odoo>

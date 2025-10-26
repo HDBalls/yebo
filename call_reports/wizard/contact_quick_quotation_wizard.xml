@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="quick_quotation_wizard_view_form" model="ir.ui.view">
+            <field name="name">quick.quotation.wizard.view.form</field>
+            <field name="model">contact.quick.quotation.wizard</field>
+            <field name="priority">200</field>
+            <field name="arch" type="xml">
+                <form string="Content Details">
+<!--                    <header>-->
+<!--                        <button name="action_continue_quotation" string="Proceed" type="object"-->
+<!--                                class="oe_highlight"-->
+<!--                                attrs="{'invisible': ['&amp;',('product_id_asset', '=', False), ('product_id_asset_trip', '=', False)]}"/>-->
+<!--                    </header>-->
+                    <group>
+                        <group string="Cover Details">
+                            <field name="partner_company_id" invisible="1"/>
+                            <field name="asset_type_name" invisible="1"/>
+                            <field name="asset_type"
+                                   options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                                   required="1"/>
+                            <field name="trip_type"
+                                   attrs="{'required': [('asset_type_name','=','Trip')], 'invisible': [('asset_type_name','!=','Trip')]}" widget="radio" options="{'horizontal': true}"/>
+                            <field name="product_id_asset"
+                                   attrs="{'invisible':[('asset_type_name','=','Trip')], 'required':[('asset_type_name','!=','Trip')]}"
+                                   options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                            <field name="product_id_asset_trip"
+                                   attrs="{'invisible':[('asset_type_name','!=','Trip')], 'required':[('asset_type_name','=','Trip')]}"
+                                   options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        </group>
+                        <group string="Profile">
+                            <field name="partner_id" invisible="1"/>
+                            <field name="kyc_completed" widget="boolean_toggle"/>
+                            <field name="age"/>
+                            <field name="num_sales"/>
+                            <field name="num_active_policies"/>
+                            <field name="total_customer_factor_progress" widget="priority" readonly="1"
+                                           string="Customer Value"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_continue_quotation" string="Proceed" type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible': ['&amp;',('product_id_asset', '=', False), ('product_id_asset_trip', '=', False)]}"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="quick_quotation_wizard_create_action" model="ir.actions.act_window">
+            <field name="name">Quotation Creation</field>
+            <field name="res_model">contact.quick.quotation.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_company_management_inherit" model="ir.ui.view">
+            <field name="name">company.management.inherit.page</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+<!--                <field name="favicon" position="after">-->
+<!--                    <field name="watermark"/>-->
+<!--                    <field name="watermark_type" widget="radio" attrs="{'invisible': [('watermark', '=', False)]}"/>-->
+<!--                    <field name="content_text"-->
+<!--                           attrs="{'invisible': ['|','|',('watermark_type', '=', 'image'),('watermark_type', '=', 'logo'),('watermark', '=', False)]}"/>-->
+<!--                    <field name="font_size"-->
+<!--                           attrs="{'invisible': ['|','|',('watermark_type', '=', 'image'),('watermark_type', '=', 'logo'),('watermark', '=', False)]}"/>-->
+<!--                    <field name="color_picker" widget="color"-->
+<!--                           attrs="{'invisible': ['|','|',('watermark_type', '=', 'image'),('watermark_type', '=', 'logo'),('watermark', '=', False)]}"/>-->
+<!--                    <field name="background_image" widget="image"-->
+<!--                           attrs="{'invisible': ['|','|',('watermark_type', '=', 'text'),('watermark_type', '=', 'logo'),('watermark', '=', False)]}"/>-->
+<!--                    <field name="rotating_angle" attrs="{'invisible': [('watermark', '=', False)]}"/>-->
+<!--                </field>-->
+                <notebook position="inside">
+                    <page string="Management">
+                        <form>
+
+                            <group>
+                                <group string="Processes">
+                                    <field name="approval_on_claims" optional="show" readonly="0"
+                                           widget="boolean_toggle"/>
+                                    <field name="approval_on_quotations" optional="show" readonly="0"
+                                           widget="boolean_toggle"/>
+                                    <!--                                    <field name="approval_on_policies" optional="show" readonly="0"-->
+                                    <!--                                           widget="boolean_toggle"/>-->
+                                    <field name="generate_leads_from_quotations" optional="show"
+                                           widget="boolean_toggle"/>
+                                    <field name="auto_generate_so_from_quotations" optional="show"
+                                           widget="boolean_toggle"/>
+                                    <field name="auto_generate_invoice_from_so" optional="show"
+                                           attrs="{'readonly':[('auto_generate_so_from_quotations','!=',True)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="auto_confirm_invoice" optional="show"
+                                           attrs="{'readonly':[('auto_generate_invoice_from_so','!=',True)]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="online_signature" widget="boolean_toggle"/>
+                                    <field name="online_payment" widget="boolean_toggle"/>
+                                    <field name="auto_send_discharge_vouchers" optional="show" widget="boolean_toggle"/>
+
+
+                                </group>
+                                <group string="Company Thresholds">
+                                    <field name="recency_factor_threshold" readonly="0"/>
+                                    <field name="frequency_factor_threshold"/>
+                                    <field name="monetary_factor_threshold" readonly="1" widget='monetary'
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="claims_factor_threshold" widget="percentage"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="companyId" invisible="1"/>
+                                    <field name="ins_processed" invisible="1"/>
+                                </group>
+                            </group>
+                        </form>
+                    </page>
+                    <page string="Weightings">
+                        <form>
+                            <header>
+                                <button name="action_lock_weights" string="Lock" type="object"
+                                        class="oe_highlight" attrs="{'invisible':[('lock_weights','!=',False)]}"/>
+                                <button name="action_unlock_weights" string="Revise" type="object"
+                                        class="oe_highlight" attrs="{'invisible':[('lock_weights','!=',True)]}"/>
+                            </header>
+                            <group>
+                                <group string="Individuals">
+                                    <field name="lock_weights" invisible="1"/>
+                                    <field name="individual_recency_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="individual_frequency_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="individual_monetary_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="individual_satisfaction_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="individual_claims_factor_weighting" readonly="1" widget="percentage"/>
+                                </group>
+
+                                <group string="Companies">
+                                    <field name="corporate_recency_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="corporate_frequency_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="corporate_monetary_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="corporate_satisfaction_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="corporate_claims_factor_weighting" readonly="1" widget="percentage"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Products">
+                                    <field name="learning_product_weight_sales"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_product_weight_fraud"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_product_weight_claims" readonly="1" widget="percentage"/>
+                                    <field name="learning_product_weight_claims_lost"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_product_weight_claims_stolen"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_product_weight_claims_damaged" readonly="1"
+                                           widget="percentage"/>
+                                </group>
+
+                                <group string="Locations">
+                                    <field name="learning_location_weight_sales"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_location_weight_fraud"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_location_weight_claims" readonly="1" widget="percentage"/>
+                                    <field name="learning_location_weight_claims_lost"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_location_weight_claims_stolen"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="learning_location_weight_claims_damaged" readonly="1"
+                                           widget="percentage" attrs="{'readonly':[('lock_weights','!=',False)]}"/>
+                                </group>
+
+                                <group string="Fraud Recommendations">
+                                    <field name="fraud_document_alteration"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="fraud_claims_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="fraud_location_factor_weighting" widget="percentage"/>
+                                    <field name="fraud_product_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="fraud_rejected_claims_factor_weighting"
+                                           attrs="{'readonly':[('lock_weights','!=',False)]}" widget="percentage"/>
+                                    <field name="fraud_fraudulent_claims_factor_weighting"
+                                           widget="percentage" attrs="{'readonly':[('lock_weights','!=',False)]}"/>
+                                </group>
+                            </group>
+                        </form>
+                    </page>
+                    <page string="YaaS" groups="call_reports.group_yebo_engineer">
+                        <form>
+                            <header>
+                                <button name="action_reprocess" string="Reprocess" type="object" class="oe_highlight"/>
+                                <button name="create_company_parameters" string="Process Company" type="object" class="oe_highlight"/>
+                                <button name="action_publish_company" string="Publish"
+                                        type="object"
+                                        class="oe_highlight"
+                                        attrs="{'invisible':['|',('ins_processed','!=',True), ('companyId','!=',0)]}"/>
+
+                            </header>
+                            <group>
+                                <group>
+                                    <field name="companyId" invisible="0" readonly="0"/>
+                                    <field name="ins_processed" invisible="0" readonly="1"/>
+                                    <field name="demo_company" widget="boolean_toggle" invisible="0" readonly="0" string="Demo Mode"/>
+                                    <field name="generate_coa" widget="boolean_toggle"/>
+                                    <field name="load_demo_employees" widget="boolean_toggle" attrs="{'invisible':['|',('ins_processed','!=',False), ('demo_company','!=',True)]}"/>
+                                    <field name="email_suffix" attrs="{'invisible':['|',('load_demo_employees','!=',True), ('demo_company','!=',True)], 'readonly':[('demo_employees_loaded','!=',False)]}"/>
+                                    <field name="load_demo_customers" widget="boolean_toggle" attrs="{'invisible':['|',('ins_processed','!=',False), ('demo_company','!=',True)]}"/>
+                                    <field name="load_hospitals" widget="boolean_toggle" attrs="{'invisible':['|',('ins_processed','!=',False), ('demo_company','!=',True)]}"/>
+                                    <field name="load_products" widget="boolean_toggle" attrs="{'invisible':['|',('ins_processed','!=',False), ('demo_company','!=',True)]}"/>
+                                    <field name="process_approvals" widget="boolean_toggle" attrs="{'invisible':['|','|',('ins_processed','!=',False), ('demo_company','!=',True), ('load_products','!=',True)]}"/>
+                                    <field name="generate_stats" widget="boolean_toggle" attrs="{'invisible':['|',('ins_processed','!=',False), ('demo_company','!=',True)]}"/>
+                                    <field name="full_address" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="sequences_created" readonly="1"/>
+                                    <field name="coa_created" readonly="1"/>
+                                    <field name="demo_employees_loaded" readonly="1"/>
+                                    <field name="demo_customers_loaded" readonly="1"/>
+                                    <field name="products_loaded" readonly="1"/>
+                                    <field name="payment_account_id"/>
+                                    <field name="payment_bank"/>
+                                    <field name="broker_id"/>
+                                </group>
+                            </group>
+                        </form>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+    </data>
+</odoo>

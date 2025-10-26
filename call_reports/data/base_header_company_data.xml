@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="insurance_company_2" model="res.company">
+            <field name="name">CORNERSTONE INSURANCE</field>
+            <field name="demo_company">False</field>
+            <field name="street">21, Water Corporation Drive</field>
+            <field name="street2">Off Ligali Ayorinde Street</field>
+            <field name="city">Victoria Island</field>
+<!--            <field name="country_id" ref="base.ng"/>-->
+<!--            <field name="state_id" ref="LAG-NG"/>-->
+<!--            <field name="vat">TIN/04128763</field>-->
+<!--            <field name="company_registry">RC/6744577</field>-->
+            <field name="phone">01 280 6500</field>
+            <field name="mobile">+234 906 878 1329</field>
+            <field name="companyId">8</field>
+            <field name="email_suffix">@cornerstone.ng</field>
+            <field name="lock_weights">True</field>
+            <field name="payment_account_id">1112000001</field>
+            <field name="payment_bank">Zenith Bank</field>
+            <field name="broker_id">SG-0825</field>
+            <field name="auto_generate_so_from_quotations">True</field>
+            <field name="auto_generate_invoice_from_so">True</field>
+            <field name="auto_confirm_invoice">True</field>
+            <field name="email">ecare@cornerstone.com.ng</field>
+            <field name="website">https://cornerstone.com.ng/</field>
+            <field name="social_twitter">@cornerstoneng</field>
+            <field name="social_facebook">cornerstoneng</field>
+            <field name="social_github">cornerstoneng</field>
+            <field name="social_linkedin">cornerstoneng</field>
+            <field name="social_youtube">cornerstoneng</field>
+            <field name="social_instagram">cornerstoneng</field>
+            <field name="currency_id" ref="base.NGN"/>
+            <field name="favicon" type="base64"
+                   file="call_reports/static/img/cornerstone_logo.jpg"/>
+            <field name="logo" type="base64"
+                   file="call_reports/static/img/cornerstone_logo.jpg"/>
+                        <field name="stop_image" type="base64"
+                   file="call_reports/static/img/stop_img.jpg"/>
+            <field name="caution_image" type="base64"
+                   file="call_reports/static/img/caution_img.jpg"/>
+            <field name="go_image" type="base64"
+                   file="call_reports/static/img/go_img.jpg"/>
+        </record>
+        <record id="insurance_company_4" model="res.company">
+            <field name="name">LOGISTIC INSURANCE LIMITED</field>
+            <field name="demo_company">True</field>
+            <field name="street">90, Aminu Kano Street</field>
+            <field name="street2">Business District, Malali</field>
+<!--            <field name="city">Kaduna</field>-->
+<!--            <field name="country_id" ref="base.ng"/>-->
+            <field name="state_id" ref="KAD-NG"/>
+<!--            <field name="vat">TIN/04128763</field>-->
+<!--            <field name="company_registry">RC/6744577</field>-->
+            <field name="phone">+234 1 7685420</field>
+            <field name="mobile">+234 906 878 1329</field>
+            <field name="email">info@logisticinsurance.com.ng</field>
+            <field name="companyId">37</field>
+            <field name="lock_weights">True</field>
+            <field name="demo_employees_loaded">True</field>
+            <field name="demo_customers_loaded">True</field>
+            <field name="auto_generate_so_from_quotations">True</field>
+            <field name="auto_generate_invoice_from_so">True</field>
+            <field name="auto_confirm_invoice">True</field>
+            <field name="website">http://www.LogisticInsurance.com.ng</field>
+            <field name="social_twitter">@logistic_ins</field>
+            <field name="social_facebook">Logistic Insurance</field>
+            <field name="social_github">LogisticInsurance</field>
+            <field name="social_linkedin">LogisticInsurance</field>
+            <field name="social_youtube">LogisticInsLtd</field>
+            <field name="social_instagram">LogisticInsLtd</field>
+            <field name="currency_id" ref="base.NGN"/>
+            <field name="favicon" type="base64"
+                   file="call_reports/static/img/logistic_logo.jpg"/>
+            <field name="logo" type="base64"
+                   file="call_reports/static/img/logistic_logo.jpg"/>
+                        <field name="stop_image" type="base64"
+                   file="call_reports/static/img/stop_img.jpg"/>
+            <field name="caution_image" type="base64"
+                   file="call_reports/static/img/caution_img.jpg"/>
+            <field name="go_image" type="base64"
+                   file="call_reports/static/img/go_img.jpg"/>
+        </record>
+<record id="insurance_company_1" model="res.company">
+            <field name="name">NOOR TAKAFUL</field>
+            <field name="demo_company">False</field>
+            <field name="street">170, Gbagada Expressway</field>
+            <field name="city">Gbagada</field>
+<!--            <field name="country_id" ref="base.ng"/>-->
+<!--            <field name="state_id" ref="LAG-NG"/>-->
+<!--            <field name="vat">TIN/04128763</field>-->
+<!--            <field name="company_registry">RC/6744577</field>-->
+            <field name="phone">01 252 0010</field>
+            <field name="mobile">+234 809 944 4448</field>
+            <field name="companyId">13</field>
+            <field name="email_suffix">@noortakaful.com</field>
+            <field name="lock_weights">True</field>
+            <field name="auto_generate_so_from_quotations">True</field>
+            <field name="auto_generate_invoice_from_so">True</field>
+            <field name="auto_confirm_invoice">True</field>
+            <field name="email">help@noortakaful.ng</field>
+            <field name="website">https://noortakaful.ng/home</field>
+            <field name="social_twitter">@noortakafulng</field>
+            <field name="social_facebook">noortakafulng</field>
+            <field name="social_github">noortakafulng</field>
+            <field name="social_linkedin">noortakafulng</field>
+            <field name="social_youtube">noortakafulng</field>
+            <field name="social_instagram">noortakafulng</field>
+            <field name="currency_id" ref="base.NGN"/>
+            <field name="favicon" type="base64"
+                   file="call_reports/static/img/nt_logo.jpg"/>
+            <field name="logo" type="base64"
+                   file="call_reports/static/img/nt_logo.jpg"/>
+            <field name="stop_image" type="base64"
+                   file="call_reports/static/img/stop_img.jpg"/>
+            <field name="caution_image" type="base64"
+                   file="call_reports/static/img/caution_img.jpg"/>
+            <field name="go_image" type="base64"
+                   file="call_reports/static/img/go_img.jpg"/>
+        </record>
+        <record id="insurance_company_3" model="res.company">
+            <field name="name">NSIA INSURANCE</field>
+            <field name="demo_company">False</field>
+            <field name="street">3, Elsie Femi Pearse Street</field>
+            <field name="street2">P. O. Box 5061</field>
+            <field name="city">Victoria Island</field>
+<!--            <field name="country_id" ref="base.ng"/>-->
+<!--            <field name="state_id" ref="LAG-NG"/>-->
+<!--            <field name="vat">TIN/04128763</field>-->
+<!--            <field name="company_registry">RC/6744577</field>-->
+            <field name="phone">+234 809 720 9218</field>
+            <field name="mobile">+234 904 841 8896</field>
+            <field name="email">enquiry@nsiainsurance.com</field>
+            <field name="companyId">357</field>
+            <field name="email_suffix">@nsiainsurance.com</field>
+            <field name="lock_weights">True</field>
+            <field name="auto_generate_so_from_quotations">True</field>
+            <field name="auto_generate_invoice_from_so">True</field>
+            <field name="auto_confirm_invoice">True</field>
+            <field name="website">https://nsiainsurance.com/</field>
+            <field name="social_twitter">@nsiainsure</field>
+            <field name="social_facebook">NSIA-Insurance-Limited</field>
+            <field name="social_github">nsiainsure</field>
+            <field name="social_linkedin">nsiainsure</field>
+            <field name="social_youtube">nsiainsure</field>
+            <field name="social_instagram">nsiainsure</field>
+            <field name="currency_id" ref="base.NGN"/>
+            <field name="favicon" type="base64"
+                   file="call_reports/static/img/nsia_logo.jpg"/>
+            <field name="logo" type="base64"
+                   file="call_reports/static/img/nsia_logo.jpg"/>
+                        <field name="stop_image" type="base64"
+                   file="call_reports/static/img/stop_img.jpg"/>
+            <field name="caution_image" type="base64"
+                   file="call_reports/static/img/caution_img.jpg"/>
+            <field name="go_image" type="base64"
+                   file="call_reports/static/img/go_img.jpg"/>
+        </record>
+    </data>
+</odoo>

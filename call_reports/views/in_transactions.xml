@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="in_payments_view_form" model="ir.ui.view">
+        <field name="name">in.transactions.view.form</field>
+        <field name="model">in.transactions</field>
+        <field name="arch" type="xml">
+            <form string="Payments">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="policy_id"/>
+                            <field name="product_id"/>
+                            <field name="customer_name"/>
+                            <field name="ref"/>
+                            <field name="service_id"/>
+                            <field name="create_date"/>
+                            <field name="start_date"/>
+                            <field name="close_date"/>
+                            <field name="channel"/>
+                        </group>
+                        <group>
+                            <field name="payer_name"/>
+                            <field name="phone_number"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="email"/>
+                            <field name="payment_provider"/>
+                            <field name="service_id"/>
+                            <field name="amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="firs_amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="broker_amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="management_fee" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="total_premium" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="net_premium" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="in_payments_view_tree" model="ir.ui.view">
+        <field name="name">in.transactions.view.tree</field>
+        <field name="model">in.transactions</field>
+        <field name="arch" type="xml">
+            <tree string="Payments Tree">
+                <field name="policy_id"/>
+                <field name="product_id"/>
+                <field name="customer_name"/>
+                <field name="amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                <field name="ref"/>
+                <field name="create_date"/>
+                <field name="start_date"/>
+                <field name="close_date"/>
+                <field name="channel"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="company_id"/>
+                <field name="firs_amount" widget='monetary' options="{'currency_field': 'currency_id'}"/>
+                <field name="broker_amount" widget='monetary' options="{'currency_field': 'currency_id'}"/>
+                <field name="management_fee" widget='monetary' options="{'currency_field': 'currency_id'}"/>
+                <field name="total_premium" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+                <field name="net_premium" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="in_transactions_details_action" model="ir.actions.act_window">
+        <field name="name">ePayments</field>
+        <field name="res_model">in.transactions</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                No payments have been created.
+            </p>
+        </field>
+    </record>
+
+
+        <menuitem id="in_transactions_call_menu_action"
+                  name="eTransactions"
+                  web_icon="call_reports,static/description/assets/icons/flutterwave.png"
+                  action="in_transactions_details_action"
+                  sequence="10"/>
+</odoo>

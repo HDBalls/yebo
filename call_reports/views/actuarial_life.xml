@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="actuarial_life_view_tree" model="ir.ui.view">
+        <field name="name">actuarial.life.view.tree</field>
+        <field name="model">life.actuarial</field>
+        <field name="arch" type="xml">
+            <tree string="Actuarial Life Tree">
+                <field name="exact_age"/>
+                <field name="death_probability_m"/>
+                <field name="no_of_lives_m"/>
+                <field name="life_expectancy_m"/>
+                <field name="death_probability_f"/>
+                <field name="no_of_lives_f"/>
+                <field name="life_expectancy_f"/>
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

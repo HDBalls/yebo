@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+<!--        INCIDENT/CLAIM TYPES-->
+
+        <record id="nsia_incident_type_1" model="lov.others.type">
+            <field name="name">Accident</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="nsia_incident_type_2" model="lov.others.type">
+            <field name="name">Theft</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="nsia_incident_type_3" model="lov.others.type">
+            <field name="name">Damage</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="nsia_incident_type_4" model="lov.others.type">
+            <field name="name">Lost/Misplaced</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Gadget</field>
+        </record>
+        <record id="nsia_incident_type_5" model="lov.others.type">
+            <field name="name">Accident</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Vehicle</field>
+        </record>
+        <record id="nsia_incident_type_6" model="lov.others.type">
+            <field name="name">Theft</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Vehicle</field>
+        </record>
+        <record id="nsia_incident_type_7" model="lov.others.type">
+            <field name="name">Damage</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Vehicle</field>
+        </record>
+                <record id="nsia_incident_type_8" model="lov.others.type">
+            <field name="name">Death</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Life</field>
+        </record>
+        <record id="nsia_incident_type_9" model="lov.others.type">
+            <field name="name">Maturity</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Life</field>
+        </record>
+        <record id="nsia_incident_type_10" model="lov.others.type">
+            <field name="name">Surrender</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Life</field>
+        </record>
+        <record id="nsia_incident_type_11" model="lov.others.type">
+            <field name="name">Partial Withdrawal</field>
+            <field name="lov_type">incident_type</field>
+            <field name="company_id" ref="call_reports.insurance_company_3"/>
+            <field name="char_filter">Life</field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_contact_assets_view_inherit" model="ir.ui.view">
+            <field name="name">contact.assets.inherit.page</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority">203</field>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="Assets" attrs="{'invisible':[('count_assets','&lt;',1)]}">
+                        <field name="partner_assets_line">
+                            <tree>
+                                <field name="name"/>
+                                <field name="asset_type"/>
+                                <field name="asset_value" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" sum="Total Assets"/>
+                                <field name="currently_insured" widget="boolean_toggle" readonly="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <group>
+                                        <field name="asset_type_name" invisible="1"/>
+                                        <field name="asset_type" readonly="1"/>
+                                        <field name="name" readonly="1"/>
+                                        <field name="policy_id" readonly="1"/>
+                                        <field name="asset_value" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                        <field name="currently_insured" readonly="1" widget="boolean_toggle"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="insure_count" readonly="1"
+                                               attrs="{'invisible': [('insure_count', '=', 0)]}"/>
+                                    </group>
+                                    <group string="Details"
+                                           attrs="{'invisible': [('asset_type_name', '!=', 'Vehicle')]}">
+                                        <!--                                        <div class="oe_button_box" name="button_box"/>-->
+                                        <!--                                        <field name="image_128" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128'}"/>-->
+                                        <field name="vehicle_brand_name" readonly="1"/>
+                                        <field name="vehicle_model_name" readonly="1"
+                                               attrs="{'invisible': [('asset_type_name', '!=', True)]}"/>
+                                        <field name="license_plate" readonly="1"/>
+                                        <field name="vin_sn" readonly="1"/>
+                                        <field name="manufacture_year" readonly="1"/>
+                                    </group>
+                                    <group string="Details"
+                                           attrs="{'invisible': [('asset_type_name', '!=', 'Gadget')]}">
+                                        <field name="gadget_manufacturer" readonly="1"/>
+                                        <field name="gadget_type" readonly="1"/>
+                                        <field name="gadget_serial_number" readonly="1"/>
+                                    </group>
+                                </group>
+                                <footer>
+                                </footer>
+                            </form>
+
+                        </field>
+                    </page>
+                    <page string="Next of Kin">
+                        <field name="nok_ids">
+                            <tree>
+                                <field name="nok_surname"/>
+                                <field name="nok_first_name"/>
+                                <field name="nok_other_names"/>
+                                <field name="nok_title"/>
+                                <field name="nok_date_of_birth"/>
+                                <field name="nok_gender"/>
+                                <field name="nok_address"/>
+                                <field name="nok_email"/>
+                                <field name="nok_phone"/>
+                                <field name="nok_country_id"/>
+                                <field name="nok_state_id"/>
+                                <field name="nok_lga_id"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <group>
+                                        <field name="nok_surname"/>
+                                        <field name="nok_first_name"/>
+                                        <field name="nok_other_names"/>
+                                        <field name="nok_title"/>
+                                        <field name="nok_date_of_birth"/>
+                                    </group>
+                                    <group>
+                                        <field name="nok_gender"/>
+                                        <field name="nok_address"/>
+                                        <field name="nok_email"/>
+                                        <field name="nok_phone"/>
+                                        <field name="nok_country_id"/>
+                                        <field name="nok_state_id"/>
+                                        <field name="nok_lga_id"/>
+                                    </group>
+
+                                </group>
+
+                            </form>
+
+                        </field>
+                    </page>
+                </notebook>
+
+            </field>
+
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="ABI-NG" model="res.country.state">
+            <field name="name">ABIA</field>
+            <field name="code">ABI</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="ADA-NG" model="res.country.state">
+            <field name="name">ADAMAWA</field>
+            <field name="code">ADA</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="AKW-NG" model="res.country.state">
+            <field name="name">AKWA IBOM</field>
+            <field name="code">AKW</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="ANA-NG" model="res.country.state">
+            <field name="name">ANAMBRA</field>
+            <field name="code">ANA</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="BAU-NG" model="res.country.state">
+            <field name="name">BAUCHI</field>
+            <field name="code">BAU</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="BAY-NG" model="res.country.state">
+            <field name="name">BAYELSA</field>
+            <field name="code">BAY</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="BEN-NG" model="res.country.state">
+            <field name="name">BENUE</field>
+            <field name="code">BEN</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="BOR-NG" model="res.country.state">
+            <field name="name">BORNO</field>
+            <field name="code">BOR</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="CRO-NG" model="res.country.state">
+            <field name="name">CROSS RIVER</field>
+            <field name="code">CRO</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="DEL-NG" model="res.country.state">
+            <field name="name">DELTA</field>
+            <field name="code">DEL</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="EBO-NG" model="res.country.state">
+            <field name="name">EBONYI</field>
+            <field name="code">EBO</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="EDO-NG" model="res.country.state">
+            <field name="name">EDO</field>
+            <field name="code">EDO</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="EKI-NG" model="res.country.state">
+            <field name="name">EKITI</field>
+            <field name="code">EKI</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="ENU-NG" model="res.country.state">
+            <field name="name">ENUGU</field>
+            <field name="code">ENU</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="FCT-NG" model="res.country.state">
+            <field name="name">FCT</field>
+            <field name="code">FCT</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="GOM-NG" model="res.country.state">
+            <field name="name">GOMBE</field>
+            <field name="code">GOM</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="IMO-NG" model="res.country.state">
+            <field name="name">IMO</field>
+            <field name="code">IMO</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="JIG-NG" model="res.country.state">
+            <field name="name">JIGAWA</field>
+            <field name="code">JIG</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="KAD-NG" model="res.country.state">
+            <field name="name">KADUNA</field>
+            <field name="code">KAD</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="KAN-NG" model="res.country.state">
+            <field name="name">KANO</field>
+            <field name="code">KAN</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="KAT-NG" model="res.country.state">
+            <field name="name">KATSINA</field>
+            <field name="code">KAT</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="KEB-NG" model="res.country.state">
+            <field name="name">KEBBI</field>
+            <field name="code">KEB</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="KOG-NG" model="res.country.state">
+            <field name="name">KOGI</field>
+            <field name="code">KOG</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="KWA-NG" model="res.country.state">
+            <field name="name">KWARA</field>
+            <field name="code">KWA</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="LAG-NG" model="res.country.state">
+            <field name="name">LAGOS</field>
+            <field name="code">LAG</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="NAS-NG" model="res.country.state">
+            <field name="name">NASARAWA</field>
+            <field name="code">NAS</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="NIG-NG" model="res.country.state">
+            <field name="name">NIGER</field>
+            <field name="code">NIG</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="OGU-NG" model="res.country.state">
+            <field name="name">OGUN</field>
+            <field name="code">OGU</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="OND-NG" model="res.country.state">
+            <field name="name">ONDO</field>
+            <field name="code">OND</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="OSU-NG" model="res.country.state">
+            <field name="name">OSUN</field>
+            <field name="code">OSU</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="OYO-NG" model="res.country.state">
+            <field name="name">OYO</field>
+            <field name="code">OYO</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="PLA-NG" model="res.country.state">
+            <field name="name">PLATEAU</field>
+            <field name="code">PLA</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="RIV-NG" model="res.country.state">
+            <field name="name">RIVERS</field>
+            <field name="code">RIV</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="SOK-NG" model="res.country.state">
+            <field name="name">SOKOTO</field>
+            <field name="code">SOK</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="TAR-NG" model="res.country.state">
+            <field name="name">TARABA</field>
+            <field name="code">TAR</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="YOB-NG" model="res.country.state">
+            <field name="name">YOBE</field>
+            <field name="code">YOB</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+        <record id="ZAM-NG" model="res.country.state">
+            <field name="name">ZAMFARA</field>
+            <field name="code">ZAM</field>
+            <field name="country_id" ref="base.ng"/>
+        </record>
+
+
+    </data>
+</odoo>

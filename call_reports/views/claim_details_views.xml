@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="claim_details_view_form" model="ir.ui.view">
+        <field name="name">claim.details.view.form</field>
+        <field name="model">claim.details</field>
+        <field name="priority">9</field>
+        <field name="arch" type="xml">
+            <form string="Claim Details Form" create="False">
+                <header>
+                    <!--                    <button name="send_discharge_voucher_with_attachment" string="Send Voucher" type="object" class="oe_highlight"/>-->
+                    <button name="action_revise_claim_details" string="Edit" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', False), ('next_step', 'not in', ['new', 'fiu', 'awaiting_approval'])]}"/>
+                    <button name="action_lock_claim" string="LOCK" type="object" class="btn-success"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', False), ('next_step', 'in', ['paid', 'closed', 'denied'])]}"/>
+                    <button name="action_unlock_claim" string="UNLOCK" type="object" class="btn-danger"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'paid', 'closed', 'denied'])]}"/>
+                    <!--                    This button for claim approver-->
+                    <button name="action_create_bill" string="Send for Payment" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'fiu', 'closed', 'denied', 'paid'])]}"
+                            groups="call_reports.group_claim_approver"/>
+
+                    <!--                    This button for claim non-approver-->
+                    <button name="action_create_bill_instant" string="Send for Payment" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': ['|','|','|',('claim_locked', '!=', True), ('next_step', '!=', 'new'), ('count_ineligible', '!=', False), ('instant_payouts_enabled', '!=', True)]}"
+                            groups="call_reports.group_submit_instant_claims"/>
+
+                    <button name="action_assign_to_fiu" string="ASSIGN TO FIU" type="object" class="btn-danger"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'fiu', 'paid', 'approved_fiu', 'closed', 'denied'])]}"
+                            groups="call_reports.group_claim_approver"/>
+                    <button name="action_deny_claim" string="DENY CLAIM" type="object" class="btn-danger"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'fiu', 'paid', 'approved_fiu', 'closed', 'denied'])]}"
+                            groups="call_reports.group_claim_approver"/>
+                    <button name="action_request_approval" string="Send for Approval" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|','|',('claim_locked', '!=', True), ('next_step', '!=', 'new'), ('approval_needed', '!=', True)]}"
+                            groups="call_reports.group_submit_instant_claims"/>
+<!--                    <field name="stage_id" widget="statusbar" options="{'clickable': '0'}"/>-->
+                    <span class="o_form_label\" attrs="{'invisible': [('partner_kyc_complete','=', True)]}"
+                          style="background-color: #D26856; color: #FFD966;">NOTE! The customer has outstanding KYC
+                        requirements.
+                    </span>
+                    <span class="o_form_label\" attrs="{'invisible': [('count_ineligible', '!=', True)]}"
+                          style="background-color: #D26856; color: #FFFFFF;">The customer has made instant claims on
+                        this policy in the past.
+                    </span>
+
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Denied" bg_color="bg-danger"
+                            attrs="{'invisible': [('next_step', '!=', 'denied')]}"/>
+                    <widget name="web_ribbon" title="Sent to FIU" bg_color="bg-danger"
+                            attrs="{'invisible': [('next_step', '!=', 'fiu')]}"/>
+                    <widget name="web_ribbon" title="Closed" bg_color="bg-primary"
+                            attrs="{'invisible': [('next_step', '!=', 'closed')]}"/>
+                    <widget name="web_ribbon" title="Paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="insurance_id" options="{'no_create': True}"/>
+                            <field name="instant_payouts_enabled" readonly="1"
+                                   attrs="{'invisible': [('instant_payouts_enabled', '!=', True)]}"
+                                   widget="boolean_toggle"/>
+                            <field name="count_ineligible" invisible="1"/>
+                            <field name="amount_instant_threshold" invisible="1"/>
+                            <field name="num_instant_threshold" invisible="1"/>
+                            <field name="claim_locked" invisible="1"/>
+                            <field name="approval_required" invisible="1"/>
+                            <field name="approval_granted" invisible="1"/>
+                            <field name="approval_needed" invisible="1"/>
+                            <field name="partner_kyc_complete" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <label for="partner_id"/>
+                            <div class="o_row">
+                                <field name="partner_id"/>
+                                <button name="open_edit_popup_contact_quick_claim_view" class="fa fa-key" type="object"
+                                        string="INSIGHT" groups="call_reports.group_claim_approver"/>
+                            </div>
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email" context="{'gravatar_image': True}"/>
+                            <field name="policy_type"/>
+                            <field name="amount"/>
+                            <field name="ins_employee_id" widget="many2one_avatar_user" readonly="1"/>
+
+                            <field name="next_step" readonly="1" widget="badge" decoration-danger="next_step == 'fiu'"
+                                   decoration-primary="next_step == 'payment'" decoration-success="next_step == 'paid'"
+                                   decoration-warning="next_step == 'awaiting_approval'"
+                                   decoration-info="next_step == 'new'"/>
+                            <field name="date_claim_paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"
+                                   readonly="1"/>
+                            <field name="claim_rejected" widget="boolean_toggle"
+                                   attrs="{'invisible': [('claim_rejected', '!=', True)]}" readonly="1"/>
+                            <field name="sub_status" invisible="1"
+                                   readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_claimed" readonly="1"/>
+                            <field name="incident_date" readonly="1"/>
+                            <field name="incident_type" readonly="1"/>
+                            <field name="incident_type_name" invisible="1"/>
+                            <field name="policy_type_group" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="partner_id_type" invisible="1"/>
+                            <field name="requires_discharge_voucher" invisible="1"/>
+                            <field name="claim_amount" widget='monetary' string="Claim Amount"
+                                   options="{'currency_field': 'currency_id'}"
+                                   readonly="1"/>
+                            <field name="claim_amount_adjusted" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"
+                                   attrs="{'readonly': [('claim_locked', '!=', False)]}"
+                                   groups="call_reports.group_claim_approver"/>
+                            <field name="final_amount" widget='monetary' string="Amount Paid"
+                                   options="{'currency_field': 'currency_id'}"
+                                   readonly="1" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                            <field name="date_claim_paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                            <field name="invoice_id" invisible="1"/>
+
+                            <field name="incident_occurred" readonly="1"/>
+
+                            <field name="ins_employee_id_claim" widget="many2one_avatar_user" readonly="0"
+                                   domain="[('department_id','=','Claims'), ('company_id','=', company_id)]"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Incident Description &#38; Comments">
+                            <group>
+                                <group string="Incident Description">
+                                    <field name="incident_description"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)]}"/>
+                                </group>
+                                <group string="Additional Comments">
+                                    <field name="note_field" attrs="{'readonly': [('claim_locked', '!=', False)]}"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <page string="Documents">
+                            <header>
+                                <button name="send_discharge_voucher_with_attachment" string="Send Discharge Voucher"
+                                        type="object" class="oe_highlight"
+                                        attrs="{'invisible': ['|',('requires_discharge_voucher', '=', False), ('claim_locked', '!=', True)]}" groups="call_reports.group_claim_approver"/>
+                            </header>
+                            <group>
+
+                                <group string="Checklist">
+                                    <field name="claims_form"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)]}" widget="boolean_toggle"/>
+                                    <field name="passport_photographs"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="discharge_voucher"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('policy_type_group', 'not in', ['Life'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="medical_cert_of_cod"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="burial_cert"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="police_report"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death', 'Theft', 'Accident'])]}"
+                                           widget="boolean_toggle"/>
+                                </group>
+                                <group string="Documents">
+                                    <field name="attachment_ids" widget="many2many_binary" class="oe_inline"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)]}"/>
+                                </group>
+                            </group>
+
+                        </page>
+
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="claim_details_view_tree" model="ir.ui.view">
+        <field name="name">claim.details.view.tree</field>
+        <field name="model">claim.details</field>
+        <field name="arch" type="xml">
+            <tree string="Claim Details Tree" create="False">
+                <field name="claim_locked" invisible="1"/>
+                <field name="name"/>
+                <field name="insurance_id" string="Policy"/>
+                <field name="ins_employee_id" widget="many2one_avatar_user" readonly="1"/>
+                <field name="ins_employee_id_claim" widget="many2one_avatar_user" readonly="1"/>
+                <field name="partner_id"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="claim_amount" widget='monetary' string="Claim Amount"
+                       options="{'currency_field': 'currency_id'}" sum="Total Claims"/>
+                <field name="amount" sum="Total Premium"/>
+                <field name="next_step" readonly="1" widget="badge" decoration-danger="next_step == 'fiu'"
+                       decoration-primary="next_step == 'payment'" decoration-success="next_step == 'paid'"
+                       decoration-warning="next_step == 'awaiting_approval'" decoration-info="next_step == 'new'"
+                       decoration-muted="next_step == 'approved_fiu'"/>
+                <field name="sub_status" readonly="1" widget="badge" decoration-danger="sub_status == 'Customer Update'"
+                       decoration-primary="sub_status == 'In Progress'" decoration-success="sub_status == 'Done'"
+                       decoration-warning="sub_status == 'Awaiting Customer'" optional="hide"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="insurance_details_claim_popup_form" model="ir.ui.view">
+        <field name="name">insurance.details.claim.popup.view.form</field>
+        <field name="model">claim.details</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Claim Details Form">
+                <group>
+                    <group>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="name" readonly="1"/>
+                        <field name="incident_type"
+                               options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                               domain="[('company_id','=',company_id), ('char_filter','=',policy_type_group)]"/>
+                        <field name="incident_date"/>
+                        <field name="claim_amount" widget='monetary' string="Claim Amount"
+                               options="{'currency_field': 'currency_id'}"/>
+                        <field name="incident_occurred"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="policy_type_group" invisible="1"/>
+                        <!--                        <field name="account_id" widget="selection"/>-->
+
+                    </group>
+                    <group string="Incident Details">
+                        <field name="incident_description"/>
+                    </group>
+                    <group string="Payment Bank" groups="call_reports.group_insurance_operations">
+                        <field name="account_id" nolabel="1" colspan="2">
+                            <tree>
+                                <field name="sequence" widget="handle"/>
+                                <field name="bank_id"/>
+                                <field name="acc_number"/>
+                                <field name="selected_account" widget="boolean_toggle"/>
+                                <field name="acc_holder_name" invisible="1"/>
+                            </tree>
+                        </field>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_rec_cancel_record" string="Cancel Claim" type="object" class="oe_highlight"/>
+                    <button name="action_open_claim" string="Submit Claim" type="object" class="oe_highlight" groups="call_reports.group_claims_operations"/>
+                    <button name="action_open_claim_sr" string="Submit Claim" type="object" class="oe_highlight" groups="call_reports.group_insurance_customer_care"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="claim_details_view_form" model="ir.ui.view">
+        <field name="name">claim.details.view.form</field>
+        <field name="model">claim.details</field>
+        <field name="priority">9</field>
+        <field name="arch" type="xml">
+            <form string="Claim Details Form" create="False">
+                <header>
+
+                    <!--                    <button name="send_discharge_voucher_with_attachment" string="Send Voucher" type="object" class="oe_highlight"/>-->
+                    <button name="action_revise_claim_details" string="Edit" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', False), ('next_step', 'not in', ['new'])]}"/>
+                    <button name="action_lock_claim" string="LOCK" type="object" class="btn-success"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', False), ('next_step', 'in', ['paid', 'closed', 'denied'])]}"/>
+                    <button name="action_unlock_claim" string="UNLOCK" type="object" class="btn-danger"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'paid', 'closed', 'denied'])]}"/>
+                    <!--                    This button for claim approver-->
+                    <button name="action_create_bill" string="Send for Payment" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'fiu', 'closed', 'denied', 'paid'])]}"
+                            groups="call_reports.group_claim_approver"/>
+
+                    <!--                    This button for claim non-approver-->
+                    <button name="action_create_bill_instant" string="Send for Payment" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': ['|','|','|',('claim_locked', '!=', True), ('next_step', '!=', 'new'), ('count_ineligible', '!=', False), ('instant_payouts_enabled', '!=', True)]}"
+                            groups="call_reports.group_submit_instant_claims"/>
+
+                    <button name="action_assign_to_fiu" string="ASSIGN TO FIU" type="object" class="btn-danger"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'fiu', 'paid', 'approved_fiu', 'closed', 'denied'])]}"
+                            groups="call_reports.group_claim_approver"/>
+                    <button name="action_deny_claim" string="DENY CLAIM" type="object" class="btn-danger"
+                            attrs="{'invisible': ['|',('claim_locked', '!=', True), ('next_step', 'in', ['payment', 'fiu', 'paid', 'approved_fiu', 'closed', 'denied'])]}"
+                            groups="call_reports.group_claim_approver"/>
+                    <button name="action_request_approval" string="Send for Approval" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|','|',('claim_locked', '!=', True), ('next_step', '!=', 'new'), ('approval_needed', '!=', True)]}"
+                            groups="call_reports.group_submit_instant_claims"/>
+                    <field name="stage_id" readonly="1" widget="statusbar" options="{'clickable': False}" attrs="{'invisible': [('claim_locked', '!=', False)]}"/>
+
+                    <span class="o_form_label\" attrs="{'invisible': [('partner_kyc_complete','=', True)]}"
+                          style="background-color: #D26856; color: #FFD966;">NOTE! The customer has outstanding KYC
+                        requirements.
+                    </span>
+                    <span class="o_form_label\" attrs="{'invisible': [('count_ineligible', '!=', True)]}"
+                          style="background-color: #D26856; color: #FFFFFF;">The customer has made instant claims on
+                        this policy in the past.
+                    </span>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Denied" bg_color="bg-danger"
+                            attrs="{'invisible': [('next_step', '!=', 'denied')]}"/>
+                    <widget name="web_ribbon" title="Sent to FIU" bg_color="bg-danger"
+                            attrs="{'invisible': [('next_step', '!=', 'fiu')]}"/>
+                    <widget name="web_ribbon" title="Closed" bg_color="bg-primary"
+                            attrs="{'invisible': [('next_step', '!=', 'closed')]}"/>
+                    <widget name="web_ribbon" title="Paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="insurance_id" options="{'no_create': True}"/>
+                            <field name="instant_payouts_enabled" readonly="1"
+                                   attrs="{'invisible': [('instant_payouts_enabled', '!=', True)]}"
+                                   widget="boolean_toggle"/>
+                            <field name="count_ineligible" invisible="1"/>
+                            <field name="amount_instant_threshold" invisible="1"/>
+                            <field name="num_instant_threshold" invisible="1"/>
+                            <field name="claim_locked" invisible="1"/>
+                            <field name="approval_required" invisible="1"/>
+                            <field name="approval_granted" invisible="1"/>
+                            <field name="approval_needed" invisible="1"/>
+                            <field name="partner_kyc_complete" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <label for="partner_id"/>
+                            <div class="o_row">
+                                <field name="partner_id"/>
+                                <button name="open_edit_popup_contact_quick_claim_view" class="fa fa-key" type="object"
+                                        string="INSIGHT" groups="call_reports.group_claim_approver"/>
+                            </div>
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email" context="{'gravatar_image': True}"/>
+                            <field name="policy_type"/>
+                            <field name="amount"/>
+                            <field name="ins_employee_id" widget="many2one_avatar_user" readonly="1"/>
+
+                            <field name="next_step" readonly="1" widget="badge" decoration-danger="next_step == 'fiu'"
+                                   decoration-primary="next_step == 'payment'" decoration-success="next_step == 'paid'"
+                                   decoration-warning="next_step == 'awaiting_approval'"
+                                   decoration-info="next_step == 'new'"/>
+                            <field name="date_claim_paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"
+                                   readonly="1"/>
+                            <field name="claim_rejected" widget="boolean_toggle"
+                                   attrs="{'invisible': [('claim_rejected', '!=', True)]}" readonly="1"/>
+                            <field name="sub_status" invisible="1"
+                                   readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_claimed" readonly="1"/>
+                            <field name="incident_date" readonly="1"/>
+                            <field name="incident_type" readonly="1"/>
+                            <field name="incident_type_name" invisible="1"/>
+                            <field name="policy_type_group" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="partner_id_type" invisible="1"/>
+                            <field name="requires_discharge_voucher" invisible="1"/>
+                            <field name="claim_amount" widget='monetary' string="Claim Amount"
+                                   options="{'currency_field': 'currency_id'}"
+                                   readonly="1"/>
+                            <field name="claim_amount_adjusted" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"
+                                   attrs="{'readonly': [('claim_locked', '!=', False)]}"
+                                   groups="call_reports.group_claim_approver"/>
+                            <field name="final_amount" widget='monetary' string="Amount Paid"
+                                   options="{'currency_field': 'currency_id'}"
+                                   readonly="1" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                            <field name="date_claim_paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                            <field name="invoice_id" invisible="1"/>
+                            <field name="incident_occurred" readonly="1"/>
+                            <field name="create_uid" widget="many2one_avatar_user" readonly="1"/>
+                            <field name="ins_employee_id_claim" widget="many2one_avatar_user" readonly="0"
+                                   domain="[('department_id','=','Claims'), ('company_id','=', company_id)]"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Incident Description &#38; Comments">
+                            <group>
+                                <group string="Incident Description">
+                                    <field name="incident_description"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)]}"/>
+                                </group>
+                                <group string="Additional Comments">
+                                    <field name="note_field" attrs="{'readonly': [('claim_locked', '!=', False)]}"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <page string="Documents">
+                            <header>
+                                <button name="send_discharge_voucher_with_attachment" string="Send Discharge Voucher"
+                                        type="object" class="oe_highlight"
+                                        attrs="{'invisible': ['|',('requires_discharge_voucher', '=', False), ('claim_locked', '!=', True)]}" groups="call_reports.group_claim_approver"/>
+                            </header>
+                            <group>
+
+                                <group string="Checklist">
+                                    <field name="claims_form"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)]}" widget="boolean_toggle"/>
+                                    <field name="passport_photographs"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="discharge_voucher"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('policy_type_group', 'not in', ['Life'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="medical_cert_of_cod"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="burial_cert"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death'])]}"
+                                           widget="boolean_toggle"/>
+                                    <field name="police_report"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)], 'invisible': [('incident_type_name', 'not in', ['Death', 'Theft', 'Accident'])]}"
+                                           widget="boolean_toggle"/>
+                                </group>
+                                <group string="Documents">
+                                    <field name="attachment_ids" widget="many2many_binary" class="oe_inline"
+                                           attrs="{'readonly': [('claim_locked', '!=', False)]}"/>
+                                </group>
+                            </group>
+
+                        </page>
+
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="cc_quick_claim_details_view_form" model="ir.ui.view">
+        <field name="name">cc.quick.claim.details.view.form</field>
+        <field name="model">claim.details</field>
+        <field name="priority">900</field>
+        <field name="arch" type="xml">
+            <form string="Claim Details" create="False">
+
+
+
+                    <group>
+
+                        <group string="Details">
+                            <field name="policy_type" readonly="1"/>
+                            <field name="date_claimed" readonly="1"/>
+                            <field name="incident_date" readonly="1"/>
+                            <field name="incident_type" readonly="1"/>
+                            <field name="incident_type_name" invisible="1"/>
+                            <field name="policy_type_group" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="partner_id_type" invisible="1"/>
+                            <field name="claim_amount" widget='monetary' string="Claim Amount"
+                                   options="{'currency_field': 'currency_id'}"
+                                   readonly="1"/>
+
+
+                            <field name="incident_occurred" readonly="1"/>
+
+
+
+                        </group>
+                        <group string="Current Status">
+                            <field name="next_step" readonly="1"/>
+                            <field name="date_claim_paid" attrs="{'invisible': [('next_step', '!=', 'paid')]}"/>
+                        </group>
+                    </group>
+
+            </form>
+        </field>
+    </record>
+    <record id="claims_view_activity" model="ir.ui.view">
+    <field name="name">claims.view.model.activity</field>
+    <field name="model">claim.details</field>
+    <field name="arch" type="xml">
+        <activity string="Claims Activities">
+            <templates>
+                <div t-name="activity-box">
+                    <div>
+                        <field name="currency_id" invisible="1" style="color:white ! important;"/>
+                        <div>
+                                    <strong>
+                                        <field name="name" display="full"/>
+                                    </strong>
+                                </div>
+<!--                        <field name="name" display="full"/>-->
+                        <field name="partner_id" display="full"/>
+                        <field name="claim_amount" display="full" widget='monetary' options="{'currency_field': 'currency_id'}"/>
+                        <field name="sub_status" display="full"/>
+
+                    </div>
+                </div>
+            </templates>
+        </activity>
+    </field>
+</record>
+       <record id="view_claim_kanban" model="ir.ui.view">
+        <field name="name">view.claim.kanban</field>
+        <field name="model">claim.details</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_kanban_small_column" quick_create="false"
+                    create="false" group_create="0">
+                <field name="color"/>
+                <field name="name"/>
+                <field name="next_step"/>
+                <field name="sub_status"/>
+                <field name="stage_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+<!--                <progressbar field="stage_id" colors='{"planned": "success", "today": "warning", "overdue": "danger"}'-->
+<!--                        sum_field="expected_revenue" recurring_revenue_sum_field="recurring_revenue_monthly"-->
+<!--                        help="This bar allows to filter the opportunities based on scheduled activities."/>-->
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{kanban_color(record.color.raw_value)} oe_kanban_global_click">
+                            <div class="o_dropdown_kanban dropdown">
+                                <a role="button" class="dropdown-toggle o-no-caret btn" data-toggle="dropdown" href="#"
+                                   aria-label="Dropdown menu" title="Dropdown menu">
+                                    <span class="fa fa-ellipsis-v"/>
+                                </a>
+                                <div class="dropdown-menu" role="menu">
+                                    <t t-if="widget.editable">
+                                        <a role="menuitem" type="edit" class="dropdown-item">Edit...</a>
+                                    </t>
+                                    <t t-if="widget.deletable">
+                                        <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                    </t>
+                                    <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                </div>
+                            </div>
+                            <div class="oe_kanban_content">
+                                <div>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                                <div class="text-muted">
+                                    <strong>
+                                    <field name="next_step" style="color:blue ! important;"/>
+                                    </strong>
+                                </div>
+                                <div class="text-muted">
+                                    <a>Customer : </a>
+                                    <field name="partner_id"/>
+
+                                </div>
+
+                                <div class="text-muted">
+                                    <a>Cover : </a>
+                                    <field name="policy_type"/>
+                                </div>
+                                <div class="text-muted">
+                                    <a>Incident : </a>
+                                    <field name="incident_type"/>
+                                </div>
+                                <br></br>
+                                <div>
+                                    <a>Amount : </a>
+                                    <field name="claim_amount" widget='monetary'
+                                   options="{'currency_field': 'currency_id'}"
+                                   readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_claim_stage_form" model="ir.ui.view">
+        <field name="name">claim.stage.form</field>
+        <field name="model">claim.stage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="sequence"/>
+                        <field name="closing_stage"/>
+                        <field name="color"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_claim_stage_tree" model="ir.ui.view">
+        <field name="name">claim.stage.tree</field>
+        <field name="model">claim.stage</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="sequence"/>
+                <field name="closing_stage"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

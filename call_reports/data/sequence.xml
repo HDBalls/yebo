@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    <data noupdate="1">-->
+        <record id="sequence_call_report" model="ir.sequence">
+            <field name="name">Call Reports Sequence</field>
+            <field name="code">call.report</field>
+            <field name="prefix">CR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment" eval="1"/>
+            <field name="company_id" eval="True"/>
+        </record>
+
+        <record id="sequence_help_ticket_seq" model="ir.sequence">
+            <field name="name">Helpdesk</field>
+            <field name="code">help.ticket</field>
+            <field name="prefix">TKT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment" eval="1"/>
+            <field name="company_id" eval="True"/>
+        </record>
+
+        <record id="sequence_help_ticket_inv_seq" model="ir.sequence">
+            <field name="name">Helpdesk Invoices</field>
+            <field name="code">ticket.invoice</field>
+            <field name="prefix">INV/TKT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment" eval="1"/>
+            <field name="company_id" eval="True"/>
+        </record>
+        <record id="insurance_details_sequence" model="ir.sequence">
+            <field name="name">Insurance Policy</field>
+            <field name="code">insurance.policy</field>
+            <field name="prefix">INS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment" eval="1"/>
+            <field name="company_id" eval="True"/>
+        </record>
+
+        <record id="claim_details_sequence" model="ir.sequence">
+            <field name="name">Claim Details</field>
+            <field name="code">claim.details</field>
+            <field name="prefix">CLM/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment" eval="1"/>
+            <field name="company_id" eval="True"/>
+        </record>
+
+        <record id="endorsements_sequence" model="ir.sequence">
+            <field name="name">Endorsements</field>
+            <field name="code">endorsements</field>
+            <field name="prefix">ED/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment" eval="1"/>
+            <field name="company_id" eval="True"/>
+        </record>
+<!--    </data>-->
+</odoo>

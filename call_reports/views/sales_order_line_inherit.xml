@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--    <record id="view_sales_order_line_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">sales.order.line.inherit</field>-->
+    <!--        <field name="model">sale.order.line</field>-->
+    <!--        <field name="inherit_id" ref="sale.view_order_line_tree"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//form/sheet/notebook/page[1]/field[@name='tax_id']" position="after">-->
+    <!--                <field name="line_asset_type" optional="show"/>-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="view_sales_order_line_inherit" model="ir.ui.view">
+        <field name="name">inherit.sale.order.line.form.view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="50"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[2]" position="after">
+                <field name="line_asset_type" invisible="1"/>
+<!--                <attribute name="domain">[('line_asset_type', '=', parent.asset_type)]</attribute>-->
+            </xpath>
+            <xpath expr="//field[@name='customer_lead']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+            <xpath expr="//field[@name='product_uom_qty']" position="attributes">
+                        <attribute name="invisible">True</attribute>
+                    </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

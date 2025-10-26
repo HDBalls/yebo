@@ -1,0 +1,1510 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+        <!--        PRODUCT API NAMES-->
+        <record id="product_api_trip_bundle" model="product.api.names">
+            <field name="name">Trip Bundle Insurance</field>
+        </record>
+        <record id="product_api_asset" model="product.api.names">
+            <field name="name">Asset Insurance</field>
+        </record>
+        <record id="product_api_life" model="product.api.names">
+            <field name="name">Life Insurance</field>
+        </record>
+        <record id="product_api_vehicle" model="product.api.names">
+            <field name="name">Vehicle Insurance</field>
+        </record>
+        <record id="product_api_accident" model="product.api.names">
+            <field name="name">Accident Insurance</field>
+        </record>
+        <record id="product_api_home" model="product.api.names">
+            <field name="name">Home Insurance</field>
+        </record>
+        <record id="product_api_medical" model="product.api.names">
+            <field name="name">Medical Insurance</field>
+        </record>
+        <record id="product_api_travel" model="product.api.names">
+            <field name="name">Travel Insurance</field>
+        </record>
+
+
+        <!--        PRODUCT SUB TYPE NAMES-->
+        <record id="product_sub_type_vehi" model="product.sub.type">
+            <field name="name">Vehicle</field>
+        </record>
+
+        <record id="product_sub_type_home" model="product.sub.type">
+            <field name="name">Home</field>
+        </record>
+        <record id="product_sub_type_trip" model="product.sub.type">
+            <field name="name">Trip</field>
+        </record>
+        <record id="product_sub_type_gadget" model="product.sub.type">
+            <field name="name">Gadget</field>
+        </record>
+        <record id="product_sub_type_health" model="product.sub.type">
+            <field name="name">Health</field>
+        </record>
+        <record id="product_sub_type_life" model="product.sub.type">
+            <field name="name">Life</field>
+        </record>
+        <record id="product_sub_type_accid" model="product.sub.type">
+            <field name="name">Accident</field>
+        </record>
+
+
+        <!--        INSURANCE BASE PRODUCTS-->
+        <!--VEHICLE INSURANCE-->
+        <record id="product_product_comp_vehicle_insurance_1" model="product.template">
+            <field name="name">Comprehensive Vehicle Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Comprehensive Vehicle Insurance</field>
+            <field name="summary">This is the cover for comprehensive car insurance premiums.
+                This is a variable cost and depends on the car value as well as other attributes. Refer to coverage.</field>
+            <field name="default_code">CVI</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_4"/>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+Total Loss due to Accident.<br />
+Fire and Theft.<br />
+Damage to Part of Vehicle.<br />
+Flood.<br />
+Strikes.<br />
+Riots.<br />
+Civil Commotion.<br />
+Unlimited but reasonable liability to 3rd parties.<br />
+Specified upper limit to 3rd party property.<br />
+Specified upper limit for towing.<br />
+Specified upper limit for Medical expenses.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br /><br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+<field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">35</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/comp_vehicle.png"/>
+        </record>
+
+        <record id="product_product_third_party_vehicle_insurance" model="product.template">
+            <field name="name">3rd Party Vehicle Insurance</field>
+            <field name="standard_price">15000</field>
+            <field name="list_price">15000</field>
+            <field name="standard_tariff_commission">0.125</field>
+            <field name="management_fee_commission">0.2</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">3rd Party Vehicle Insurance</field>
+            <field name="summary">This is the cover for 3rd party car insurance premiums. This is a fixed cost.</field>
+            <field name="default_code">TPVI</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_2')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_vehicle"/>
+            <field name="terms"><![CDATA[<p>LOSS DUE TO
+<br />
+
+3rd party only cover.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[
+<p>NOTES
+<br />
+1) There must be authorisation to drive.<br />
+2) Must be within limitations of use.<br />
+3) Must not be by arson or radiation.<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_vehicle_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+<field name="policy_template">call_reports.vehicle_policy_report</field>
+            <field name="discharge_voucher_template">call_reports.vehicle_discharge_voucher_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">39</field>
+            <field name="product_sub_type" ref="product_sub_type_vehi"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/third_party_vehicle.png"/>
+        </record>
+
+        <!--HOME INSURANCE-->
+        <record id="product_product_home_insurance" model="product.template">
+            <field name="name">Home and Contents Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Home and Contents Insurance</field>
+            <field name="summary">This for both building and contents insurance and requires the location of the building as well as the type of building to successfully calculate the premium to be paid.
+The location is gathered from the LGA of the customer. Please refer to the coverage items</field>
+            <field name="default_code">HCI</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_5')])]"/>
+            <field name="modelling_method" ref="quotation_method_4"/>
+            <field name="child_sub_asset_type">Content</field>
+            <field name="parent_child_type">ParentChild</field>
+            <field name="api_external_name" ref="product_api_home"/>
+            <field name="terms"><![CDATA[<p>COVERAGE
+<br />
+
+Building Coverage and selected Content.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Purchase of Goods.<br />
+2) Home Ownership Documents.<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_home_contents_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_home"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/home_content.png"/>
+        </record>
+
+        <record id="product_product_building_insurance" model="product.template">
+            <field name="name">Building Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Building Insurance</field>
+                        <field name="summary">This for building only and requires the location of the building as well as the type of building to successfully calculate the premium to be paid.
+The location is gathered from the LGA of the customer.</field>
+            <field name="default_code">HBI</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_5')])]"/>
+            <field name="modelling_method" ref="quotation_method_4"/>
+            <field name="api_external_name" ref="product_api_home"/>
+            <field name="terms"><![CDATA[<p>COVERAGE
+<br />
+
+Building Coverage only.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Home Ownership Documents.<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_building_only_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_home"/>
+            <field name="parent_child_type">Parent</field>
+            <field name="image_1920" type="base64" file="call_reports/static/img/building_insurance.png"/>
+        </record>
+
+        <record id="product_product_content_only_insurance" model="product.template">
+            <field name="name">Content Only Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Content Only Insurance</field>
+                        <field name="summary">This for only contents insurance and requires the location of the building as well as the value of contents to successfully calculate the premium to be paid.
+The location is gathered from the LGA of the customer. Please refer to the coverage items</field>
+            <field name="default_code">HCOI</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_5')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="child_sub_asset_type">Content</field>
+            <field name="parent_child_type">Child</field>
+            <field name="form_view">call_reports.insurance_details_contents_only_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="api_external_name" ref="product_api_home"/>
+            <field name="terms"><![CDATA[<p>COVERAGE
+<br />
+
+Selected Content in the Home.<br />
+<br />
+<p>REQUIREMENTS
+<br />
+1) Proof of Purchase of Goods.<br />
+
+
+			</p>]]></field>
+            <field name="product_sub_type" ref="product_sub_type_home"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/home_contents.png"/>
+        </record>
+
+
+        <!--    GADGET INSURANCE-->
+        <record id="product_product_base_gadget_insurance" model="product.template">
+            <field name="name">Gadget Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Cellular Phone</field>
+                        <field name="summary">This cover is for gadgets and needs the value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">5000</field>
+            <field name="default_code">GADGB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.
+<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="coverId">40</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/iphone10.png"/>
+        </record>
+
+        <record id="product_product_iphone10_insurance" model="product.template">
+            <field name="name">Cellular Phone</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Cellular Phone</field>
+                        <field name="summary">This cover is for the cellular phone and needs the phone(s) value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">5000</field>
+            <field name="default_code">PHO</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.
+<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/iphone10.png"/>
+        </record>
+
+        <record id="product_product_laptop_insurance" model="product.template">
+            <field name="name">Laptop</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Laptops</field>
+            <field name="summary">This cover is for the laptop and needs the laptop value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">15000</field>
+            <field name="default_code">LAP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.
+<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/iphone11.png"/>
+        </record>
+
+        <record id="product_product_tablet_insurance" model="product.template">
+            <field name="name">Tablet</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Tablet</field>
+            <field name="summary">This cover is for the tablet and needs the tablet value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">2</field>
+            <field name="amount_instant_threshold">10000</field>
+            <field name="default_code">TAB</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/tablet.png"/>
+        </record>
+
+        <record id="product_product_drone_insurance" model="product.template">
+            <field name="name">Drone</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Drone</field>
+            <field name="summary">This cover is for the identified drone and needs the value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">5000</field>
+            <field name="default_code">DRO</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/drone.png"/>
+        </record>
+
+        <record id="product_product_earpods_insurance" model="product.template">
+            <field name="name">Earpods</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Earpods</field>
+            <field name="summary">This cover is for the identified earpod and needs the value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">2</field>
+            <field name="amount_instant_threshold">7000</field>
+            <field name="default_code">EAR</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/earpods.png"/>
+        </record>
+
+        <record id="product_product_desktop_insurance" model="product.template">
+            <field name="name">Desktop</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Desktop</field>
+            <field name="summary">This cover is for the desktop and other peripherals and needs the total value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">20000</field>
+            <field name="default_code">DES</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/desktop.png"/>
+        </record>
+
+        <record id="product_product_watch_insurance" model="product.template">
+            <field name="name">Watch</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Watch</field>
+            <field name="summary">This cover is for the watch and needs the watch value to successfully calculate the premium to be paid. Please refer to the coverage items</field>
+
+            <field name="instant_claim_payout">True</field>
+            <field name="num_instant_threshold">1</field>
+            <field name="amount_instant_threshold">5000</field>
+            <field name="default_code">WATC</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_4')])]"/>
+            <field name="modelling_method" ref="quotation_method_2"/>
+            <field name="api_external_name" ref="product_api_asset"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p>UPFRONT DISCLOSURES
+<br />
+1) Type.<br />
+2) Serial Number.<br />
+3) Value.<br />
+<p>EXCLUSIONS
+<br />
+1) Depreciation, wear and tear, mechanical or electrical breakdown are exempt.<br />
+2) No cover for use outside geographical area<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_gadget_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.gadget_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.gadget_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_gadget"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/watch.png"/>
+        </record>
+
+        <!--HEALTH INSURANCE-->
+        <record id="product_product_health_1_insurance" model="product.template">
+            <field name="name">Silver Health Insurance</field>
+            <field name="standard_price">6000</field>
+            <field name="list_price">6000</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Silver Health Insurance</field>
+            <field name="summary">This cover is the lowest level of health insurance and is for a single person. Please refer to the coverage items</field>
+
+            <field name="default_code">HIS1</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_1')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_medical"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Accidents & Emergencies.<br />
+2) Evacuation (Home/Hospital to Hospital & Road Side to Hospital).<br />
+3) Routine Immunization (NPI) for 0 - 5yrs - DPT, Hepatitis B, HiB (Pentavalent), BCG, Measles, Oral Polio, Vitamin A supplementation plus yellow fever.<br />
+4) Additional Immunizations - Hepatitis B, HiB, Pneumococcal, Yellow Fever and Meningitis for Adults.<br />
+5) Family Planning Services.<br />
+6) Pills, Injectables & Copper IUCDs.<br />
+7) Fertility Services (Investigation Only).<br />
+8) Counseling.<br />
+9) SFA & USS (Up to ₦20,000 only).<br />
+10) Health Screening at Designated Centres.<br />
+11) Physical examination, BMI, Urinalysis, PCV, Blood pressure and Genotype.<br />
+12) HIV/AIDS – to the Extent of Diagnosis + Treatment at Free Specialist Centres.<br />
+13) Outpatient Psychiatry cover up to 8 weeks.<br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_health_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_health"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/health_insurance.png"/>
+        </record>
+        <record id="product_product_health_2_insurance" model="product.template">
+            <field name="name">Gold Health Insurance</field>
+            <field name="standard_price">9000</field>
+            <field name="list_price">9000</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Gold Health Insurance</field>
+            <field name="summary">This cover is the second highest level of health insurance and is for a single person. Please refer to the coverage items</field>
+            <field name="default_code">HIS2</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_1')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_medical"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Accidents & Emergencies.<br />
+2) Evacuation (Home/Hospital to Hospital & Road Side to Hospital).<br />
+3) Routine Immunization (NPI) for 0 - 5yrs - DPT, Hepatitis B, HiB (Pentavalent), BCG, Measles, Oral Polio, Vitamin A supplementation plus yellow fever.<br />
+4) Additional Immunizations - Hepatitis B, HiB, Pneumococcal, Yellow Fever and Meningitis for Adults.<br />
+5) Family Planning Services.<br />
+6) Pills, Injectables & Copper IUCDs.<br />
+7) Fertility Services (Investigation Only).<br />
+8) Counseling.<br />
+9) SFA & USS (Up to ₦20,000 only).<br />
+10) Health Screening at Designated Centres.<br />
+11) Physical examination, BMI, Urinalysis, PCV, Blood pressure and Genotype.<br />
+12) HIV/AIDS – to the Extent of Diagnosis + Treatment at Free Specialist Centres.<br />
+13) Outpatient Psychiatry cover up to 8 weeks.<br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_health_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_health"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/health_insurance.png"/>
+        </record>
+
+        <record id="product_product_health_3_insurance" model="product.template">
+            <field name="name">Platinum Health Insurance</field>
+            <field name="standard_price">19000</field>
+            <field name="list_price">19000</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Platinum Health Insurance</field>
+            <field name="summary">This cover is the highest level of health insurance and is for a single person. Please refer to the coverage items</field>
+            <field name="default_code">HIS3</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_1')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_medical"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Accidents & Emergencies.<br />
+2) Evacuation (Home/Hospital to Hospital & Road Side to Hospital).<br />
+3) Routine Immunization (NPI) for 0 - 5yrs - DPT, Hepatitis B, HiB (Pentavalent), BCG, Measles, Oral Polio, Vitamin A supplementation plus yellow fever.<br />
+4) Additional Immunizations - Hepatitis B, HiB, Pneumococcal, Yellow Fever and Meningitis for Adults.<br />
+5) Family Planning Services.<br />
+6) Pills, Injectables & Copper IUCDs.<br />
+7) Fertility Services (Investigation Only).<br />
+8) Counseling.<br />
+9) SFA & USS (Up to ₦20,000 only).<br />
+10) Health Screening at Designated Centres.<br />
+11) Physical examination, BMI, Urinalysis, PCV, Blood pressure and Genotype.<br />
+12) HIV/AIDS – to the Extent of Diagnosis + Treatment at Free Specialist Centres.<br />
+13) Outpatient Psychiatry cover up to 8 weeks.<br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_health_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_health"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/health_insurance.png"/>
+        </record>
+
+        <record id="product_product_health_fam_insurance" model="product.template">
+            <field name="name">Family Health Insurance</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Family Health Insurance</field>
+            <field name="summary">This cover is for a family seeking health insurance. Please refer to the coverage items. Do note that a family is defined as more than one person with a relationship to the primary.</field>
+            <field name="default_code">HISF</field>
+            <field name="override_quote">True</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_1')])]"/>
+            <field name="modelling_method" ref="quotation_method_1"/>
+            <field name="api_external_name" ref="product_api_medical"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Accidents & Emergencies.<br />
+2) Evacuation (Home/Hospital to Hospital & Road Side to Hospital).<br />
+3) Routine Immunization (NPI) for 0 - 5yrs - DPT, Hepatitis B, HiB (Pentavalent), BCG, Measles, Oral Polio, Vitamin A supplementation plus yellow fever.<br />
+4) Additional Immunizations - Hepatitis B, HiB, Pneumococcal, Yellow Fever and Meningitis for Adults.<br />
+5) Family Planning Services.<br />
+6) Pills, Injectables & Copper IUCDs.<br />
+7) Fertility Services (Investigation Only).<br />
+8) Counseling.<br />
+9) SFA & USS (Up to ₦20,000 only).<br />
+10) Health Screening at Designated Centres.<br />
+11) Physical examination, BMI, Urinalysis, PCV, Blood pressure and Genotype.<br />
+12) HIV/AIDS – to the Extent of Diagnosis + Treatment at Free Specialist Centres.<br />
+13) Outpatient Psychiatry cover up to 8 weeks.<br />
+
+			</p>]]></field>
+            <field name="child_sub_asset_type">Family</field>
+            <field name="form_view">call_reports.insurance_details_fam_health_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_health"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/health_insurance.png"/>
+        </record>
+
+        <!--        LIFE INSURANCE-->
+        <record id="product_product_term_assur" model="product.template">
+            <field name="name">Term Assurance</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Term Assurance</field>
+            <field name="summary">This is for life term insurance. Please refer to the coverage items</field>
+            <field name="default_code">TALF</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Death Only<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_life_assurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <record id="product_product_full_assur" model="product.template">
+            <field name="name">Full Life Assurance</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Full Life Assurance</field>
+            <field name="summary">This cover is for full life insurance and is for a single person. Please refer to the coverage items</field>
+            <field name="default_code">FLLF</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Death Only<br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_life_assurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <record id="product_product_full_endow" model="product.template">
+            <field name="name">Endowment Insurance</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="standard_tariff_commission">0.09</field>
+            <field name="management_fee_commission">0.15</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Endowment Insurance</field>
+            <field name="summary">This cover is for endowment insurance and is for a single person. Please refer to the coverage items</field>
+            <field name="default_code">ENDLF</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_7')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="api_external_name" ref="product_api_life"/>
+            <field name="terms"><![CDATA[<p>BENEFITS
+<br />
+
+1) Death and/or Cash back. <br />
+2) Fixed date. <br />
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_life_assurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="policy_template">call_reports.life_policy_report</field>
+            <field name="requires_discharge_voucher">True</field>
+            <field name="discharge_voucher_template">call_reports.life_discharge_voucher_report</field>
+            <field name="product_sub_type" ref="product_sub_type_life"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/life_insurance.png"/>
+        </record>
+
+        <!--        ACCIDENT INSURANCE-->
+        <record id="product_product_acc_" model="product.template">
+            <field name="name">Personal Accident Insurance</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="standard_tariff_commission">0.2</field>
+            <field name="management_fee_commission">0.3</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Personal Accident Insurance</field>
+            <field name="summary">This cover is for accident insurance and is for a single person. Please refer to the coverage items</field>
+            <field name="default_code">ACCID</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_8')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="api_external_name" ref="product_api_accident"/>
+            <field name="terms"><![CDATA[<p>COVERAGE FOR
+<br />
+
+1) Death. <br />
+ - Bodily injury solely and independently of any other cause by accidental, violent and visible means resulting in death or disablement including critical illness, medical expenses.<br /><br />
+2) Permanent Disability. <br />
+ - Graduating percentage payable from 100% (loss of two limbs to 15% loss of hearing in one ear<br /><br />
+3) Temporary Total Disability. <br />
+ - Payment for up to and not more than 104 weeks<br /><br />
+4) Critical Illness. <br />
+5) Medical Expenses. <br />
+ - This would include operations fees and surgical, hospital & nursing home charges
+
+<br /><br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_accident_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_accid"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/personal_accident.png"/>
+        </record>
+
+        <!--        TRIP INSURANCE-->
+        <record id="product_product_trip_insur" model="product.template">
+            <field name="name">Trip Insurance</field>
+            <field name="standard_price">5000</field>
+            <field name="list_price">5000</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Trip Insurance</field>
+            <field name="summary">This cover is for any trip and can cover life, accident, vehicle and assets. Please refer to the coverage items</field>
+            <field name="default_code">TRIP</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+<br />
+1) Gadgets.<br />
+2) Life.<br />
+3) Vehicle.<br />
+4) Accidents<br />
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+        <record id="general_trip_travel_road" model="product.template">
+            <field name="name">Generic Car Trip Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Generic Car Trip Insurance</field>
+            <field name="summary">This cover is for any road trip and covers life, accident, vehicle and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIPCAR</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="upper_premium_threshold">19</field>
+            <field name="lower_premium_threshold">10</field>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+			4) Vehicle<br />
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>
+            Covers the whole trip from start to destination.
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_3"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_4"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+        <record id="general_trip_travel_bus" model="product.template">
+            <field name="name">Generic Bus Trip Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Generic Bus Trip Insurance</field>
+            <field name="summary">This cover is for any bus trip and covers life, accident and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIPBUS</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="upper_premium_threshold">19</field>
+            <field name="lower_premium_threshold">10</field>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>
+            Covers the whole trip from start to destination.
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_1"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_4"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+                <record id="general_trip_travel_bus" model="product.template">
+            <field name="name">Generic Bus Trip Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Generic Bus Trip Insurance</field>
+            <field name="summary">This cover is for any bus trip and covers life, accident and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIPBUS</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="upper_premium_threshold">19</field>
+            <field name="lower_premium_threshold">10</field>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>
+            Covers the whole trip from start to destination.
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_1"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_4"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+         <record id="general_trip_travel_rail" model="product.template">
+            <field name="name">Generic Rail Trip Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Generic Rail Trip Insurance</field>
+            <field name="summary">This cover is for any rail trip and covers life, accident and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIPRAIL</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="upper_premium_threshold">16</field>
+            <field name="lower_premium_threshold">11</field>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>
+            Covers the whole trip from start to destination.
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_2"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_4"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+                 <record id="general_trip_travel_air" model="product.template">
+            <field name="name">Generic Air Trip Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Generic Air Trip Insurance</field>
+            <field name="summary">This cover is for any air trip and covers life, accident and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIPAIR</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="upper_premium_threshold">16</field>
+            <field name="lower_premium_threshold">11</field>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>
+            Covers the whole trip from start to destination.
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_4"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_4"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+                 <record id="general_trip_travel_sea" model="product.template">
+            <field name="name">Generic Sea Trip Insurance</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Generic Sea Trip Insurance</field>
+            <field name="summary">This cover is for any sea trip and covers life, accident and assets. Please
+                refer to the coverage items
+            </field>
+            <field name="default_code">TRIPSEA</field>
+            <field name="product_tag_ids" eval="[(6,0, [ref('res_product_category_3')])]"/>
+            <field name="modelling_method" ref="quotation_method_3"/>
+            <field name="upper_premium_threshold">16</field>
+            <field name="lower_premium_threshold">11</field>
+            <field name="child_sub_asset_type">Trip</field>
+            <field name="api_external_name" ref="product_api_trip_bundle"/>
+            <field name="terms"><![CDATA[<p>
+            COVERAGE OFFERED ON
+            <br />
+            1) Gadgets.<br />
+            2) Life.<br />
+            3) Accidents<br />
+
+
+			</p>]]></field>
+            <field name="policy_clauses"><![CDATA[<p>
+            Covers the whole trip from start to destination.
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="quotation_template">sale.report_saleorder</field>
+            <field name="product_sub_type" ref="product_sub_type_trip"/>
+            <field name="trip_type" ref="call_reports.lov_trip_type_5"/>
+            <field name="trip_type_local">local</field>
+            <field name="company_id" ref="call_reports.insurance_company_4"/>
+            <field name="image_1920" type="base64" file="call_reports/static/img/travel_insurance.png"/>
+        </record>
+
+
+        <!--        SUB PRODUCTS-->
+        <record id="product_sub_product_home_mob_devices" model="product.template">
+            <field name="name">Mobile Phones/Devices</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Mobile Phones/Devices</field>
+            <field name="terms"><![CDATA[<p>
+            GADGET COVERAGE<br />
+
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p> - UPFRONT DISCLOSURES
+<br />
+ - Type of Gadget.<br />
+ - Serial Number.<br />
+ - Value of Gadget.<br /><br /><br />
+ <br /><br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_home_contents_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Content</field>
+        </record>
+
+        <record id="product_sub_product_home_comp_peri" model="product.template">
+            <field name="name">Computers &#38; Peripherals</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Computers &#38; Peripherals</field>
+            <field name="terms"><![CDATA[<p>
+            COMPUTER AND ACCESSORIES COVERAGE<br />
+
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p> - UPFRONT DISCLOSURES
+<br />
+ - Type of Gadget.<br />
+ - Serial Number.<br />
+ - Value of Gadget.<br /><br /><br />
+ <br /><br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_home_contents_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Content</field>
+        </record>
+
+        <record id="product_sub_product_home_watch_jewel" model="product.template">
+            <field name="name">Wristwatches &#38; Jewellery</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Wristwatches &#38; Jewellery</field>
+            <field name="terms"><![CDATA[<p>
+            WATCHES AND JEWELLERY COVERAGE<br />
+
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p> - UPFRONT DISCLOSURES
+<br />
+ - Type of Jewellery.<br />
+ - Purchase Receipts.<br />
+ - Value of Jewellery or other valuables.<br /><br /><br />
+ <br /><br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_home_contents_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Content</field>
+        </record>
+
+        <record id="product_sub_product_home_clothes" model="product.template">
+            <field name="name">Wearable Apparel</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Wearable Apparel</field>
+            <field name="terms"><![CDATA[<p>
+            CLOTHES, SHOES AND OTHER APPAREL<br />
+
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p> - UPFRONT DISCLOSURES
+<br />
+ - Detailed Description of Items.<br />
+ - Purchase Receipts.<br />
+ - Value of the Items.<br /><br /><br />
+ <br /><br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_home_contents_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Content</field>
+        </record>
+
+        <record id="product_sub_product_trip_asset" model="product.template">
+            <field name="name">Trip Asset</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Trip Asset</field>
+            <field name="terms"><![CDATA[<p>
+            ASSETS<br />
+
+
+1) Payment.<br />
+2) Reinstatement.<br />
+3) Replacement.<br />
+4) Repair<br />
+<br />
+<p> - UPFRONT DISCLOSURES
+<br />
+ - Detailed Description of Assets.<br />
+ - Purchase Receipts.<br />
+ - Value of the Items.<br /><br /><br />
+ <br /><br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Trip</field>
+        </record>
+
+        <record id="product_sub_product_trip_life" model="product.template">
+            <field name="name">Trip Life</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Trip Life</field>
+            <field name="terms"><![CDATA[<p>
+            LIFE COVERAGE<br />
+
+
+1) Death Only.<br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Trip</field>
+        </record>
+
+        <record id="product_sub_product_trip_vehicle" model="product.template">
+            <field name="name">Trip Vehicle</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Trip Vehicle</field>
+            <field name="terms"><![CDATA[<p>
+            VEHICLE COVERAGE<br />
+
+
+3rd party only cover.<br />
+<br />
+<p> - UPFRONT DISCLOSURES
+<br />
+1) Proof of Ownership.<br />
+2) Purchase Receipt.<br />
+3) Vehicle Licence.<br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Trip</field>
+        </record>
+
+        <record id="product_sub_product_trip_content" model="product.template">
+            <field name="name">Trip Accident</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Trip Accident</field>
+            <field name="terms"><![CDATA[<p>
+            ACCIDENT
+<br />
+
+1) Death. <br />
+ - Bodily injury solely and independently of any other cause by accidental, violent and visible means resulting in death or disablement including critical illness, medical expenses.<br /><br />
+2) Permanent Disability. <br />
+ - Graduating percentage payable from 100% (loss of two limbs to 15% loss of hearing in one ear<br /><br />
+3) Temporary Total Disability. <br />
+ - Payment for up to and not more than 104 weeks<br /><br />
+4) Critical Illness. <br />
+5) Medical Expenses. <br />
+ - This would include operations fees and surgical, hospital & nursing home charges
+
+<br /><br />
+
+
+
+
+			</p>]]></field>
+            <field name="form_view">call_reports.insurance_details_trip_insurance_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Trip</field>
+        </record>
+
+
+        <record id="product_sub_product_family_dependant" model="product.template">
+            <field name="name">Family Dependant</field>
+            <field name="standard_price">0</field>
+            <field name="list_price">0</field>
+            <field name="detailed_type">consu</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Family Dependant</field>
+            <field name="form_view">call_reports.insurance_details_fam_health_popup_form</field>
+            <field name="sub_asset">True</field>
+            <field name="sub_asset_type">Family</field>
+        </record>
+
+
+
+    </data>
+</odoo>

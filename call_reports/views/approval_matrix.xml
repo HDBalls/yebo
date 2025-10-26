@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="approvals_matrix_view_tree" model="ir.ui.view">
+        <field name="name">approvals.matrix.view.tree</field>
+        <field name="model">approval.matrix</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="company_id"/>
+                <field name="product_id" string="Cover"/>
+                <field name="approval_level" string="Levels"/>
+                <field name="approval_type"/>
+                <field name="trigger_amount_0"/>
+                <field name="trigger_amount_1"/>
+                <field name="trigger_amount_2"/>
+                <field name="trigger_amount_3"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="approval_matrix_view_form" model="ir.ui.view">
+        <field name="name">approval.matrix.view.form</field>
+        <field name="model">approval.matrix</field>
+        <field name="arch" type="xml">
+            <form string="Approval Matrix" create="True">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="Approval Type">
+                            <field name="company_id" invisible="1"/>
+                            <field name="approval_type" readonly="0"/>
+                            <field name="product_id"  string="Cover" domain="[('company_id','=',allowed_company_ids[0]), ('default_code','!=',False)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                            <field name="approval_level" attrs="{'invisible': [('approval_type', '!=', 'Quotation')]}"/>
+                            <field name="approval_group_type" invisible="1"/>
+
+                            <field name="currency_id" invisible="1"/>
+
+                        </group>
+                        <group name="Approval Parameters" attrs="{'invisible': [('approval_type', '!=', 'Quotation')]}">
+                            <field name="trigger_amount_0"/>
+                            <label for="approver_1_id" string="Further Level 1 Approver"
+                                   attrs="{'invisible': [('approval_level','&lt;', 1)]}" />
+                            <div>
+                                <field name="approver_1_id"  domain="[('approver','=',True)]" widget="many2one_avatar_user" class="oe_inline ms-3"
+                                       attrs="{'invisible': [('approval_level','&lt;', 1)]}"/>
+                                <field name="trigger_amount_1" class="oe_inline"
+                                       attrs="{'invisible': [('approval_level','&lt;', 2)]}"/>%
+                            </div>
+                            <label for="approver_2_id" string="Further Level 2 Approver"
+                                   attrs="{'invisible': [('approval_level','&lt;', 2)]}"/>
+                            <div>
+                                <field name="approver_2_id"  domain="[('approver','=',True)]" widget="many2one_avatar_user" class="oe_inline ms-3"
+                                       attrs="{'invisible': [('approval_level','&lt;', 2)]}"/>
+                                <field name="trigger_amount_2" class="oe_inline"
+                                       attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>%
+                            </div>
+                            <label for="approver_3_id" string="Further Level 3 Approver"
+                                   attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>
+                            <div>
+                                <field name="approver_3_id"  domain="[('approver','=',True)]" widget="many2one_avatar_user" class="oe_inline ms-3"
+                                       attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>
+                                <!--                                <field name="trigger_amount_1" class="oe_inline"-->
+                                <!--                                       attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>-->
+                            </div>
+                            <!--                            <field name="approver_1_id" widget="many2one_avatar_user" style="color:blue ! important;" attrs="{'invisible': [('approval_level','&lt;', 1)]}"/>-->
+                            <!--                            <field name="trigger_amount_1" style="color:blue ! important;" attrs="{'invisible': [('approval_level','&lt;', 2)]}"/>-->
+                            <!--                            <field name="approver_2_id" widget="many2one_avatar_user" style="color:green ! important;"-->
+                            <!--                                   attrs="{'invisible': [('approval_level','&lt;', 2)]}"/>-->
+                            <!--                            <field name="trigger_amount_2" style="color:green ! important;"-->
+                            <!--                                   attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>-->
+                            <!--                            <field name="approver_3_ids" invisible="1" widget="many2many_tags"-->
+                            <!--                                   options="{'no_create': True}, {'color_field': 'color'}"/>-->
+                            <!--                            <field name="approver_3_id" widget="many2one_avatar_user" style="color:red ! important;"-->
+                            <!--                                   attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>-->
+                            <!--                            <field name="trigger_amount_3" style="color:red ! important;" attrs="{'invisible': [('approval_level','&lt;', 3)]}"/>-->
+                        </group>
+                        <group name="Approval Parameters" attrs="{'invisible': [('approval_type', '!=', 'Claim')]}">
+                            <field name="claim_amount"  widget='monetary' options="{'currency_field': 'currency_id'}"/>
+                            <field name="claim_count"/>
+                        </group>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

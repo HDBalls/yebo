@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+        <!--        BANK NAMES-->
+        <record id="bank_name_base_1" model="res.bank">
+            <field name="name">Access Bank Plc</field>
+            <field name="bic">ACB</field>
+            <field name="active">True</field>
+        </record>
+        <record id="bank_name_base_2" model="res.bank">
+            <field name="name">Citibank Nigeria Limited</field>
+            <field name="bic">CIT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="bank_name_base_3" model="res.bank">
+            <field name="name">Ecobank Nigeria Plc</field>
+            <field name="bic">ECB</field>
+        </record>
+        <record id="bank_name_base_4" model="res.bank">
+            <field name="name">Fidelity Bank Plc</field>
+            <field name="bic">FID</field>
+        </record>
+        <record id="bank_name_base_5" model="res.bank">
+            <field name="name">First Bank Nigeria Limited</field>
+            <field name="bic">FBN</field>
+        </record>
+        <record id="bank_name_base_6" model="res.bank">
+            <field name="name">First City Monument Bank Plc</field>
+            <field name="bic">FCMB</field>
+        </record>
+        <record id="bank_name_base_7" model="res.bank">
+            <field name="name">Globus Bank Limited</field>
+            <field name="bic">GBL</field>
+        </record>
+        <record id="bank_name_base_8" model="res.bank">
+            <field name="name">Guaranty Trust Bank Plc</field>
+            <field name="bic">GTB</field>
+        </record>
+        <record id="bank_name_base_9" model="res.bank">
+            <field name="name">Heritage Banking Company Ltd.</field>
+            <field name="bic">HBCL</field>
+        </record>
+        <record id="bank_name_base_10" model="res.bank">
+            <field name="name">Keystone Bank Limited</field>
+            <field name="bic">KBL</field>
+        </record>
+        <record id="bank_name_base_11" model="res.bank">
+            <field name="name">Parallex Bank Ltd</field>
+            <field name="bic">PBL</field>
+        </record>
+        <record id="bank_name_base_12" model="res.bank">
+            <field name="name">Polaris Bank Plc</field>
+            <field name="bic">PBP</field>
+        </record>
+        <record id="bank_name_base_13" model="res.bank">
+            <field name="name">Premium Trust Bank</field>
+            <field name="bic">PTB</field>
+        </record>
+        <record id="bank_name_base_14" model="res.bank">
+            <field name="name">Providus Bank</field>
+            <field name="bic">PRB</field>
+        </record>
+        <record id="bank_name_base_15" model="res.bank">
+            <field name="name">Stanbic IBTC Bank Plc</field>
+            <field name="bic">IBTC</field>
+        </record>
+        <record id="bank_name_base_16" model="res.bank">
+            <field name="name">Standard Chartered Bank Nigeria Ltd.</field>
+            <field name="bic">SCB</field>
+        </record>
+        <record id="bank_name_base_17" model="res.bank">
+            <field name="name">Sterling Bank Plc</field>
+            <field name="bic">SBP</field>
+        </record>
+        <record id="bank_name_base_18" model="res.bank">
+            <field name="name">SunTrust Bank Nigeria Limited</field>
+            <field name="bic">SBNL</field>
+        </record>
+        <record id="bank_name_base_19" model="res.bank">
+            <field name="name">Titan Trust Bank Ltd</field>
+            <field name="bic">TTBL</field>
+        </record>
+        <record id="bank_name_base_20" model="res.bank">
+            <field name="name">Union Bank of Nigeria Plc</field>
+            <field name="bic">UBN</field>
+        </record>
+        <record id="bank_name_base_21" model="res.bank">
+            <field name="name">United Bank For Africa Plc</field>
+            <field name="bic">UBA</field>
+        </record>
+        <record id="bank_name_base_22" model="res.bank">
+            <field name="name">Unity Bank Plc</field>
+            <field name="bic">UBP</field>
+        </record>
+        <record id="bank_name_base_23" model="res.bank">
+            <field name="name">Wema Bank Plc</field>
+            <field name="bic">WBP</field>
+        </record>
+        <record id="bank_name_base_24" model="res.bank">
+            <field name="name">Zenith Bank Plc</field>
+            <field name="bic">ZEN</field>
+        </record>
+
+        <!--        PAYMENT TERMS-->
+        <record id="account_payment_term_quarterly" model="account.payment.term">
+            <field name="name">Quarterly</field>
+            <field name="note">These are the monthly payment terms associated with your invoice. The final payment will have the full balance associated to it.</field>
+            <field name="display_on_invoice">True</field>
+            <field name="line_ids" eval="[
+                Command.clear(),
+                Command.create({'value': 'percent', 'value_amount': 25.0, 'months': 0}),
+                Command.create({'value': 'percent', 'value_amount': 25.0, 'months': 3}),
+                Command.create({'value': 'percent', 'value_amount': 25.0, 'months': 6}),
+                Command.create({'value': 'balance', 'months': 9})]"/>
+        </record>
+        <record id="account_payment_term_half_yearly" model="account.payment.term">
+            <field name="name">Half Yearly</field>
+            <field name="note">These are the monthly payment terms associated with your invoice. The final payment will have the full balance associated to it.</field>
+            <field name="display_on_invoice">True</field>
+            <field name="line_ids" eval="[
+                Command.clear(),
+                Command.create({'value': 'percent', 'value_amount': 50.0, 'months': 0}),
+                Command.create({'value': 'balance', 'months': 6})]"/>
+        </record>
+                <record id="account_payment_term_monthly" model="account.payment.term">
+            <field name="name">Monthly</field>
+            <field name="note">These are the monthly payment terms associated with your invoice. The final payment will have the full balance associated to it.</field>
+            <field name="display_on_invoice">True</field>
+            <field name="line_ids" eval="[
+                Command.clear(),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 0}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 1}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 2}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 3}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 4}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 5}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 6}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 7}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 8}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 9}),
+                Command.create({'value': 'percent', 'value_amount': 8.33, 'months': 10}),
+                Command.create({'value': 'balance', 'months': 11})]"/>
+        </record>
+
+    </data>
+
+</odoo>
+
+

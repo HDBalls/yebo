@@ -1,0 +1,137 @@
+<odoo>
+    <template id="noortakaful_group_life_policy_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="margin-bottom: 10px;">
+                            <div class="text-center"
+                                 style="font-weight: 400 !important; font-size: 2rem !important;">
+                                POLICY NUMBER: <t t-esc="o.name"/><br></br>
+                                COVER TYPE: <t t-esc="o.policy_type_name"/>
+                            </div><br/>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>Customer :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Life Details :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Policy Details :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>
+                                            <span t-field="o.partner_id"
+                                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                        </td>
+                                        <td>
+                                            Number of Members: <span t-field="o.num_members"/><br></br>
+                                            Total Assured Amount: <span t-field="o.amount"/><br></br>
+
+                                        </td>
+                                        <td>
+                                            Cover: <span t-field="o.payment_type"/><br></br>
+                                            Payment Method: <span t-field="o.payment_type"/><br></br>
+                                            Duration: <span t-field="o.policy_duration"/> - <span t-field="o.duration_type"/><br></br>
+                                            Expiration: <span t-field="o.policy_expiration"/><br></br>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <div>
+                            <table class="table table-bordered mt32">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>CLAUSES :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>TERMS :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span t-field="o.policy_clauses"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="o.policy_type_terms"/>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">
+                                            <span>MEMBER NAME :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>ADDRESS :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>DATE OF BIRTH :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>ASSURED AMOUNT :</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>RIDERS :</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <t t-foreach="members_list" t-as="l">
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <t t-esc="l['name']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="l['address']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="l['date_of_birth']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="l['assured_amount']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="l['riders']"/>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </t>
+                            </table>
+
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_noortakaful_group_life_policy_report" model="ir.actions.report">
+        <field name="name">Policy Details</field>
+        <field name="model">insurance.policy</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">call_reports.noortakaful_group_life_policy_report</field>
+        <field name="report_file">call_reports.noortakaful_group_life_policy_report</field>
+
+    </record>
+</odoo>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+         <!--        Departments Company 2-->
+        <record id="dep_2_administration" model="hr.department">
+            <field name="name">Administration</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_cust_care" model="hr.department">
+            <field name="name">Customer Care</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_fiu" model="hr.department">
+            <field name="name">Fraud Investigations</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_underwriting" model="hr.department">
+            <field name="name">Underwriting</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_sales" model="hr.department">
+            <field name="name">Sales</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_ops" model="hr.department">
+            <field name="name">Operations</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_underwriting" model="hr.department">
+            <field name="name">Underwriting</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_claims" model="hr.department">
+            <field name="name">Claims</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_policies" model="hr.department">
+            <field name="name">Policies</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_finance" model="hr.department">
+            <field name="name">Finance</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="dep_2_hrms" model="hr.department">
+            <field name="name">Human Resources</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+               <!--        HR JOBS-->
+        <record id="job_ceo_logistics_2" model="hr.job">
+            <field name="name">Chief Executive Officer</field>
+            <field name="department_id" ref="dep_2_sales"/>
+            <field name="description">Demonstration of different Odoo services for each client and convincing the client
+                about functionality of the application.
+            </field>
+            <field name="requirements">Fresher's can apply.</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="job_cto_logistics_2" model="hr.job">
+            <field name="name">Chief Technical Officer</field>
+            <field name="department_id" ref="dep_2_sales"/>
+            <field name="description">You will take part in the consulting services we provide to our partners and
+                customers : design, analysis, development, testing, project management, support/coaching. You will work
+                autonomously as well as coordinate and supervise small distributed development teams for some projects.
+                Optionally, you will deliver Odoo training sessions to partners and customers (8-10 people/session). You
+                will report to the Head of Professional Services and work closely with all developers and consultants.
+            </field>
+            <field name="requirements">Bachelor, master or engineering degree in Computer Science or equivalent by
+                experience
+            </field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="job_consultant_logistics_2" model="hr.job">
+            <field name="name">Consultant</field>
+            <field name="department_id" ref="dep_2_sales"/>
+            <field name="no_of_recruitment">5</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="job_developer_logistics_2" model="hr.job">
+            <field name="name">Experienced Developer</field>
+            <field name="department_id" ref="dep_2_sales"/>
+            <field name="no_of_recruitment">5</field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="job_hrm_logistics_2" model="hr.job">
+            <field name="name">Human Resources Manager</field>
+            <field name="department_id" ref="dep_2_sales"/>
+            <field name="description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
+                Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
+                galley of type and scrambled it to make a type specimen book. It has survived not only five centuries,
+                but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in
+                the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with
+                desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+            </field>
+            <field name="requirements">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
+                Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
+                galley of type and scrambled it to make a type specimen book. It has survived not only five centuries,
+                but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in
+                the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with
+                desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+            </field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="job_marketing_logistics_2" model="hr.job">
+            <field name="name">Marketing and Community Manager</field>
+            <field name="department_id" ref="dep_2_sales"/>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+
+        <record id="job_trainee_logistics_2" model="hr.job">
+            <field name="name">Trainee</field>
+            <field name="description">You participate to the update of our tutorial tools and pre-sales tools after the
+                launch of a new version of Odoo. Indeed, any new version of the software brings significant improvements
+                in terms of functionalities, ergonomics and configuration.
+            </field>
+            <field name="requirements">You speak fluently English and French (one other European language is a +)
+            </field>
+            <field name="company_id" ref="insurance_company_2"/>
+        </record>
+    </data>
+</odoo>

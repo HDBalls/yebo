@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_view_form_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.view.form.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">18</field>
+        <field name="arch" type="xml">
+            <xpath expr="/form/*" position="before">
+                <header>
+                    <button name="action_sale_quotations_new_ins" string="Create Quotation"
+                            type="object"
+                            class="oe_highlight"
+                            groups="call_reports.group_submit_quotations"
+                            attrs="{'invisible': ['|','|',('stage_id_name', 'not in', ['Qualified', 'Proposition']), ('type', '=', 'lead'), '&amp;', ('probability', '=', 0), ('active', '=', False)]}"/>
+                    <button name="action_new_call_report" string="Create Call Report"
+                            type="object"
+                            class="oe_highlight"
+                            groups="call_reports.group_submit_quotations"
+                            attrs="{'invisible': ['|','|','|',('stage_id_name', '!=', 'Qualified'),('quotation_created', '=', True), ('type', '=', 'lead'), '&amp;', ('probability', '=', 0), ('active', '=', False)]}"/>
+
+                </header>
+            </xpath>
+<!--            <xpath expr="//button[@name='iap_enrich']" position="attributes">-->
+<!--                <attribute name="invisible">True</attribute>-->
+<!--            </xpath>-->
+            <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_call_reports"
+                            icon="fa-quote-right" attrs="{'invisible':[('call_report_count','=',0)]}">
+                        <field string="Call Reports" name="call_report_count" widget="statinfo"/>
+                    </button>
+                </div>
+            <!--            <xpath expr="//button[@name='action_sales_quotation_new']" position="attributes">-->
+            <!--                <attribute name="invisible">True</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='lead_properties']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email_from']" position="attributes">
+                <attribute name="readonly">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email_from']" position="after">
+                <br></br>
+                <br></br>
+                <field name="mobile_from" string="Mobile"/>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="mobile_from" string="Mobile"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">['&amp;',('company_id','=',allowed_company_ids[0]), ('non_employee','=',True)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">['&amp;',('company_id','=',allowed_company_ids[0]), ('non_employee','=',True)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="asset_type" required="True"/>
+                <field name="product_id"/>
+                <field name="quotation_created" invisible="1"/>
+                <field name="call_report_count" invisible="1"/>
+                <field name="stage_id_name" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_crm_lead_view_form_inherit_button" model="ir.ui.view">
+        <field name="name">crm.lead.view.form.inherit.button</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="sale_crm.crm_case_form_view_oppor"/>
+        <field name="priority">18</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//button[@name='action_sale_quotations_new']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="view_crm_lead_view_quick_create_opportunity" model="ir.ui.view">
+        <field name="name">crm.lead.view.quick.create.opportunity</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.quick_create_opportunity_form"/>
+        <field name="priority">180</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">['&amp;',('company_id','=',allowed_company_ids[0]), ('non_employee','=',True)]</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

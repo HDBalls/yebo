@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_contact_kyc_inherit" model="ir.ui.view">
+            <field name="name">contact.kyc.inherit.page</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="Profile">
+                        <form>
+                            <header>
+                                <button name="check_kyc" string="Verify Identity"
+
+                                        type="object"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('kyc_done','!=', False)]}"/>
+                                <span class="o_form_label\" attrs="{'invisible': [('kyc_done','!=', False)]}"
+                                      style="background-color: #D26856; color: #FFFFFF;">Do remind the customer to
+                                    provide outstanding documents to complete KYC.
+                                </span>
+
+                            </header>
+                            <group>
+
+                                <group string="Main Detail">
+                                    <field name="date_of_birth" attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="age" attrs="{'invisible':[('age','=',0)]}" readonly="1"/>
+                                    <field name="bvn" attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="nin" attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="tax_id"/>
+                                    <field name="first_name"/>
+                                    <field name="last_name"/>
+                                    <field name="len_dependant_ids" invisible="1"/>
+                                    <field name="len_member_ids" invisible="1"/>
+                                    <field name="customer_occupation"
+                                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                                           attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="nationality"
+                                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                                           attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="customer_source" readonly="1"/>
+                                    <field name="customerId" string="Customer Internal Id"/>
+                                </group>
+
+                                <group string="Customer Value">
+                                    <field name="recency_factor_progress" widget="priority" readonly="1"
+                                           string="Recency"/>
+                                    <field name="frequency_factor_progress" widget="priority" readonly="1"
+                                           string="Frequency"/>
+                                    <field name="monetary_factor_progress" widget="priority" readonly="1"
+                                           string="Monetary"/>
+                                    <field name="claims_factor_progress" widget="priority" readonly="1"
+                                           string="Reliability"/>
+                                    <field name="satisfaction_factor_progress" widget="priority" readonly="1"
+                                           string="Satisfaction"/>
+                                    <field name="wallet_share_factor_progress" widget="priority" readonly="1"
+                                           string="Wallet Share"/>
+                                </group>
+                                <group string="Identity">
+                                    <field name="kyc_done" readonly="0" widget="boolean_toggle"
+                                           string="Identity Verified?"/>
+                                    <field name="id_type" attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="id_issue_date" attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="id_issuing_authority"
+                                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                                           attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="id_expiry_date" attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+                                    <field name="id_issuing_country"
+                                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                                           attrs="{'readonly': [('kyc_done', '!=', False)]}"/>
+
+                                </group>
+                                <group string="Financial Verification">
+                                    <field name="banks2"
+                                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                    <field name="account_number"/>
+                                    <field name="account_type"/>
+                                    <field name="bank_branch"/>
+                                    <!--                                    <field name="property_account_receivable_id"/>-->
+                                    <!--                                    <field name="property_account_payable_id"/>-->
+                                    <!--                                    <field name="property_account_expense_id"/>-->
+                                    <field name="income_source"/>
+                                </group>
+                            </group>
+                            <group string="Bank Details">
+                                <field name="bank_ids" nolabel="1" colspan="2"
+                                       context="{'default_allow_out_payment': True}">
+                                    <tree editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="bank_id"/>
+                                        <field name="acc_number"/>
+                                        <field name="allow_out_payment" widget="boolean_toggle"/>
+                                        <field name="acc_holder_name" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </group>
+
+                        </form>
+                    </page>
+                    <page string="Dependants" name="dependants" autofocus="autofocus"
+                          attrs="{'invisible':[('len_dependant_ids','=',0)]}" readonly="1">
+                        <field name="dependant_ids" mode="kanban"
+                               context="{'default_parent_id': active_id, 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id, 'default_lang': lang, 'default_user_id': user_id, 'default_type': 'other'}">
+                            <kanban create="false" no_open="true">
+                                <field name="id"/>
+                                <field name="color"/>
+                                <field name="name"/>
+                                <field name="title"/>
+                                <field name="type"/>
+                                <field name="email"/>
+                                <field name="parent_id"/>
+                                <field name="c_relationship"/>
+                                <field name="relationship_gender"/>
+                                <field name="is_company"/>
+                                <field name="function"/>
+                                <field name="phone"/>
+                                <field name="street"/>
+                                <field name="street2"/>
+                                <field name="zip"/>
+                                <field name="city"/>
+                                <field name="country_id"/>
+                                <field name="mobile"/>
+                                <field name="state_id"/>
+                                <field name="image_128"/>
+                                <field name="avatar_128"/>
+                                <field name="lang"/>
+                                <!-- fields in form x2many view to diminish requests -->
+                                <field name="comment"/>
+                                <field name="display_name"/>
+                                <templates>
+                                    <t t-name="kanban-box">
+                                        <t t-set="color" t-value="kanban_color(record.color.raw_value)"/>
+                                        <div t-att-class="color + (record.title.raw_value == 1 ? ' oe_kanban_color_alert' : '') + ' oe_kanban_global_click'">
+                                            <div class="o_kanban_image">
+                                                <img alt="Contact image"
+                                                     t-att-src="kanban_image('res.partner', 'avatar_128', record.id.raw_value)"/>
+                                            </div>
+                                            <div class="oe_kanban_details">
+                                                <field name="name"/>
+                                                <br/>
+                                                <field name="c_relationship"/>
+                                                <br/>
+                                                <field name="relationship_gender"/>
+                                                <div t-if="record.function.raw_value">
+                                                    <field name="function"/>
+                                                </div>
+                                                <div t-if="record.email.raw_value">
+                                                    <field name="email" widget="email"/>
+                                                </div>
+                                                <div t-if="record.type.raw_value != 'contact'">
+                                                    <div>
+                                                        <field name="zip"/>
+                                                        <t t-if="record.city"></t>
+                                                        <field name="city"/>
+                                                    </div>
+                                                    <field t-if="record.state_id.raw_value" name="state_id"/>
+                                                    <t t-if="record.country_id"></t>
+                                                    <field name="country_id"/>
+                                                </div>
+                                                <div t-if="record.phone.raw_value">Phone:
+                                                    <t t-esc="record.phone.value"/>
+                                                </div>
+                                                <div t-if="record.mobile.raw_value">Mobile:
+                                                    <t t-esc="record.mobile.value"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+
+                        </field>
+                    </page>
+                    <page string="Members" name="members" autofocus="autofocus"
+                          attrs="{'invisible':[('len_member_ids','=',0)]}" readonly="1">
+                        <field name="member_ids" mode="kanban"
+                               context="{'default_parent_id': active_id, 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id, 'default_lang': lang, 'default_user_id': user_id, 'default_type': 'other'}">
+                            <kanban create="false" no_open="true">
+                                <field name="id"/>
+                                <field name="color"/>
+                                <field name="name"/>
+                                <field name="title"/>
+                                <field name="type"/>
+                                <field name="email"/>
+                                <field name="parent_id"/>
+                                <field name="c_relationship"/>
+                                <field name="relationship_gender"/>
+                                <field name="is_company"/>
+                                <field name="function"/>
+                                <field name="phone"/>
+                                <field name="street"/>
+                                <field name="street2"/>
+                                <field name="zip"/>
+                                <field name="city"/>
+                                <field name="country_id"/>
+                                <field name="mobile"/>
+                                <field name="state_id"/>
+                                <field name="image_128"/>
+                                <field name="avatar_128"/>
+                                <field name="lang"/>
+                                <!-- fields in form x2many view to diminish requests -->
+                                <field name="comment"/>
+                                <field name="display_name"/>
+                                <templates>
+                                    <t t-name="kanban-box">
+                                        <t t-set="color" t-value="kanban_color(record.color.raw_value)"/>
+                                        <div t-att-class="color + (record.title.raw_value == 1 ? ' oe_kanban_color_alert' : '') + ' oe_kanban_global_click'">
+                                            <div class="o_kanban_image">
+                                                <img alt="Contact image"
+                                                     t-att-src="kanban_image('res.partner', 'avatar_128', record.id.raw_value)"/>
+                                            </div>
+                                            <div class="oe_kanban_details">
+                                                <field name="name"/>
+                                                <br/>
+                                                <field name="c_relationship"/>
+                                                <br/>
+                                                <field name="relationship_gender"/>
+                                                <div t-if="record.function.raw_value">
+                                                    <field name="function"/>
+                                                </div>
+                                                <div t-if="record.email.raw_value">
+                                                    <field name="email" widget="email"/>
+                                                </div>
+                                                <div t-if="record.type.raw_value != 'contact'">
+                                                    <div>
+                                                        <field name="zip"/>
+                                                        <t t-if="record.city"></t>
+                                                        <field name="city"/>
+                                                    </div>
+                                                    <field t-if="record.state_id.raw_value" name="state_id"/>
+                                                    <t t-if="record.country_id"></t>
+                                                    <field name="country_id"/>
+                                                </div>
+                                                <div t-if="record.phone.raw_value">Phone:
+                                                    <t t-esc="record.phone.value"/>
+                                                </div>
+                                                <div t-if="record.mobile.raw_value">Mobile:
+                                                    <t t-esc="record.mobile.value"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+
+                        </field>
+                    </page>
+
+                </notebook>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_api_orchestrator_form" model="ir.ui.view">
+        <field name="name">api.orchestrator.form</field>
+        <field name="model">api.inputs</field>
+        <field name="arch" type="xml">
+            <form create="True">
+                <sheet>
+                    <group>
+                        <group string="Base Data">
+                            <field name="unique_id" readonly="0"/>
+                            <field name="customerId" readonly="0"/>
+                            <field name="companyId" readonly="0"/>
+                            <field name="coverId" readonly="0"/>
+                            <field name="purchaseId" readonly="0"/>
+                            <field name="productId" readonly="0"/>
+                            <field name="back_record" readonly="0"/>
+                            <field name="record_source" readonly="0"/>
+                            <field name="attachments" readonly="0"/>
+                            <field name="attachment_name" readonly="0"/>
+                            <field name="attachment_string" readonly="0"/>
+                            <field name="attachment_id" readonly="0"/>
+                            <field name="update_comments" readonly="0"/>
+                            <field name="record_operation" readonly="0"/>
+                            <field name="currency_id" readonly="1"/>
+                            <field name="error_message" readonly="1"/>
+                        </group>
+                        <group string="Prospects/Leads">
+                            <field name="prsp_name" readonly="0"/>
+                            <field name="prsp_email" readonly="0"/>
+                            <field name="prsp_mobile" readonly="0"/>
+                            <field name="prsp_street" readonly="0"/>
+                            <field name="prsp_street2" readonly="0"/>
+                            <field name="prsp_city" readonly="0"/>
+                            <field name="prsp_state" readonly="0"/>
+                            <field name="prsp_lga" readonly="0"/>
+                            <field name="prsp_title" readonly="0"/>
+                            <field name="prsp_company" readonly="0"/>
+                            <field name="prsp_kyc_done" readonly="0"/>
+                            <field name="prsp_nin" readonly="0"/>
+                            <field name="prsp_bvn" readonly="0"/>
+                            <field name="prsp_dl" readonly="0"/>
+                            <field name="prsp_dob" readonly="0"/>
+                            <field name="prsp_id_type" readonly="0"/>
+                            <field name="prsp_id_expiry" readonly="0"/>
+                            <field name="lead_product_type" readonly="0"/>
+                            <field name="lead_description" readonly="0"/>
+                        </group>
+                        <group string="Helpdesk">
+                            <field name="helpdesk_area" readonly="0"/>
+                            <field name="helpdesk_request_type" readonly="0"/>
+                            <field name="helpdesk_product_type" readonly="0"/>
+                            <field name="helpdesk_id" readonly="0"/>
+                            <field name="helpdesk_title" readonly="0"/>
+                            <field name="helpdesk_description" readonly="0"/>
+                        </group>
+                        <group string="Claims">
+                            <field name="claim_policy_number" readonly="0"/>
+                            <field name="claim_incident_date" readonly="0"/>
+                            <field name="claim_incident_category" readonly="0"/>
+                            <field name="claim_amount" readonly="0"/>
+                            <field name="claim_incident_occurred" readonly="0"/>
+                            <field name="claim_incident_description" readonly="0"/>
+                            <field name="claim_id" readonly="0"/>
+                        </group>
+                        <group string="Quotations Payments">
+                            <field name="quotation_insure_amount" readonly="0"/>
+                            <field name="sub_attribute" readonly="0"/>
+                            <field name="quotation_id" readonly="0"/>
+                            <field name="quotation_amount" readonly="0"/>
+                            <field name="quotation_purchase_units" readonly="0"/>
+                            <field name="payment_amount" readonly="0"/>
+                            <field name="policy_duration" readonly="0"/>
+                            <field name="policy_duration_type" readonly="0"/>
+                            <field name="policy_id" readonly="0"/>
+                            <field name="policy_type" readonly="0"/>
+                            <field name="travel_length" readonly="0"/>
+                            <field name="riders" readonly="0"/>
+                            <field name="trip_direction_name" readonly="0"/>
+                            <field name="trip_travellers_name" readonly="0"/>
+                            <field name="trip_scope_period_name" readonly="0"/>
+                            <field name="trip_scope_class_name" readonly="0"/>
+                            <field name="trip_scope_sub_class_name" readonly="0"/>
+                            <field name="trip_scope_destination_name" readonly="0"/>
+                            <field name="vehicle_brand_name" readonly="0"/>
+                            <field name="vehicle_model_name" readonly="0"/>
+                            <field name="vehicle_type_name" readonly="0"/>
+                            <field name="vehicle_usage" readonly="0"/>
+                            <field name="license_plate" readonly="0"/>
+                            <field name="vin_sn" readonly="0"/>
+                            <field name="chassis_sn" readonly="0"/>
+                            <field name="manufacture_year" readonly="0"/>
+                            <field name="gadget_manufacturer_name" readonly="0"/>
+                            <field name="gadget_type_name" readonly="0"/>
+                            <field name="gadget_serial_number" readonly="0"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_api_orchestrator_tree" model="ir.ui.view">
+        <field name="name">api.orchestrator.tree</field>
+        <field name="model">api.inputs</field>
+        <field name="arch" type="xml">
+            <tree create="True">
+                <field name="unique_id" readonly="0"/>
+                <field name="customerId" readonly="0"/>
+                <field name="companyId" readonly="0"/>
+                <field name="coverId" readonly="0"/>
+                <field name="record_operation" readonly="0"/>
+                <field name="create_date" readonly="0"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

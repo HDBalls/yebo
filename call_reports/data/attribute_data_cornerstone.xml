@@ -1,0 +1,1789 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+<!--		GLOBAL-->
+		<record id="cornerstone_global_age_1" model="product.ranges">
+            <field name="name">Age Range: 18 to 65</field>
+            <field name="trip_type_local">intl</field>
+			<field name="surcharge_percentage">0</field>
+			<field name="lower_integer_threshold">18</field>
+			<field name="upper_integer_threshold">65</field>
+			<field name="range_description">18 - 65</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_global_trip_age_record"/>
+			<field name="attribute">Contact Exclusions</field>
+			<field name="sub_attribute">Age</field>
+        </record>
+		<record id="cornerstone_global_age_2" model="product.ranges">
+            <field name="name">Age Range: 66 to 75</field>
+            <field name="trip_type_local">intl</field>
+			<field name="surcharge_percentage">50</field>
+			<field name="lower_integer_threshold">66</field>
+			<field name="upper_integer_threshold">75</field>
+			<field name="range_description">66 - 75</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_global_trip_age_record"/>
+			<field name="attribute">Contact Exclusions</field>
+			<field name="sub_attribute">Age</field>
+        </record>
+		<record id="cornerstone_global_age_3" model="product.ranges">
+            <field name="name">Age Range: 76 to 80</field>
+            <field name="trip_type_local">intl</field>
+			<field name="surcharge_percentage">100</field>
+			<field name="lower_integer_threshold">76</field>
+			<field name="upper_integer_threshold">80</field>
+			<field name="range_description">76 - 80</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_global_trip_age_record"/>
+			<field name="attribute">Contact Exclusions</field>
+			<field name="sub_attribute">Age</field>
+        </record>
+				<record id="cornerstone_global_age_4" model="product.ranges">
+            <field name="name">Age Range: 81 to 200</field>
+            <field name="trip_type_local">intl</field>
+			<field name="surcharge_percentage">300</field>
+			<field name="lower_integer_threshold">81</field>
+			<field name="upper_integer_threshold">200</field>
+			<field name="range_description">81 - 200</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_global_trip_age_record"/>
+			<field name="attribute">Contact Exclusions</field>
+			<field name="sub_attribute">Age</field>
+        </record>
+
+<!--		GADGET ASSET VALUES-->
+				<record id="cornerstone_asset_value_1" model="product.ranges">
+            <field name="name">Asset Value: 10k to 20k</field>
+			<field name="lower_float_value">10000</field>
+			<field name="upper_float_value">20000</field>
+			<field name="range_description">Asset Value: 10k to 20k</field>
+			<field name="insurance_list_price">2000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+						<record id="cornerstone_asset_value_2" model="product.ranges">
+            <field name="name">Asset Value: 20k to 30k</field>
+			<field name="lower_float_value">20001</field>
+			<field name="upper_float_value">30000</field>
+			<field name="range_description">Asset Value: 20k to 30k</field>
+			<field name="insurance_list_price">3000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_3" model="product.ranges">
+            <field name="name">Asset Value: 30k to 40k</field>
+			<field name="lower_float_value">30001</field>
+			<field name="upper_float_value">40000</field>
+			<field name="range_description">Asset Value: 30k to 40k</field>
+			<field name="insurance_list_price">3000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_4" model="product.ranges">
+            <field name="name">Asset Value: 40k to 50k</field>
+			<field name="lower_float_value">40001</field>
+			<field name="upper_float_value">50000</field>
+			<field name="range_description">Asset Value: 40k to 50k</field>
+			<field name="insurance_list_price">4000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_5" model="product.ranges">
+            <field name="name">Asset Value: 50k to 60k</field>
+			<field name="lower_float_value">50001</field>
+			<field name="upper_float_value">60000</field>
+			<field name="range_description">Asset Value: 50k to 60k</field>
+			<field name="insurance_list_price">5000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_6" model="product.ranges">
+            <field name="name">Asset Value: 60k to 70k</field>
+			<field name="lower_float_value">60001</field>
+			<field name="upper_float_value">70000</field>
+			<field name="range_description">Asset Value: 60k to 70k</field>
+			<field name="insurance_list_price">7000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_7" model="product.ranges">
+            <field name="name">Asset Value: 70k to 80k</field>
+			<field name="lower_float_value">70001</field>
+			<field name="upper_float_value">80000</field>
+			<field name="range_description">Asset Value: 70k to 80k</field>
+			<field name="insurance_list_price">8000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_8" model="product.ranges">
+            <field name="name">Asset Value: 80k to 1000k</field>
+			<field name="lower_float_value">80001</field>
+			<field name="upper_float_value">100000</field>
+			<field name="range_description">Asset Value: 80k to 100k</field>
+			<field name="insurance_list_price">10000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_9" model="product.ranges">
+            <field name="name">Asset Value: 100k to 120k</field>
+			<field name="lower_float_value">100001</field>
+			<field name="upper_float_value">120000</field>
+			<field name="range_description">Asset Value: 100k to 120k</field>
+			<field name="insurance_list_price">12000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_10" model="product.ranges">
+            <field name="name">Asset Value: 120k to 150k</field>
+			<field name="lower_float_value">120001</field>
+			<field name="upper_float_value">150000</field>
+			<field name="range_description">Asset Value: 120k to 150k</field>
+			<field name="insurance_list_price">15000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_11" model="product.ranges">
+            <field name="name">Asset Value: 150k to 200k</field>
+			<field name="lower_float_value">150001</field>
+			<field name="upper_float_value">200000</field>
+			<field name="range_description">Asset Value: 150k to 200k</field>
+			<field name="insurance_list_price">20000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+		<record id="cornerstone_asset_value_12" model="product.ranges">
+            <field name="name">Asset Value: 200k to 250k</field>
+			<field name="lower_float_value">200001</field>
+			<field name="upper_float_value">250000</field>
+			<field name="range_description">Asset Value: 200k to 250k</field>
+			<field name="insurance_list_price">25000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_gadget_insurance"/>
+			<field name="attribute">Asset Value</field>
+        </record>
+
+<!--		LIFE INSURANCE-->
+				<record id="cornerstone_life_insurance_value_1" model="product.ranges">
+            <field name="name">Sum Assured: ₦100000</field>
+			<field name="lower_float_value">100000</field>
+			<field name="range_description">Sum Assured: ₦100000</field>
+			<field name="insurance_list_price">1000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_product_product_life_insure"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_life_insurance_value_2" model="product.ranges">
+            <field name="name">Sum Assured: ₦200000</field>
+			<field name="lower_float_value">200000</field>
+			<field name="range_description">Sum Assured: ₦200000</field>
+			<field name="insurance_list_price">2000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_product_product_life_insure"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_life_insurance_value_3" model="product.ranges">
+            <field name="name">Sum Assured: ₦300000</field>
+			<field name="lower_float_value">300000</field>
+			<field name="range_description">Sum Assured: ₦300000</field>
+			<field name="insurance_list_price">3000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_product_product_life_insure"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_life_insurance_value_4" model="product.ranges">
+            <field name="name">Sum Assured: ₦400000</field>
+			<field name="lower_float_value">400000</field>
+			<field name="range_description">Sum Assured: ₦400000</field>
+			<field name="insurance_list_price">4000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_product_product_life_insure"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_life_insurance_value_5" model="product.ranges">
+            <field name="name">Sum Assured: ₦500000</field>
+			<field name="lower_float_value">500000</field>
+			<field name="range_description">Sum Assured: ₦500000</field>
+			<field name="insurance_list_price">5000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_product_product_life_insure"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_life_insurance_value_6" model="product.ranges">
+            <field name="name">Sum Assured: ₦1000000</field>
+			<field name="lower_float_value">1000000</field>
+			<field name="range_description">Sum Assured: ₦1000000</field>
+			<field name="insurance_list_price">10000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_product_product_life_insure"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+
+
+
+<!--		LOCAL TRAVEL-->
+		<record id="cornerstone_travel_air_compact_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">350</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_compact"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_travel_air_compact_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">650</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_compact"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_travel_air_compact_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">4000</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_compact"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_travel_air_compact_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">285</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_compact"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_travel_air_compact_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">550</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_compact"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_travel_air_compact_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">2850</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_compact"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_trip_travel_safeguard_air_essential_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">700</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_essential_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">1350</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_essential_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">7000</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_essential_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">600</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_essential_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">1150</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_essential_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">5700</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_trip_travel_safeguard_air_gold_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">1050</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_gold_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">2000</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_gold_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">10500</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_gold_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">900</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_gold_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">1750</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_gold_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">8550</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_trip_travel_safeguard_air_premium_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">1400</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_premium"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_premium_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">2700</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_premium"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_premium_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">14000</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_premium"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_premium_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">1200</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_premium"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_premium_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">2300</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_premium"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_air_premium_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">11500</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_air_premium"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_trip_travel_safeguard_road_essential_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">200</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_essential_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">380</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_essential_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">3800</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_essential_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">150</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_essential_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">290</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_essential_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">3050</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_essential"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_trip_travel_safeguard_road_gold_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">300</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_gold_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">570</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_gold_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">5600</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_gold_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">250</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_gold_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">480</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_gold_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">4600</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_gold"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_trip_travel_safeguard_road_platinum_1" model="product.ranges">
+            <field name="name">Single - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - One Way</field>
+			<field name="insurance_list_price">400</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_platinum"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_platinum_2" model="product.ranges">
+            <field name="name">Single - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Return</field>
+			<field name="insurance_list_price">760</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_platinum"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_platinum_3" model="product.ranges">
+            <field name="name">Single - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Single - Annual</field>
+			<field name="insurance_list_price">7500</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_1"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_platinum"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_platinum_4" model="product.ranges">
+            <field name="name">Group - One Way</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - One Way</field>
+			<field name="insurance_list_price">300</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_1"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_platinum"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_platinum_5" model="product.ranges">
+            <field name="name">Group - Return</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Return</field>
+			<field name="insurance_list_price">580</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_2"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_platinum"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_trip_travel_safeguard_road_platinum_6" model="product.ranges">
+            <field name="name">Group - Annual</field>
+			<field name="trip_type_local">local</field>
+			<field name="range_description">Group - Annual</field>
+			<field name="insurance_list_price">6100</field>
+			<field name="trip_direction" ref="call_reports.trip_direction_3"/>
+			<field name="trip_travellers" ref="call_reports.trip_travellers_2"/>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_travel_safeguard_road_platinum"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+
+<!--		PRODUCT ATTRIBUTES-->
+<record id="cornerstone_europe_schegen_price_1" model="product.ranges">
+            <field name="name">Up to 7 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">3150</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">7</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_2" model="product.ranges">
+            <field name="name">Up to 10 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">3850</field>
+			<field name="lower_integer_threshold">8</field>
+			<field name="upper_integer_threshold">10</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_3" model="product.ranges">
+            <field name="name">Up to 15 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">4550</field>
+			<field name="lower_integer_threshold">11</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_4" model="product.ranges">
+            <field name="name">Up to 21 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">6330</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">21</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_4"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_5" model="product.ranges">
+            <field name="name">Up to 30 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">6300</field>
+			<field name="lower_integer_threshold">22</field>
+			<field name="upper_integer_threshold">30</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_5"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_6" model="product.ranges">
+            <field name="name">Up to 45 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">9050</field>
+			<field name="lower_integer_threshold">31</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_6"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_7" model="product.ranges">
+            <field name="name">Up to 60 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">10800</field>
+			<field name="lower_integer_threshold">46</field>
+			<field name="upper_integer_threshold">60</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_7"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_8" model="product.ranges">
+            <field name="name">Up to 92 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">15700</field>
+			<field name="lower_integer_threshold">61</field>
+			<field name="upper_integer_threshold">92</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_8"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_9" model="product.ranges">
+            <field name="name">Up to 180 Days - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">18450</field>
+			<field name="lower_integer_threshold">93</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_9"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_10" model="product.ranges">
+            <field name="name">Annual Multi-trip - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">27150</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_10"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_schegen_price_11" model="product.ranges">
+            <field name="name">Biannual Multi-trip - Europe - Schengen</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">52900</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_schegen"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_schegen_coverage_scope_11"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+
+		<record id="cornerstone_europe_wwt_price_1" model="product.ranges">
+            <field name="name">Up to 7 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">12200</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">7</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_2" model="product.ranges">
+            <field name="name">Up to 10 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">12900</field>
+			<field name="lower_integer_threshold">8</field>
+			<field name="upper_integer_threshold">10</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_3" model="product.ranges">
+            <field name="name">Up to 15 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">17050</field>
+			<field name="lower_integer_threshold">11</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_4" model="product.ranges">
+            <field name="name">Up to 21 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">20900</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">21</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_4"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_5" model="product.ranges">
+            <field name="name">Up to 30 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">30650</field>
+			<field name="lower_integer_threshold">22</field>
+			<field name="upper_integer_threshold">30</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_5"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_6" model="product.ranges">
+            <field name="name">Up to 45 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">34450</field>
+			<field name="lower_integer_threshold">31</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_6"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_7" model="product.ranges">
+            <field name="name">Up to 60 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">37950</field>
+			<field name="lower_integer_threshold">46</field>
+			<field name="upper_integer_threshold">60</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_7"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_8" model="product.ranges">
+            <field name="name">Up to 92 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">42800</field>
+			<field name="lower_integer_threshold">61</field>
+			<field name="upper_integer_threshold">92</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_8"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_9" model="product.ranges">
+            <field name="name">Up to 180 Days - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">53250</field>
+			<field name="lower_integer_threshold">93</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_9"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_10" model="product.ranges">
+            <field name="name">Annual Multi-trip - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">57750</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_10"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwt_price_11" model="product.ranges">
+            <field name="name">Biannual Multi-trip - Worldwide Traveller</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">111650</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwt"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwt_coverage_scope_11"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_1"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+		<record id="cornerstone_europe_wwp_price_1" model="product.ranges">
+            <field name="name">Up to 7 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">5600</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">7</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_2" model="product.ranges">
+            <field name="name">Up to 10 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">6300</field>
+			<field name="lower_integer_threshold">8</field>
+			<field name="upper_integer_threshold">10</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_3" model="product.ranges">
+            <field name="name">Up to 15 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">8700</field>
+			<field name="lower_integer_threshold">11</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_4" model="product.ranges">
+            <field name="name">Up to 21 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">9750</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">21</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_4"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_5" model="product.ranges">
+            <field name="name">Up to 30 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">12550</field>
+			<field name="lower_integer_threshold">22</field>
+			<field name="upper_integer_threshold">30</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_5"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_6" model="product.ranges">
+            <field name="name">Up to 45 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">13950</field>
+			<field name="lower_integer_threshold">31</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_6"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_7" model="product.ranges">
+            <field name="name">Up to 60 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">15700</field>
+			<field name="lower_integer_threshold">46</field>
+			<field name="upper_integer_threshold">60</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_7"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_8" model="product.ranges">
+            <field name="name">Up to 92 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">23350</field>
+			<field name="lower_integer_threshold">61</field>
+			<field name="upper_integer_threshold">92</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_8"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_9" model="product.ranges">
+            <field name="name">Up to 180 Days - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">26450</field>
+			<field name="lower_integer_threshold">93</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_9"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_10" model="product.ranges">
+            <field name="name">Annual Multi-trip - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">31300</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_10"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwp_price_11" model="product.ranges">
+            <field name="name">Biannual Multi-trip - Worldwide Pearl</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">58800</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwp"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwp_coverage_scope_11"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_2"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+		<record id="cornerstone_europe_wwf_price_1" model="product.ranges">
+            <field name="name">Up to 7 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">10800</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">7</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_2" model="product.ranges">
+            <field name="name">Up to 10 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">13250</field>
+			<field name="lower_integer_threshold">8</field>
+			<field name="upper_integer_threshold">10</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_3" model="product.ranges">
+            <field name="name">Up to 15 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">15700</field>
+			<field name="lower_integer_threshold">11</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_4" model="product.ranges">
+            <field name="name">Up to 21 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">22300</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">21</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_4"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_5" model="product.ranges">
+            <field name="name">Up to 30 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">23650</field>
+			<field name="lower_integer_threshold">22</field>
+			<field name="upper_integer_threshold">30</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_5"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_6" model="product.ranges">
+            <field name="name">Up to 45 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">25400</field>
+			<field name="lower_integer_threshold">31</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_6"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_7" model="product.ranges">
+            <field name="name">Up to 60 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">27500</field>
+			<field name="lower_integer_threshold">46</field>
+			<field name="upper_integer_threshold">60</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_7"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_8" model="product.ranges">
+            <field name="name">Up to 92 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">39350</field>
+			<field name="lower_integer_threshold">61</field>
+			<field name="upper_integer_threshold">92</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_8"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_9" model="product.ranges">
+            <field name="name">Up to 180 Days - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">62300</field>
+			<field name="lower_integer_threshold">93</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_9"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_10" model="product.ranges">
+            <field name="name">Annual Multi-trip - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">68200</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_10"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwf_price_11" model="product.ranges">
+            <field name="name">Biannual Multi-trip - Worldwide Family</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">132850</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwf"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwf_coverage_scope_11"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_3"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+		<record id="cornerstone_europe_wwe_price_1" model="product.ranges">
+            <field name="name">Up to 7 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">2800</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">7</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_2" model="product.ranges">
+            <field name="name">Up to 10 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">3500</field>
+			<field name="lower_integer_threshold">8</field>
+			<field name="upper_integer_threshold">10</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_3" model="product.ranges">
+            <field name="name">Up to 15 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">4200</field>
+			<field name="lower_integer_threshold">11</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_4" model="product.ranges">
+            <field name="name">Up to 21 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">5950</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">21</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_4"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_5" model="product.ranges">
+            <field name="name">Up to 30 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">6650</field>
+			<field name="lower_integer_threshold">22</field>
+			<field name="upper_integer_threshold">30</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_5"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_6" model="product.ranges">
+            <field name="name">Up to 45 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">8350</field>
+			<field name="lower_integer_threshold">31</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_6"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_7" model="product.ranges">
+            <field name="name">Up to 60 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">10800</field>
+			<field name="lower_integer_threshold">46</field>
+			<field name="upper_integer_threshold">60</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_7"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_8" model="product.ranges">
+            <field name="name">Up to 92 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">15000</field>
+			<field name="lower_integer_threshold">61</field>
+			<field name="upper_integer_threshold">92</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_8"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_9" model="product.ranges">
+            <field name="name">Up to 180 Days - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">18100</field>
+			<field name="lower_integer_threshold">93</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_9"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_10" model="product.ranges">
+            <field name="name">Annual Multi-trip - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">22650</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_10"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_europe_wwe_price_11" model="product.ranges">
+            <field name="name">Biannual Multi-trip - Worldwide Economy</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">43850</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_wwe"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_europe_wwe_coverage_scope_11"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_child_3_4"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+<!--		STUDENT-->
+		<record id="cornerstone_price_student_ww1_1" model="product.ranges">
+            <field name="name">6 Months Maximum - Econ - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">83500</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_econ"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww1_2" model="product.ranges">
+            <field name="name">9 Months Maximum - Econ - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">84500</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">276</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_econ"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww1_3" model="product.ranges">
+            <field name="name">1 Year Maximum - Econ - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">86300</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">365</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_econ"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_price_student_ww_1" model="product.ranges">
+            <field name="name">6 Months Maximum - Econ - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">103350</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_1"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_econ"/>
+					<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww_2" model="product.ranges">
+            <field name="name">9 Months Maximum - Econ - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">116300</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">276</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_2"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_econ"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww2_3" model="product.ranges">
+            <field name="name">1 Year Maximum - Econ - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">130200</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">365</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_econ"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+<!--		CLASSIC-->
+		<record id="cornerstone_price_student_ww1_1c" model="product.ranges">
+            <field name="name">6 Months Maximum - Classic - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">99400</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_classic"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww1_2c" model="product.ranges">
+            <field name="name">9 Months Maximum - Classic - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">198800</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">276</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_classic"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww1_3c" model="product.ranges">
+            <field name="name">1 Year Maximum - Classic - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">198800</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">365</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_classic"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_price_student_ww_1c" model="product.ranges">
+            <field name="name">6 Months Maximum - Classic - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">115800</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_1"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_classic"/>
+					<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww_2c" model="product.ranges">
+            <field name="name">9 Months Maximum - Classic - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">130700</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">276</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_2"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_classic"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww2_3c" model="product.ranges">
+            <field name="name">1 Year Maximum - Classic - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">146100</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">365</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_classic"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+<!--		PREMIUM-->
+				<record id="cornerstone_price_student_ww1_1p" model="product.ranges">
+            <field name="name">6 Months Maximum - Premium - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">105350</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_premium"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww1_2p" model="product.ranges">
+            <field name="name">9 Months Maximum - Premium - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">120750</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">276</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_premium"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww1_3p" model="product.ranges">
+            <field name="name">1 Year Maximum - Premium - WW1</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">135150</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">365</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_student"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_premium"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww1_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+				<record id="cornerstone_price_student_ww_1p" model="product.ranges">
+            <field name="name">6 Months Maximum - Premium - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">122750</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">180</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_1"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_premium"/>
+					<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww_2p" model="product.ranges">
+            <field name="name">9 Months Maximum - Premium - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">140600</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">276</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_2"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_premium"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_price_student_ww2_3p" model="product.ranges">
+            <field name="name">1 Year Maximum - Premium - WW</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">159000</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">365</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_student"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_student_3"/>
+			<field name="trip_scope_class" ref="call_reports.cornerstone_coverage_scope_class_student_premium"/>
+			<field name="trip_scope_sub_class" ref="call_reports.cornerstone_coverage_scope_ww_wide"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+		<record id="cornerstone_hajj_coverage_price_1" model="product.ranges">
+            <field name="name">Up to 15 Days - Pilgrimage Plus</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">3150</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_plus"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_1"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_hajj_coverage_price_2" model="product.ranges">
+            <field name="name">16 to 25 Days - Pilgrimage Plus</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">7000</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">25</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_plus"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_2"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_hajj_coverage_price_3" model="product.ranges">
+            <field name="name">26 to 45 Days - Pilgrimage Plus</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">9050</field>
+			<field name="lower_integer_threshold">26</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_plus"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_3"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+		<record id="cornerstone_hajj_coverage_price_11" model="product.ranges">
+            <field name="name">Up to 15 Days - Pilgrimage Basic</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">2450</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_basic"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_11"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_hajj_coverage_price_12" model="product.ranges">
+            <field name="name">16 to 25 Days - Pilgrimage Basic</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">5250</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">25</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_basic"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_12"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_hajj_coverage_price_13" model="product.ranges">
+            <field name="name">26 to 45 Days - Pilgrimage Basic</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">8050</field>
+			<field name="lower_integer_threshold">26</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_basic"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_13"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+		<record id="cornerstone_hajj_coverage_price_111" model="product.ranges">
+            <field name="name">Up to 15 Days - Pilgrimage Extra</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">3500</field>
+			<field name="lower_integer_threshold">1</field>
+			<field name="upper_integer_threshold">15</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_extra"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_111"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_hajj_coverage_price_112" model="product.ranges">
+            <field name="name">16 to 25 Days - Pilgrimage Extra</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">8050</field>
+			<field name="lower_integer_threshold">16</field>
+			<field name="upper_integer_threshold">25</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_extra"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_121"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+		<record id="cornerstone_hajj_coverage_price_113" model="product.ranges">
+            <field name="name">26 to 45 Days - Pilgrimage Extra</field>
+            <field name="trip_type_local">intl</field>
+			<field name="insurance_list_price">10800</field>
+			<field name="lower_integer_threshold">26</field>
+			<field name="upper_integer_threshold">45</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_trip_europe_pilgr_extra"/>
+			<field name="trip_scope_period" ref="call_reports.cornerstone_period_hajj_coverage_scope_131"/>
+			<field name="trip_scope_destination" ref="call_reports.cornerstone_coverage_scope_hajj"/>
+			<field name="attribute">Static Variants</field>
+        </record>
+
+<!--		VEHICLE INSURANCE - 3RD PARTY-->
+		<record id="cornerstone_3rd_party_saloon" model="product.ranges">
+            <field name="name">3rd Party Saloon</field>
+            <field name="sub_attribute">Saloon</field>
+			<field name="insurance_list_price">15000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_third_party_vehicle_insurance"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_3rd_party_suv" model="product.ranges">
+            <field name="name">3rd Party SUV</field>
+            <field name="sub_attribute">SUV</field>
+			<field name="insurance_list_price">15000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_third_party_vehicle_insurance"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_3rd_party_bus" model="product.ranges">
+            <field name="name">3rd Party Bus</field>
+            <field name="sub_attribute">Bus</field>
+			<field name="insurance_list_price">20000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_third_party_vehicle_insurance"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_3rd_party_commercial" model="product.ranges">
+            <field name="name">3rd Party Commercial</field>
+            <field name="sub_attribute">Commercial</field>
+			<field name="insurance_list_price">20000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_third_party_vehicle_insurance"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+		<record id="cornerstone_3rd_party_truck" model="product.ranges">
+            <field name="name">3rd Party Truck</field>
+            <field name="sub_attribute">Truck</field>
+			<field name="insurance_list_price">100000</field>
+            <field name="company_id" ref="call_reports.insurance_company_2"/>
+            <field name="parent_product" ref="call_reports.cornerstone_third_party_vehicle_insurance"/>
+			<field name="attribute">Fixed Value</field>
+        </record>
+    </data>
+</odoo>

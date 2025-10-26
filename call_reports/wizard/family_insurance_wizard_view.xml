@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="insurance_details_family_popup_form_inside_wizard" model="ir.ui.view">
+        <field name="name">insurance.details.family.popup.form.inside.wizard</field>
+        <field name="model">family.insurance.wizard</field>
+        <field name="priority">199</field>
+        <field name="arch" type="xml">
+            <form string="Family Details">
+                <group>
+                    <group>
+                        <field name="photo_field" widget="image" class="oe_avatar" no_label="1"/>
+                        <field name="quotation_id" invisible="1"/>
+                        <field name="full_name" required="True"/>
+                        <field name="date_of_birth" required="True"/>
+                        <field name="c_relationship" required="True" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                        <field name="relationship_gender" required="True"/>
+                        <field name="include_asset" string="Include"/>
+                    </group>
+                    <group>
+                        <field name="quotation_id_terms"/>
+                    </group>
+                </group>
+                <footer>
+<!--                    <button name="action_cancel_family_details" string="Cancel" type="object"-->
+<!--                            class="oe_highlight"/>-->
+                    <button name="action_write_family_details" string="Add" type="object"
+                            class="oe_highlight"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    </data>
+</odoo>
