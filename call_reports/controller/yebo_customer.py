@@ -11,6 +11,7 @@ class CustomerController(http.Controller):
     @http.route('/api/v3/createcustomer', type='json', auth='none', methods=['POST'], csrf=False)
     def create_input_record(self, **post):
         # Extract the input data from the POST request
+        # Second extract
         try:
             env = http.request.env
             query_params = request.httprequest.query_string.decode()
